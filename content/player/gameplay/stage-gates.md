@@ -7,6 +7,8 @@ tags:
 aliases:
   - "/gameplay/stage-gates"
   - "/gameplay/stage-gate-troubleshooting"
+  - "/player/faq/progression"
+  - "/faq/progression"
 ---
 
 《反物质维度》的界面会随着进度展开，但“看见一个页面”并不等于“已经完成了这个阶段”。导览入口、可操作按钮和实际结算各有一把锁：页面可能提前出现，按钮可能仍在等待条件，而真正的重置才会把进度写入后续层级。
@@ -16,6 +18,8 @@ aliases:
 按成长顺序理解阶段时，可以阅读[阶段进度：从新档到天神](/player/gameplay/stage-progression)。判断当前阶段时，优先观察已经完成的重置、实际获得的长期资源和按钮给出的条件，不要因为一个新标签页出现，就跳过它前面的机制。
 
 如果你还不熟悉新档的基本节奏，可先看[新手入门](/player/getting-started/)。阶段解锁和自动化相互影响时，再结合[自动购买器](/player/gameplay/automation)与[存档安全](/player/gameplay/saves)判断问题是在进度、资源还是存档状态。
+
+第一次游玩不必提前记住所有后期机制；先从[开始游玩](/player/getting-started/)理解购买、提升、星系及重置。第一次大坍缩只进入[无限](/player/gameplay/infinity)，还要发展无限升级和无限维度才能走向[永恒](/player/gameplay/eternity)。
 
 ## 页面显示与进度
 
@@ -31,6 +35,8 @@ aliases:
 ## 按钮看得到，却按不了
 
 按钮不可用通常意味着条件未满足，而不是页面损坏。常见情况包括：打破无限仍缺少准备升级，永恒挑战缺少指定的时间研究或资源，现实研究缺少时间膨胀路径、EP 或成就，天神挑战则有自己的现实条件。
+
+永恒挑战还需同时满足[时间研究](/player/gameplay/time-studies)路径与入场条件，具体结算见[挑战](/player/gameplay/challenges)。
 
 逐项检查按钮旁的提示，把“缺什么”与“页面为什么存在”分开记录。自动购买器只会按调度规则购买或重置，不能越过阶段门禁；它出现 no-op 也可能只是当前没有合法动作，不等于阶段已经解锁。
 
@@ -59,3 +65,5 @@ aliases:
 [阶段进度](/player/gameplay/stage-progression) · [自动购买器](/player/gameplay/automation) · [存档安全](/player/gameplay/saves) · [玩家常见问题](/player/faq/)
 
 原版阶段条件可参阅 [Antimatter Dimensions Wiki（修订 3325）](https://antimatterdimensions.wiki.gg/index.php?title=Antimatter_Dimensions&oldid=3325)；具体门槛以当前版本为准。
+
+阶段关系的原版固定修订：[Infinity](https://antimatterdimensions.wiki.gg/wiki/Infinity?oldid=3113)、[Eternity](https://antimatterdimensions.wiki.gg/wiki/Eternity?oldid=3118)、[Reality](https://antimatterdimensions.wiki.gg/wiki/Reality?oldid=3235)。

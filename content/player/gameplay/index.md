@@ -21,7 +21,7 @@ aliases:
 
 ## 跨阶段机制
 
-- [挑战](/player/gameplay/challenges)与[挑战排障](/player/gameplay/challenge-troubleshooting)。
+- [挑战](/player/gameplay/challenges)：规则、奖励与卡关排查。
 - [智能自动购买器](/player/gameplay/automation)、[阶段解锁](/player/gameplay/stage-gates)与[存档](/player/gameplay/saves)。
 - [生产链与重置](/player/antimatter-dimensions-core-loop)与[增长与重置决策](/player/antimatter-dimensions-decisions)。
 

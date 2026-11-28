@@ -135,14 +135,9 @@ plugins:
     enabled: true
   - source: "@quartz-community/content-page"
     enabled: true
+  # 分类入口已有正式 index.md，使用普通正文页，不生成日期排序的笔记列表。
   - source: "@quartz-community/folder-page"
-    enabled: true
-  - source: "./scripts/quartz-plugins/translation-folder-cleanup"
-    enabled: true
-    layout:
-      position: afterBody
-      priority: 90
-      display: all
+    enabled: false
   - source: "@quartz-community/tag-page"
     enabled: true
   - source: "@quartz-community/explorer"

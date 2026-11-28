@@ -46,6 +46,23 @@ function walk(dir) {
 const htmlFiles = fs.existsSync(PUB) ? walk(PUB).filter((f) => f.endsWith(".html")) : []
 if (htmlFiles.length < 15) fail("HTML 页面数不足: " + htmlFiles.length)
 
+// 所有正式目录入口必须保留正文和 URL，但不输出 Quartz 自动追加的笔记列表。
+for (const file of walkSource("content").filter((file) => path.basename(file) === "index.md")) {
+  if (file.split(path.sep).includes("ai-drafts")) continue
+  const source = fs.readFileSync(file, "utf8")
+  if (/^archive:\s*(?:true|"true"|'true')\s*(?:#.*)?$/mi.test(source)) continue
+  const rel = path.relative("content", file).replace(/\.md$/, ".html")
+  const target = path.join(PUB, rel)
+  if (!fs.existsSync(target)) {
+    fail("正式分类入口未生成: " + rel)
+    continue
+  }
+  const html = fs.readFileSync(target, "utf8")
+  if (!/<article\b/i.test(html)) fail("正式分类缺少正文: " + rel)
+  if (/\bclass\s*=\s*["'][^"']*\bpage-listing\b[^"']*["']/i.test(html))
+    fail("分类页面仍输出自动笔记列表: " + rel)
+}
+
 // 未审核 AI 草稿不得进入公开 HTML 或 Quartz 内建搜索。
 if (htmlFiles.some((file) => file.includes(path.sep + "ai-drafts" + path.sep))) {
   fail("未审核 AI 草稿被输出成公开 HTML 页面")

@@ -335,6 +335,10 @@ async function run() {
   ]) {
     const resp = await page.goto(BASE + url, { waitUntil: 'load' }).catch(() => null);
     results.urls.push({ url, ok: !!resp && resp.status() === 200 });
+    if (NEW_PAGES.includes(url) && url.endsWith('/') && resp?.status() === 200) {
+      if (await page.locator('.page-listing').count()) results.errors.push('mobile-folder-note-list:' + url);
+      if (!(await page.locator('article').count())) results.errors.push('mobile-folder-content-missing:' + url);
+    }
   }
   results.archivedUrls = [];
   for (const url of ARCHIVED_URLS) {
@@ -365,9 +369,7 @@ async function run() {
   await page.goto(BASE + '/player/original/', { waitUntil: 'load' });
   const folderListing = page.locator('.page-listing');
   const noteProperties = page.locator('.note-properties');
-  results.mobile.translationFolderListingHidden =
-    (await folderListing.count()) === 0 ||
-    await folderListing.evaluate((el) => getComputedStyle(el).display === 'none');
+  results.mobile.translationFolderListingHidden = (await folderListing.count()) === 0;
   results.mobile.translationPropertiesHidden =
     (await noteProperties.count()) === 0 ||
     await noteProperties.evaluate((el) => getComputedStyle(el).display === 'none');
@@ -400,6 +402,12 @@ async function run() {
   results.desktop.title = await dpage.title();
   results.desktop.overflow = await dpage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   results.desktop.hasSearch = (await dpage.locator('input[type="search"], input[placeholder]').count()) > 0;
+  for (const url of ['/player/', '/developer/', '/player/original/', '/player/gameplay/']) {
+    const resp = await dpage.goto(BASE + url, { waitUntil: 'load' });
+    if (resp?.status() !== 200 || !(await dpage.locator('article').count()))
+      results.errors.push('desktop-folder-content-missing:' + url);
+    if (await dpage.locator('.page-listing').count()) results.errors.push('desktop-folder-note-list:' + url);
+  }
   const assertionErrors = [...results.errors];
   results.errors.push(...consoleErrors);
 

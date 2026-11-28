@@ -46,6 +46,17 @@ function walk(dir) {
 const htmlFiles = fs.existsSync(PUB) ? walk(PUB).filter((f) => f.endsWith(".html")) : []
 if (htmlFiles.length < 15) fail("HTML 页面数不足: " + htmlFiles.length)
 
+// 百科正文保留必要的日期元数据，不显示估算阅读时间。
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(file, "utf8")
+  const metadata = html.matchAll(/<p\b[^>]*\bclass\s*=\s*["'][^"']*\bcontent-meta\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/gi)
+  for (const [, body] of metadata) {
+    const text = body.replace(/<[^>]*>/g, "")
+    if (/\d+\s*分钟\s*阅读|\d+\s*min(?:ute)?s?\s+read/i.test(text))
+      fail("正文元数据仍显示预计阅读时间: " + file)
+  }
+}
+
 // 所有正式目录入口必须保留正文和 URL，但不输出 Quartz 自动追加的笔记列表。
 for (const file of walkSource("content").filter((file) => path.basename(file) === "index.md")) {
   if (file.split(path.sep).includes("ai-drafts")) continue

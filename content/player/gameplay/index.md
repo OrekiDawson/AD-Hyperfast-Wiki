@@ -14,9 +14,9 @@ aliases:
 ## 成长路线
 
 - [阶段进度](/player/gameplay/stage-progression)：先建立从新档到天神的整体认识。
-- [无限](/player/gameplay/infinity)、[无限与永恒](/player/gameplay/progression-infinity-eternity)：理解最初两层重置。
+- [无限](/player/gameplay/infinity)：理解大坍缩、IP 与打破无限。
 - [永恒](/player/gameplay/eternity)、[时间研究](/player/gameplay/time-studies)：查阅研究树、挑战及时间膨胀。
-- [时间研究路线](/player/gameplay/reality-time-studies)、[现实](/player/gameplay/reality)：准备进入现实并理解重置后的恢复。
+- [现实](/player/gameplay/reality)：准备进入现实并理解重置后的恢复。
 - [天神](/player/gameplay/celestials)、[特殊现实](/player/gameplay/celestial-realities)：阅读后期机制与限制。
 
 ## 跨阶段机制

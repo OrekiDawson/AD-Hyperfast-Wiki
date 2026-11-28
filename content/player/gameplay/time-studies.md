@@ -7,6 +7,8 @@ tags:
   - 永恒
 aliases:
   - "/gameplay/time-studies"
+  - "/gameplay/reality-time-studies"
+  - "/player/gameplay/reality-time-studies"
 ---
 
 如果无限阶段像是在经营一个不断扩大的生产系统，那么永恒之后，玩家还得学会花预算。屏幕上的时间研究树有许多看上去很诱人的节点，但第一批时间之理十分有限，无法把所有想要的研究同时收入囊中。
@@ -64,6 +66,8 @@ $$G=\left\lfloor\frac{\log_{10}R}{1000}\right\rfloor.$$
 EC4 尤其反常：先积累大量无限次数才有资格进入，进去以后反而要限制无限次数。通常已经满足的额外解锁条件会保留至完成该挑战，因而可以用一套研究满足条件，再换另一套研究应战；EC11、EC12 的路径限制有自己的规则。
 
 树的最后部分开放时间膨胀与第五至第八时间维度，继而通往现实。薇的空间之理会在更后期改变研究互斥规则。
+
+研究树解决的是怎样分配有限的 TT；第一次现实还要核对重置条件、资源与重置后的保留项。准备结算时，请转到[现实](/player/gameplay/reality)，不要把研究路线当成全部现实前置。原版和 MOD 的具体条件也不能直接混用，详见[原版与 MOD](/player/gameplay/original-vs-mod)。
 
 如果你愿意仔细观察研究树，或许还会发现它没有画出来的内容。[秘密成就](/player/original/ow-achievements-secret-achievements)中有相应的记录，想自己寻找答案的读者可以先跳过。
 

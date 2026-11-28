@@ -135,4 +135,4 @@ no-op 不应像真实动作一样推进全局收益节拍，否则一个持续�
 
 ## 继续阅读
 
-[无限与永恒](/player/gameplay/progression-infinity-eternity) · [阶段解锁与页面显示](/player/gameplay/stage-gates) · [原版行为与 MOD 修改](/player/gameplay/original-vs-mod) · [存档兼容与自动保存](/player/gameplay/saves)
+[阶段进度](/player/gameplay/stage-progression) · [阶段解锁与页面显示](/player/gameplay/stage-gates) · [原版行为与 MOD 修改](/player/gameplay/original-vs-mod) · [存档兼容与自动保存](/player/gameplay/saves)

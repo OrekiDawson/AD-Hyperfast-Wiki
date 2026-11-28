@@ -1,12 +1,12 @@
 ---
 title: "全部条目"
-description: "按主题与中文标题浏览 反物质维度 MOD Wiki 的 147 个正式条目"
+description: "按主题与中文标题浏览 反物质维度 MOD Wiki 的 145 个正式条目"
 tags:
   - 导航
   - 索引
 ---
 
-这里列出当前公开发布的 **147** 个正式条目。草稿、内部归档、兼容入口和重定向不计入索引。
+这里列出当前公开发布的 **145** 个正式条目。草稿、内部归档、兼容入口和重定向不计入索引。
 
 ## 玩家专区
 
@@ -23,10 +23,8 @@ tags:
 - [玩法机制](/player/gameplay)
 - [阶段进度：从新档到天神](/player/gameplay/stage-progression)
 - [无限](/player/gameplay/infinity)
-- [无限与永恒：两层重置的阅读地图](/player/gameplay/progression-infinity-eternity)
 - [永恒](/player/gameplay/eternity)
 - [时间研究](/player/gameplay/time-studies)
-- [时间研究路线](/player/gameplay/reality-time-studies)
 - [现实](/player/gameplay/reality)
 - [天神](/player/gameplay/celestials)
 - [特殊现实](/player/gameplay/celestial-realities)

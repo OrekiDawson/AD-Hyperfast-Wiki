@@ -7,6 +7,8 @@ tags:
   - 重置
 aliases:
   - "/gameplay/stage-progression"
+  - "/gameplay/progression-infinity-eternity"
+  - "/player/gameplay/progression-infinity-eternity"
 ---
 
 《反物质维度》的成长不是一条不断变大的数字，而是一串会“换尺子”的重置。新档里你盯着反物质和维度；大坍缩后开始积累无限点数；永恒和现实又会清空更低层的进度，换来能影响整套系统的长期资源。
@@ -29,6 +31,8 @@ aliases:
 
 这里容易混淆“无限页面已显示”和“已经打破无限”。前者只是界面可见性，后者要求游戏接受相应的准备条件和行动结果。自动购买器可以减少重复点击，却不能替玩家补齐尚未完成的前置条件；遇到卡住的按钮时，先看[阶段解锁与排障](/player/gameplay/stage-gates)。
 
+刚完成第一次大坍缩时，先看[无限](/player/gameplay/infinity)的 IP、无限维度与挑战；准备进行下一层重置时，再看[永恒](/player/gameplay/eternity)的 EP、里程碑及时间维度。两层重置消耗和保留的资源不同，不能把同一个数值上限当作同一种结算。
+
 ## 从无限到永恒
 
 永恒是下一层重置，而不是一次更大的普通大坍缩。通常需要先发展到第八无限维度、积累足够的 IP，再执行第一次永恒。成功后，低层资源会被清理，换来永恒点数（EP）以及时间研究、永恒挑战等长期系统。[原版永恒页面（修订 3118）](https://antimatterdimensions.wiki.gg/wiki/Eternity?oldid=3118)；打破无限的前置可参阅[原版 Break Infinity 页面（修订 3349）](https://antimatterdimensions.wiki.gg/wiki/Break_Infinity?oldid=3349)。
@@ -39,7 +43,7 @@ aliases:
 
 现实阶段建立在永恒阶段的长期积累之上。时间膨胀、时间研究、EP、成就和现实研究等条件会共同决定第一次现实是否可行。满足条件并执行现实后，游戏会换成现实机器、符文和复兴等更高层系统。[原版现实页面（修订 3235）](https://antimatterdimensions.wiki.gg/wiki/Reality?oldid=3235)
 
-现实的前置不像一条只看单一数字的门槛：研究路径可能影响可用能力，时间膨胀会改变产出节奏，成就也可能参与条件判断。查条件时，应以当前版本的按钮说明和[时间研究与现实](/player/gameplay/reality-time-studies)为准，不要把旧版本攻略里的一个数值当成通用答案。
+现实的前置不像一条只看单一数字的门槛：研究路径可能影响可用能力，时间膨胀会改变产出节奏，成就也可能参与条件判断。查条件时，应以当前版本的按钮说明和[时间研究](/player/gameplay/time-studies)与[现实](/player/gameplay/reality)为准，不要把旧版本攻略里的一个数值当成通用答案。
 
 ## 现实之后的天神
 

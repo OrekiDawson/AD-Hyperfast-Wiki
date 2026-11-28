@@ -33,7 +33,7 @@ aliases:
 
 不一定是资源不够。永恒挑战通常同时检查时间之理、时间研究路径和挑战本身的额外条件。只积累 TT 或 IP，却没有买齐通往入口的研究，按钮仍然不会开放。
 
-打开挑战说明，沿研究树检查前置节点；确认条件后，再决定继续积累资源还是重新规划研究路线。[挑战与真实结算](/player/gameplay/challenges)和[现实与时间研究](/player/gameplay/reality-time-studies)分别解释挑战结算与研究树。
+打开挑战说明，沿研究树检查前置节点；确认条件后，再决定继续积累资源还是重新规划研究路线。[挑战与真实结算](/player/gameplay/challenges)和[时间研究](/player/gameplay/time-studies)分别解释挑战结算与研究树。
 
 ## 入口可见但不可用
 

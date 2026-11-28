@@ -54,7 +54,7 @@ const SEARCH_TERMS = [
   ['build_mod.py', 'developer/build/build-mod-retirement'],
 ];
 
-const OLD_URLS = ['/architecture/kotlin-runtime', '/architecture/android', '/gameplay/challenges', '/build/agp', '/current/project-status'];
+const OLD_URLS = ['/player/gameplay/progression-infinity-eternity', '/gameplay/progression-infinity-eternity', '/player/gameplay/reality-time-studies', '/gameplay/reality-time-studies', '/architecture/kotlin-runtime', '/architecture/android', '/gameplay/challenges', '/build/agp', '/current/project-status'];
 const ARCHIVED_URLS = ['/history/2026-11-15-r113-180min-fail', '/developer/history/2026-11-15-r113-180min-fail'];
 const NEW_PAGES = [
   '/',
@@ -62,8 +62,8 @@ const NEW_PAGES = [
   '/developer/',
   '/player/getting-started/',
   '/player/gameplay/celestials',
-  '/player/gameplay/progression-infinity-eternity',
-  '/player/gameplay/reality-time-studies',
+  '/player/gameplay/stage-progression',
+  '/player/gameplay/time-studies',
   '/player/gameplay/original-vs-mod',
   '/player/mods/',
   '/player/download-and-version/',

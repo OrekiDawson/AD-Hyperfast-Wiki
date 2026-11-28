@@ -113,8 +113,6 @@
     "player/terminology": "术语表",
     "player/original": "原版译文",
     "player/gameplay/stage-progression": "成长路线",
-    "player/gameplay/progression-infinity-eternity": "无限与永恒",
-    "player/gameplay/reality-time-studies": "时间研究路线",
     "player/gameplay/celestial-realities": "特殊现实",
     "player/gameplay/challenge-troubleshooting": "挑战排障",
     "player/gameplay/automation": "智能自动购买器",
@@ -260,10 +258,8 @@
     "player/gameplay": [
       "player/gameplay/stage-progression",
       "player/gameplay/infinity",
-      "player/gameplay/progression-infinity-eternity",
       "player/gameplay/eternity",
       "player/gameplay/time-studies",
-      "player/gameplay/reality-time-studies",
       "player/gameplay/reality",
       "player/gameplay/celestials",
       "player/gameplay/celestial-realities",
@@ -368,10 +364,8 @@
         "entries": [
           "player/gameplay/stage-progression",
           "player/gameplay/infinity",
-          "player/gameplay/progression-infinity-eternity",
           "player/gameplay/eternity",
           "player/gameplay/time-studies",
-          "player/gameplay/reality-time-studies",
           "player/gameplay/reality",
           "player/gameplay/celestials",
           "player/gameplay/celestial-realities"

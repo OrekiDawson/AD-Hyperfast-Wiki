@@ -9,17 +9,17 @@ aliases:
   - "/current/release-status"
 ---
 
-本页的当前版本身份取自 release-gate-policy.json（b0e0881b；源码定位：OrekiDawson/AD-Oreki-Edition-Android@b0e0881b5eadabf40e2eb35ef8547e5aa56d40ae/scripts/release-gate-policy.json）；“公开稳定 Release”指向 [Android 3.21.0（a12b5cd6）](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases/tag/android-update-3.21.0-a12b5cd6)。
+本页保留 release-gate-policy.json 的历史配置示例（b0e0881b；源码定位：OrekiDawson/AD-Oreki-Edition-Android@b0e0881b5eadabf40e2eb35ef8547e5aa56d40ae/scripts/release-gate-policy.json）；“公开稳定 Release”指向 [Android 3.21.0（a12b5cd6）](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases/tag/android-update-3.21.0-a12b5cd6)。
 
 “APK 能安装”不是“版本可以发布”。Android 交付链把一个候选包看成一组必须同时成立的关系：版本身份指向正确的基线，签名允许正确的安装/升级，产物内容与源码和工具一致，关键玩法与存档没有回归，最后同一个已核验的 APK 才能被复制到各个交付渠道。本页讲这套判定如何工作，不把某一轮发布过程改写成时间线。
 
 ## 版本身份先于版本号大小
 
-当前 Android 仓库把发布身份集中写在 scripts/release-gate-policy.json（源码定位：OrekiDawson/AD-Oreki-Edition-Android@b0e0881b5eadabf40e2eb35ef8547e5aa56d40ae/scripts/release-gate-policy.json）。其中明确了：
+Android 仓库把发布身份集中写在 scripts/release-gate-policy.json（源码定位：OrekiDawson/AD-Oreki-Edition-Android@b0e0881b5eadabf40e2eb35ef8547e5aa56d40ae/scripts/release-gate-policy.json）。该历史配置明确了：
 
 - 官方基线版本是 3.21.0；
-- 当前开发身份的 versionCode 是 30210002，modVersion 是 1.0.2，状态为 development；
-- 历史已发布上限是 30210001；
+- 当时开发身份的 versionCode 是 30210002，modVersion 是 1.0.2，状态为 development；
+- 当时已发布上限是 30210001；
 - 包名是 net.oreki.antimatterdimensions；
 - 真实新档的目标上限是 10800 秒；
 - 必需检查包括安装升级、启动、签名版本、阶段门禁、自动购买器、存档导入和 GUI；Android 与 Web 都必须有完成证据。
@@ -50,6 +50,18 @@ Android 仓库当前公开的稳定 Release 是  [Android 3.21.0（a12b5cd6）](
 a12b5cd620280465805ec844ea9a8554277e51d87d769dde4120fa5db842da87
 
 这个事实只说明该 Release 资产可下载且身份可追溯，不自动替当前开发候选背书。开发候选必须按当前策略重新满足签名、安装升级、玩法、存档、GUI、双端和渠道门禁；历史 Release 的哈希不能移植到新 APK 上。
+
+### 当前预发布版（2026 年 11 月 29 日核对）
+
+[Android 3.21.0 / MOD 1.0.3 测试预发布](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases/tag/android-prerelease-3.21.0-32e5553f) 已公开，版本码为 `30210003`，APK 大小为 81,771,919 字节，源码 Commit 为 `bf53e4bcfd2431d7a3b894fcef19251fb900b6db`。资产 SHA-256：
+
+`32e5553f0562a8d4c9d6bdea3ead3fa1384faf2c9643bf452a1cdd8a9c579a91`
+
+发布说明记载完整 Release 构建、独立验签、API 37 覆盖安装及旧档保留；签名为历史证书的 V3.0。该包仍为预发布，Android 节奏验收为 **PACING FAIL**。本 APK 的 EC8 完整结算及后续挑战、终局、终局后稳定性和原版存档往返尚待完整验收。
+
+后续开发版的继承存档已完成 EC1–EC12 各 5 次真实结算及首次现实重置，但这些修复没有打入此 APK。继承档不能证明新档节奏合格。
+
+截至核对日期，GitHub 的 Latest 正式 Release 仍为上文的 a12b5cd6。预发布与稳定版是不同交付资格，不能因较高的版本码或渠道交付完成而相互替代。
 
 ## 排障顺序
 

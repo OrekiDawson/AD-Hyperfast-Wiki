@@ -12,6 +12,12 @@ aliases:
 
 Android 版本请从  [AD MOD Android Releases](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases)  进入。优先选择正式 Release，在发布页核对 APK 资产、版本标签和说明；不要把 Draft、预发布或失败候选当成稳定包。
 
+## 当前测试预发布
+
+截至 2026 年 11 月 29 日，可在 [MOD 1.0.3 预发布页面](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases/tag/android-prerelease-3.21.0-32e5553f) 下载 Android 3.21.0 测试包。它改进了存档载入、永恒结算及部分永恒挑战自动推进，但节奏验收仍未通过，完整后期挑战与通关也尚未验收。后续开发版的修复不一定包含在这个 APK 中。
+
+想体验新功能或协助测试时可以选择预发布；日常继续游玩建议优先选择正式 Release，并保留独立存档备份。[发布资格](/developer/current/release-status)提供产物身份及验证范围。
+
 ## 安装前先保护存档
 
 1. 在游戏内导出存档，并把文本或文件放到应用之外；不要只依赖自动保存。

@@ -11,6 +11,7 @@ aliases:
   - "/player/gameplay/autosave"
   - "/player/gameplay/save-compatibility"
   - "/faq/saves-and-compatibility"
+  - "/player/faq/saves-and-compatibility"
 ---
 
 存档安全有两个相互衔接的环节：先确认当前进度已经保存，并保留一份独立备份；需要更新、换平台或回退时，再用备份验证目标版本是否能正确读写。能打开导入窗口，不等于存档已经安全迁移。
@@ -47,13 +48,13 @@ aliases:
 
 ## 怎样判断导入真的正常
 
-导入副本后，先看阶段和关键资源是否仍在预期范围，再检查研究、成就、自动购买器和重置按钮是否成套可用。随后正常保存、关闭并重新打开，确认状态仍能读出。一次导入后页面能打开，不足以证明跨平台或跨版本兼容。
+导入副本后，先看阶段和关键资源是否仍在预期范围，再检查研究、成就、永久升级、最近一次重置记录、自动购买器和重置按钮是否成套可用。随后正常保存、关闭并重新打开，确认状态仍能读出。一次导入后页面能打开，不足以证明跨平台或跨版本兼容。
 
 现实是更高层的重置，会清除许多永恒阶段的临时进度和当前时间研究配置；现实机器、符文和相关奖励则成为下一轮成长的基础。因此，现实后看到时间研究配置消失，并不等于存档损坏。真正需要警惕的是永久进度无故消失、存档反复回退，或重启后出现无法解释的资源变化。
 
 ## 发现异常时先保护现场
 
-停止反复导入和清除数据，保留原始备份、当前目标版本、异常出现前的操作和必要截图。不要为了“再试一次”把唯一正常副本覆盖掉。存档可能包含完整进度和设置，不应公开贴到无关聊天或 Issue。
+停止反复导入和清除数据，分别保留原始备份与异常发生后的副本，记录当前目标版本、异常出现前的操作和必要截图。不要为了“再试一次”把唯一正常副本覆盖掉。存档可能包含完整进度和设置，不应公开贴到无关聊天或 Issue。
 
 如果只是重置后数字变小，先确认这是否属于合法重置的清除范围；如果阶段凭空倒退、研究与成就不成套，或导入后第一次保存回到旧档，再按[玩家常见问题](/player/faq/)反馈，并说明 Android/Web、原版/MOD、版本、存档来源，以及异常是否能在重启后复现。
 
@@ -61,4 +62,4 @@ aliases:
 
 [下载与版本](/player/download-and-version/) · [原版行为与 MOD 修改](/player/gameplay/original-vs-mod) · [阶段门禁](/player/gameplay/stage-gates) · [玩家常见问题](/player/faq/)
 
-原版导出入口可参阅 [Antimatter Dimensions Wiki 的存档页面](https://antimatterdimensions.wiki.gg/wiki/Save)；平台实现和 MOD 行为可能不同，具体保留项以当前版本为准。
+原版导出入口可参阅 [Antimatter Dimensions Wiki 的存档页面](https://antimatterdimensions.wiki.gg/wiki/Save)；原版的[存档库](https://antimatterdimensions.wiki.gg/wiki/Save_Bank?oldid=3131)和[现实](https://antimatterdimensions.wiki.gg/wiki/Reality?oldid=3235)可用于了解背景；平台实现和 MOD 行为可能不同，具体保留项以当前版本为准。

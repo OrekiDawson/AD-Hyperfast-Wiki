@@ -53,4 +53,4 @@ Android 和 Web 都使用本 MOD 这个名称，却不是同一份程序。Andro
 - 原版网页源码固定基线（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/）
 - [双端行为一致性](/developer/architecture/parity)：面向开发者的实现与行为契约说明。
 
-继续阅读：[MOD 玩法改动：数值、解锁与自动化](/player/gameplay/mod-changes) · [智能自动购买器](/player/gameplay/automation) · [存档安全](/player/gameplay/saves)
+继续阅读：[MOD 玩法改动：数值、解锁与自动化](/player/gameplay/original-vs-mod) · [智能自动购买器](/player/gameplay/automation) · [存档安全](/player/gameplay/saves)

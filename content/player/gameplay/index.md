@@ -28,7 +28,6 @@ aliases:
 ## 本 MOD 的差异
 
 - [原版与 MOD](/player/gameplay/original-vs-mod)
-- [MOD 玩法改动](/player/gameplay/mod-changes)
 - [平台差异](/player/gameplay/platform-differences)
 
 原版机制以官方 3.21.0 基线与 Web 冻结上游的读码结果为准，社区 Wiki（[Antimatter Dimensions Wiki](https://antimatterdimensions.wiki.gg/index.php?title=Antimatter_Dimensions&oldid=3325)）用于概念与分类参照。MOD 改过的阈值、倍率与自动化行为会在对应条目里单独标注；两端的集中对照见 [原版行为与 MOD 修改](/player/gameplay/original-vs-mod)。

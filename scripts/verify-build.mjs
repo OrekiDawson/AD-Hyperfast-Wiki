@@ -184,6 +184,13 @@ const LEGACY_URLS = [
   "gameplay/progression-infinity-eternity",
   "player/gameplay/reality-time-studies",
   "gameplay/reality-time-studies",
+  "player/faq/automation-and-unlocks",
+  "player/faq/automation-and-saves",
+  "faq/automation-and-saves",
+  "player/faq/saves-and-compatibility",
+  "faq/saves-and-compatibility",
+  "player/gameplay/mod-changes",
+  "gameplay/mod-changes",
 ]
 for (const slug of LEGACY_URLS) {
   const aliasFile = path.join(PUB, slug + ".html")
@@ -235,6 +242,13 @@ const LEGACY_URL_TARGETS = {
   "gameplay/progression-infinity-eternity": "player/gameplay/stage-progression",
   "player/gameplay/reality-time-studies": "player/gameplay/time-studies",
   "gameplay/reality-time-studies": "player/gameplay/time-studies",
+  "player/faq/automation-and-unlocks": "player/gameplay/automation",
+  "player/faq/automation-and-saves": "player/gameplay/automation",
+  "faq/automation-and-saves": "player/gameplay/automation",
+  "player/faq/saves-and-compatibility": "player/gameplay/saves",
+  "faq/saves-and-compatibility": "player/gameplay/saves",
+  "player/gameplay/mod-changes": "player/gameplay/original-vs-mod",
+  "gameplay/mod-changes": "player/gameplay/original-vs-mod",
 }
 for (const [legacy, target] of Object.entries(LEGACY_URL_TARGETS)) {
   const aliasFile = path.join(PUB, legacy + ".html")
@@ -307,7 +321,7 @@ if (fs.existsSync(contentIndexPath)) {
   if (!keys.some((key) => key === "developer" || key.startsWith("developer/"))) {
     fail("Quartz 搜索索引缺少开发者专区")
   }
-  for (const retired of ["player/gameplay/progression-infinity-eternity", "player/gameplay/reality-time-studies"]) {
+  for (const retired of ["player/gameplay/progression-infinity-eternity", "player/gameplay/reality-time-studies", "player/faq/automation-and-unlocks", "player/faq/saves-and-compatibility", "player/gameplay/mod-changes"]) {
     if (keys.includes(retired)) fail("合并后的旧入口仍在搜索索引: " + retired)
   }
   for (const legacy of ["gameplay", "original", "architecture", "history"]) {

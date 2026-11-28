@@ -118,13 +118,10 @@
     "player/gameplay/automation": "智能自动购买器",
     "player/gameplay/stage-gates": "阶段解锁",
     "player/gameplay/original-vs-mod": "原版与 MOD",
-    "player/gameplay/mod-changes": "MOD 玩法改动",
     "player/gameplay/platform-differences": "平台差异",
     "player/download-and-version/android": "Android 安装与升级",
     "player/download-and-version/web": "Web 入口与缓存",
     "player/faq/progression": "进度与挑战",
-    "player/faq/saves-and-compatibility": "存档与兼容",
-    "player/faq/automation-and-unlocks": "自动化与解锁",
     "player/original/ow-achievements": "成就",
     "player/original/ow-charged-infinity-upgrades": "充能无限升级",
     "player/original/ow-save-bank": "存档库",
@@ -269,14 +266,11 @@
       "player/gameplay/stage-gates",
       "player/gameplay/saves",
       "player/gameplay/original-vs-mod",
-      "player/gameplay/mod-changes",
       "player/gameplay/platform-differences"
     ],
     "player/faq": [
       "player/faq/platform-and-version",
-      "player/faq/progression",
-      "player/faq/automation-and-unlocks",
-      "player/faq/saves-and-compatibility"
+      "player/faq/progression"
     ],
     "player/original": [
       "player/original/ow-antimatter-dimensions",
@@ -385,7 +379,6 @@
         "label": "MOD 差异",
         "entries": [
           "player/gameplay/original-vs-mod",
-          "player/gameplay/mod-changes",
           "player/gameplay/platform-differences"
         ]
       }

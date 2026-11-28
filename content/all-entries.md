@@ -1,12 +1,12 @@
 ---
 title: "全部条目"
-description: "按主题与中文标题浏览 反物质维度 MOD Wiki 的 145 个正式条目"
+description: "按主题与中文标题浏览 反物质维度 MOD Wiki 的 142 个正式条目"
 tags:
   - 导航
   - 索引
 ---
 
-这里列出当前公开发布的 **145** 个正式条目。草稿、内部归档、兼容入口和重定向不计入索引。
+这里列出当前公开发布的 **142** 个正式条目。草稿、内部归档、兼容入口和重定向不计入索引。
 
 ## 玩家专区
 
@@ -34,14 +34,11 @@ tags:
 - [阶段解锁](/player/gameplay/stage-gates)
 - [存档](/player/gameplay/saves)
 - [原版与 MOD](/player/gameplay/original-vs-mod)
-- [MOD 玩法改动：数值、解锁与自动化](/player/gameplay/mod-changes)
 - [Android 与 Web：版本和行为差异](/player/gameplay/platform-differences)
 - [MOD 介绍](/player/mods)
 - [玩家常见问题](/player/faq)
 - [平台与版本](/player/faq/platform-and-version)
 - [FAQ：入门、阶段与挑战](/player/faq/progression)
-- [自动化与阶段入口](/player/faq/automation-and-unlocks)
-- [存档与兼容性](/player/faq/saves-and-compatibility)
 - [玩家术语表](/player/terminology)
 - [原版译文](/player/original)
 - [原版:反物质维度（游戏机制）](/player/original/ow-antimatter-dimensions)

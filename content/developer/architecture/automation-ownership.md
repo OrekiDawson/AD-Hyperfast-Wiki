@@ -38,7 +38,7 @@ tags:
 
 较新固定提交 b0a8bce 已在大坍缩策略里把 `playerClosedCrunch` 固定为 false，并在受管对账路径清除旧单项闩锁。另一方面，`OrekiAutoEternityAdoption` 仍持久化 `userClosed`，且明确关闭后会阻止通常的自动恢复；满足条件的现实复位才可能重新接管。于是两个购买器即使表现为同一个 false，背后的恢复路径却不一样。这是需要消除的实现差距，而不是新的产品授权。
 
-## 一次恢复请求如何不变成死循环
+## 永远到不了的第十秒
 
 历史 pending 机制仍提供一个值得保留的工程经验。`noteManagedActiveDisabled()` 只在首次观察到差异时登记到期时间，`consumeManagedActiveRestoreDue()` 到期后消费一次，`clearManagedActivePending()` 或 `clearAllManagedActivePending()` 在不再适用时清除登记。
 
@@ -60,6 +60,11 @@ tags:
 注意最后一列还不是写入许可。在同一个 tick 重复对账，或总开关已经停止托管时，不能因为目标不同就直接调用 `GameApi`。
 
 `OrekiAutomationScheduler.allow(taskId)` 在历史固定实现中再检查 MOD 与原版总开关、任务注册、同帧名额、失败冷却、no-op 静默窗、全局节拍及预约。配置对账资格与具体游戏动作许可应分别检查，不能用其中一个判断代替另一个。
+
+<details>
+<summary>想一想：同一个 tick，谁该写第二次？</summary>
+<p>假设某配置实际值为 false，目标值为 true，当前 tick 为 42。第一次对账成功写入后，已应用 tick 也成为 42；同拍若界面再次改变实际值，纯判据仍应拒绝重复对账。下一次有效 tick 到来时再重新读取实际状态、目标和总开关。这是独占托管节拍的示意，不是对所有发行版执行路径的断言。</p>
+</details>
 
 ## 一次调用的结果
 

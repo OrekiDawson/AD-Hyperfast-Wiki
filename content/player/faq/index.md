@@ -75,7 +75,7 @@ Android 使用 [Android Releases](https://github.com/OrekiDawson/AD-Oreki-Editio
 
 ## 存档与游戏体验
 
-### 能把 Android 存档直接放到 Web 吗？
+### Android 存档能导入 Web 吗？
 
 同平台原版与 MOD 双向兼容是项目目标，但跨平台、跨版本的存档格式不能仅凭资源名称相同就判定兼容。在独立槽或测试环境导入备份，核对挑战、研究、成就和重置记录，再重新打开确认保存结果。详见[存档](/player/gameplay/saves)。
 
@@ -86,6 +86,10 @@ Android 使用 [Android Releases](https://github.com/OrekiDawson/AD-Oreki-Editio
 ### 三小时一定能通关吗？
 
 约 180 分钟是真实新档体验目标，不是计时器解锁。不同版本、设备与操作方式可能改变耗时，实际验证记录见[项目状态](/developer/current/project-status)。
+
+### 为什么叫无限却有上限？
+
+第一次无限的反物质门槛约为 1.80e308，接近 IEEE 754 双精度浮点数能表示的最大有限数。游戏把一个计算机数值边界变成了玩法目标；后来又让玩家「打破」它。这里的无限是游戏术语，不是数学中真正没有尽头的无穷大。见[无限](/player/gameplay/infinity)。
 
 ## 报告问题
 

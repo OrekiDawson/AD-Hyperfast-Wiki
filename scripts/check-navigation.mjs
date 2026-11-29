@@ -85,7 +85,17 @@ for (const file of formal) {
     }
   }
 }
+// 关闭虚拟目录页后，正式分类必须有真实、未归档的 index.md。
+for (const dir of directoryChildren.keys()) {
+  if (!formalRoutes.has("/" + dir))
+    errors.push("正式分类缺少可发布的 index.md：" + dir)
+}
 const config = fs.readFileSync(path.join(root, "quartz.config.yaml"), "utf8")
+const pluginBlocks = config.split(/^\s{2}-\s+source:\s*/m).slice(1)
+const scalarValue = (value) => value.trim().replace(/\s+#.*$/, "").trim().replace(/^(?:"([^"]*)"|'([^']*)')$/, (_, a, b) => a ?? b)
+const folderBlocks = pluginBlocks.filter(block => scalarValue(block.split(/\r?\n/, 1)[0]) === "@quartz-community/folder-page")
+if (folderBlocks.length !== 1 || scalarValue(folderBlocks[0]?.match(/^\s{4}enabled:\s*([^\r\n]*)$/m)?.[1] ?? "") !== "false")
+  errors.push("禁止 Quartz 自动生成分类笔记列表")
 const navigationModelPath = path.join(root, "scripts/navigation-model.json")
 if (!fs.existsSync(navigationModelPath)) errors.push("缺少唯一导航模型：scripts/navigation-model.json")
 const navigationModel = fs.existsSync(navigationModelPath)

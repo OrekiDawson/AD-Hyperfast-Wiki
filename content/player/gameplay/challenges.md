@@ -6,6 +6,8 @@ tags:
   - 挑战
 aliases:
   - "/gameplay/challenges"
+  - "/gameplay/challenge-troubleshooting"
+  - "/player/gameplay/challenge-troubleshooting"
 ---
 
 假如你刚刚建立起稳定的生产链，游戏突然规定：每次买东西，所有产出都要暂停。还会按照平时的习惯不停点击吗？
@@ -65,7 +67,23 @@ EC11 和 EC12 对研究路径另有要求，且与时间膨胀的解锁密切相
 
 现实更新之前的桌面版 NC7 曾让每十个维度的购买倍率在 0.30 与 10 之间随机变化。后来，这条规则改为由维度提升决定，不再使用原来的随机机制。旧版挑战编号也曾重排，因此阅读较早的攻略时，最好先核对关卡描述，而不是只看编号。
 
-更完整的规则与奖励见[普通挑战](/player/original/ow-normal-challenges)、[无限挑战](/player/original/ow-infinity-challenges)、[永恒挑战](/player/original/ow-eternity-challenges)。如果当前挑战没有按预期结算，参见[挑战排障](/player/gameplay/challenge-troubleshooting)；MOD 自动化见[智能自动购买器](/player/gameplay/automation)。
+更完整的规则与奖励见[普通挑战](/player/original/ow-normal-challenges)、[无限挑战](/player/original/ow-infinity-challenges)、[永恒挑战](/player/original/ow-eternity-challenges)。MOD 自动化见[智能自动购买器](/player/gameplay/automation)。
+
+## 挑战卡住时怎样判断
+
+### 入口不可用
+
+先确认所处阶段，再核对资源、累计次数与研究前置。普通挑战、无限挑战和永恒挑战不使用同一套条件；EC 尤其需要沿[时间研究](/player/gameplay/time-studies)核对实际购买的路径、TT 和额外要求。详见[阶段解锁](/player/gameplay/stage-gates)。
+
+### 产量下降或迟迟未结算
+
+重新阅读本关限制，检查常用维度、升级或自动购买器是否被禁用。若没有可行的突破口，可以退出并先取得更高的永久加成，再回来尝试。达到目标后仍需按对应挑战的规则完成结算；检查挑战记录、完成次数和奖励是否更新，离开挑战、正常保存并重新进入后记录应当仍然存在。
+
+永恒挑战首通不等于五次全部完成，后续目标可能更高；普通和无限挑战的首通奖励不会随重复游玩无限叠加。若自动化反复尝试却没有收益，应区分资源不足、合法动作没有效果（no-op）、前置不满足与实际失败，参见[自动化](/player/gameplay/automation)。
+
+### 保存后记录回退
+
+停止覆盖存档，分别保留导入前备份与异常副本；记录平台、版本、挑战类型、结算动作及重启前后的完成次数。按[存档](/player/gameplay/saves)排查跨平台或跨版本迁移，不要通过编辑存档或强行跳转补写挑战记录。MOD 调整的门槛以对应版本为准，见[原版与 MOD](/player/gameplay/original-vs-mod)。
 
 ## 资料来源
 - [Normal Challenges](https://antimatterdimensions.wiki.gg/index.php?title=Normal_Challenges&oldid=3341)。

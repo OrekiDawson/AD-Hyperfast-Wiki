@@ -228,6 +228,23 @@ const LEGACY_URLS = [
   "troubleshooting/save-compatibility",
   "player/gameplay/autosave",
   "player/gameplay/save-compatibility",
+  "player/gameplay/progression-infinity-eternity",
+  "gameplay/progression-infinity-eternity",
+  "player/gameplay/reality-time-studies",
+  "gameplay/reality-time-studies",
+  "player/faq/automation-and-unlocks",
+  "player/faq/automation-and-saves",
+  "faq/automation-and-saves",
+  "player/faq/saves-and-compatibility",
+  "faq/saves-and-compatibility",
+  "player/gameplay/mod-changes",
+  "gameplay/mod-changes",
+  "player/gameplay/challenge-troubleshooting",
+  "gameplay/challenge-troubleshooting",
+  "player/faq/progression",
+  "faq/progression",
+  "player/faq/platform-and-version",
+  "faq/platform",
 ]
 for (const slug of LEGACY_URLS) {
   const aliasFile = path.join(PUB, slug + ".html")
@@ -275,6 +292,23 @@ const LEGACY_URL_TARGETS = {
   "troubleshooting/save-compatibility": "developer/troubleshooting/save-compatibility",
   "player/gameplay/autosave": "player/gameplay/saves",
   "player/gameplay/save-compatibility": "player/gameplay/saves",
+  "player/gameplay/progression-infinity-eternity": "player/gameplay/stage-progression",
+  "gameplay/progression-infinity-eternity": "player/gameplay/stage-progression",
+  "player/gameplay/reality-time-studies": "player/gameplay/time-studies",
+  "gameplay/reality-time-studies": "player/gameplay/time-studies",
+  "player/faq/automation-and-unlocks": "player/gameplay/automation",
+  "player/faq/automation-and-saves": "player/gameplay/automation",
+  "faq/automation-and-saves": "player/gameplay/automation",
+  "player/faq/saves-and-compatibility": "player/gameplay/saves",
+  "faq/saves-and-compatibility": "player/gameplay/saves",
+  "player/gameplay/mod-changes": "player/gameplay/original-vs-mod",
+  "gameplay/mod-changes": "player/gameplay/original-vs-mod",
+  "player/gameplay/challenge-troubleshooting": "player/gameplay/challenges",
+  "gameplay/challenge-troubleshooting": "player/gameplay/challenges",
+  "player/faq/progression": "player/gameplay/stage-gates",
+  "faq/progression": "player/gameplay/stage-gates",
+  "player/faq/platform-and-version": "player/faq",
+  "faq/platform": "player/faq",
 }
 for (const [legacy, target] of Object.entries(LEGACY_URL_TARGETS)) {
   const aliasFile = path.join(PUB, legacy + ".html")
@@ -291,8 +325,8 @@ for (const slug of [
   "developer/index",
   "developer/architecture/parity",
   "developer/build/apk-signing",
-  "player/gameplay/progression-infinity-eternity",
-  "player/gameplay/reality-time-studies",
+  "player/gameplay/stage-progression",
+  "player/gameplay/time-studies",
   "player/gameplay/celestials",
   "player/gameplay/original-vs-mod",
   "player/original/index",
@@ -346,6 +380,9 @@ if (fs.existsSync(contentIndexPath)) {
   }
   if (!keys.some((key) => key === "developer" || key.startsWith("developer/"))) {
     fail("Quartz 搜索索引缺少开发者专区")
+  }
+  for (const retired of ["player/gameplay/progression-infinity-eternity", "player/gameplay/reality-time-studies", "player/faq/automation-and-unlocks", "player/faq/saves-and-compatibility", "player/gameplay/mod-changes", "player/gameplay/challenge-troubleshooting", "player/faq/progression", "player/faq/platform-and-version"]) {
+    if (keys.includes(retired)) fail("合并后的旧入口仍在搜索索引: " + retired)
   }
   for (const legacy of ["gameplay", "original", "architecture", "history"]) {
     if (keys.some((key) => key === legacy || key.startsWith(legacy + "/"))) {

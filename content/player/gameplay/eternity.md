@@ -78,6 +78,12 @@ $M$ 是 EP 倍率，$IP_{max}$ 是本轮永恒达到过的最高 IP。基础情�
 
 这就是早期可以考虑快速永恒的原因：相同的 1 EP，第二次永恒还可能带来减少以后每轮恢复成本的里程碑。上表仅为原版部分里程碑；移动端离线效果和 MOD 调度行为另有区别。完整奖励见[原版永恒里程碑](/player/original/ow-eternity-milestones)。
 
+### 一场昂贵的懒觉
+
+在原版，第 6 次永恒解锁一项离线收益：在适用条件下，每分钟获得过去最佳 EP 每分钟收益的 25%。例如历史最佳速度为每分钟 40 EP，离线 10 分钟的理论收益就是 100 EP；其他离线里程碑生效或离线进度关闭时，这一计算不适用。
+
+这里有一个容易忽略的区别：这不是把最后一轮生产简单地继续十分钟，而是用过去的最佳效率计算另一种收入。第 200 次（桌面版）及第 1,000 次永恒的离线里程碑则分别可以提供永恒次数和无限次数，三种离线奖励不能同时领取。移动版的门槛与条件有区别，详见[原版永恒里程碑](/player/original/ow-eternity-milestones)。
+
 ## 让时间参与生产
 
 第三组维度登场了。时间维度使用 EP 购买，第一时间维度生产时间碎片，高阶维度照例生产低一阶。时间碎片会带来计数频率升级，于是原本遥远的永恒层又回头作用于最早的反物质维度。
@@ -98,7 +104,12 @@ $M$ 是 EP 倍率，$IP_{max}$ 是本轮永恒达到过的最高 IP。基础情�
 
 无限次数虽然不能花，却可以存进银行。原版时间研究 191（400 TT）要求完成一次 EC10 并拥有研究 181；其效果是永恒时将 5% 的无限次数存入银行，向下取整。
 
-如果当前有 10,000 次可计入的无限次数，便能保存其中 500 次。这里的“可计入”很重要：它不是把所有历史无限次数无条件复制一份，而是按研究效果从本轮结算时可用的次数中取 5%，并向下取整。于是本来会随重置消失的一部分统计数字，也有了长期积累的意义。这个机制与 EP 的消费逻辑完全不同，见[原版时间研究](/player/original/ow-time-studies)。
+银行有个很小的整数门槛：本轮有 19 次可计入的无限，一次也存不下；20 次便能存下 1 次。如果当前有 10,000 次可计入的无限次数，便能保存其中 500 次。这里的“可计入”很重要：它不是把所有历史无限次数无条件复制一份，而是按研究效果从本轮结算时可用的次数中取 5%，并向下取整。于是本来会随重置消失的一部分统计数字，也有了长期积累的意义。这个机制与 EP 的消费逻辑完全不同，见[原版时间研究](/player/original/ow-time-studies)。
+
+<details>
+<summary>银行里的 19 次无限去了哪里？</summary>
+<p>研究 191 的基础效果是取本轮无限次数的 5% 并向下取整。19 × 0.05 = 0.95，取整为零；20 × 0.05 = 1，才会为银行增加一次无限。这不是银行扣掉了 19 次已有存款，而是本次结算没有产生新的存入量。</p>
+</details>
 
 ## 把指数压扁
 
@@ -117,6 +128,7 @@ $$10^x\longmapsto10^{x^{0.75}}.$$
 
 ## 资料来源
 - [Eternity](https://antimatterdimensions.wiki.gg/index.php?title=Eternity&oldid=3118)、永恒奖励与重置（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/eternity.js）。
+- 永恒里程碑定义（同一原版固定提交的 src/core/secret-formula/eternity/eternity-milestones.js）。
 - [Infinity Dimensions](https://antimatterdimensions.wiki.gg/index.php?title=Infinity_Dimensions&oldid=3344)、[Time Studies](https://antimatterdimensions.wiki.gg/index.php?title=Time_Studies&oldid=3343)、[Eternity Challenges](https://antimatterdimensions.wiki.gg/index.php?title=Eternity_Challenges&oldid=3347)。
 - [原版时间维度](/player/original/ow-time-dimensions) · [原版永恒里程碑](/player/original/ow-eternity-milestones) · [原版时间膨胀](/player/original/ow-dilation)。
 

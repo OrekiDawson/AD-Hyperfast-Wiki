@@ -29,6 +29,8 @@ EP 购买最容易看懂：前三个花 1、2、4 EP，共 7 EP；第十个售�
 
 TT 可以跨永恒保留。研究重置（Respec）退还投入树中的 TT，而不会退还当初购买 TT 的反物质、IP 或 EP。这使尝试不同路线成为可能，但不意味着所有路线都能在同一轮免费切换；重置之后仍要重新满足互斥节点的前置和资源条件。
 
+这套价格还有一个颇适合心算的性质：如果从零开始只用 EP 买 TT，拥有 100 EP 最多能买 6 枚，因为前六枚一共花 63 EP，第七枚还要 64 EP。再多攒 27 EP，就能一次买到第七枚。研究树中那些看似零碎的费用，实际上对应了不同的生产目标。
+
 ## 树上的岔路
 
 树上有两次重要的三选一：先决定强化哪一组维度，再选择获得 EP 与 IP 的节奏。光明与黑暗研究另有互斥关系。维度路线与节奏路线是两种不同选择，不应因为名字相近就混为一谈。
@@ -69,6 +71,15 @@ $$
 
 两个时间变量含义不同，这张表只是把相同的假设秒数分别代入两个公式，不是实际存档的路线实测。主动路线平均永恒快于约 7.14 秒时，121 的 EP 乘数超过 35；闲置路线约 881.3 秒后，123 的乘数超过 35。等待更多时间是否划算，还得计入整轮 IP 增长、复制器星系、永恒次数与 EP 每秒收益。研究 141 看的是本次**无限**，123 看的是本次**永恒**，不要把两只钟混在一起。
 
+![主动、被动与闲置研究的基础 EP 乘数曲线](/static/时间研究收益交叉.svg)
+
+*图：把两种不同的用时变量分别代入研究公式，横轴按对数刻度显示秒数。曲线交点只比较 EP 乘数，不表示实际路线效率相同。*
+
+<details>
+<summary>一道选择题：平均 5 秒一轮，已经等了 15 分钟</summary>
+<p>只比较未获相关特权时的单项 EP 乘数，主动研究为 ×50，被动研究为 ×35，闲置研究约 ×35.37。主动路线在这个假设下最高。不过实际游戏中，你不能同时购买三项研究，而不同路线也会改变复制器与 IP 的表现。不能把三种假设的最大值叠到同一份存档上。</p>
+</details>
+
 ### 把研究树读成路径
 
 从研究 111 出发，购买 121 → 131 → 141 → 151，需要 9 + 5 + 4 + 8 = 26 TT；其余两条路线的这段成本相同，但通往不同的挑战入口。这个例子不包含抵达 111 的成本，也不是通关推荐配置。
@@ -83,7 +94,7 @@ $$
 
 $$G=\left\lfloor\frac{\log_{10}R}{1000}\right\rfloor.$$
 
-若复制器数量为 1e3500，基础效果就是三个额外星系。这回你不必展开一串数不清的零，只需要看指数。
+若复制器数量为 1e3500，基础效果就是三个额外星系；即使增长到 1e3999，仍然只有三个，直到 1e4000 才变成四个。这回你不必展开一串数不清的零，只需要看指数。
 
 ## 研究树也是钥匙
 
@@ -103,12 +114,13 @@ EC4 尤其反常：先积累大量无限次数才有资格进入，进去以后�
 
 研究树解决的是怎样分配有限的 TT；第一次现实还要核对重置条件、资源与重置后的保留项。准备结算时，请转到[现实](/player/gameplay/reality)，不要把研究路线当成全部现实前置。原版和 MOD 的具体条件也不能直接混用，详见[原版与 MOD](/player/gameplay/original-vs-mod)。
 
-如果你愿意仔细观察研究树，或许还会发现它没有画出来的内容。[秘密成就](/player/original/ow-achievements-secret-achievements)中有相应的记录，想自己寻找答案的读者可以先跳过。
+研究树还有一个小秘密：原版确实设置了一项名为「Go study in real life instead」的秘密成就，条件与隐藏研究有关。[秘密成就](/player/original/ow-achievements-secret-achievements)中有相应的记录，想自己寻找答案的读者可以先跳过。
 
 完整数值及前置关系见[原版时间研究](/player/original/ow-time-studies)；这篇文章解释研究树的选择逻辑，MOD 的调度与具体差异见 [MOD 改动](/player/gameplay/original-vs-mod)。
 
 ## 资料来源
 - [Time Studies](https://antimatterdimensions.wiki.gg/index.php?title=Time_Studies&oldid=3343)、普通时间研究定义（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/secret-formula/eternity/time-studies/normal-time-studies.js）。
+- 秘密成就定义（同一原版固定提交的 src/core/secret-formula/achievements/secret-achievements.js）。
 - [Eternity Challenges](https://antimatterdimensions.wiki.gg/index.php?title=Eternity_Challenges&oldid=3347)、[Reality](https://antimatterdimensions.wiki.gg/index.php?title=Reality&oldid=3235)。
 - [原版时间膨胀](/player/original/ow-dilation)、[原版薇](/player/original/ow-v)。
 

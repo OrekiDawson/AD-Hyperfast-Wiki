@@ -8,7 +8,7 @@ aliases:
   - "/references/terminology"
 ---
 
-有些词第一次出现时像是按钮名称，玩到后面才会发现它们其实描述的是整套成长逻辑。本表先给出玩家需要的含义；更完整的操作和公式，请沿链接阅读对应条目。术语的原始定义可对照  [Antimatter Dimensions Wiki 的 Terminology 条目](https://antimatterdimensions.wiki.gg/wiki/Terminology)，本站译文会在玩家专区页面中注明本 MOD 的差异。
+有些词第一次出现时像是按钮名称，玩到后面才会发现它们其实描述的是整套成长逻辑。本表先给出玩家需要的含义；更完整的操作和公式，请沿链接阅读对应条目。本表是玩家机制词汇的原创解释，依据各机制条目与原版固定资料；佩勒的特殊用词另见[原版术语](/player/original/ow-terminology)，那篇原版译文并非通用玩法词典。
 
 ## 成长与重置
 
@@ -74,6 +74,11 @@ aliases:
 | 存档导入/导出 | 将当前存档编码为文本并在另一份游戏实例中恢复。操作前应先保留一份原始备份。                                       |
 | 原版          | 本站所译原始 Wiki 对应的《Antimatter Dimensions》规则。原版和 MOD 的数值、界面或自动化差异应分别阅读。 |
 | MOD | 本站介绍的《反物质维度》修改版；它可能调整成长、自动化或界面，不能用原版条目的每个数字替代核对。                        |
+
+## 资料来源
+
+- 原版游戏内帮助（[固定原版提交](https://github.com/IvarK/AntimatterDimensionsSourceCode/commit/5409e320cecef96a917cca1dfb68f1f183e499ca)；源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/secret-formula/h2p.js）。
+- [原版术语（佩勒用词）](/player/original/ow-terminology)，仅用于区分佩勒专门用词与通用玩法术语，原文固定修订为 3098。
 
 ## 继续阅读
 

@@ -51,8 +51,11 @@ jobs:
             exit 1
           }
           result=failure
-          if summary="$(bash "$checker" "$sha" "$PR_NUMBER")"; then
+          checker_log="$RUNNER_TEMP/kody-checker.log"
+          if summary="$(bash "$checker" "$sha" "$PR_NUMBER" 2>&1 | tee "$checker_log")"; then
             result=success
+          else
+            echo "::warning::Kody checker rejected the target: $(tail -n 1 "$checker_log")"
           fi
           [[ -n "$summary" ]] || summary='已核验官方审查结果与所有线程。'
 

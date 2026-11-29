@@ -33,8 +33,8 @@ jobs:
           PR_NUMBER: "177"
           EXPECTED_HEAD_SHA: "4decd4958e84e0f6b7a65ebbdcc938418ac325fd"
           WEB_SOURCE: OrekiDawson/AD-Oreki-Edition-Web
-          WEB_SHA: 536f9edb810aa07040c239bf1353315a6777ae0c
-          WEB_SCRIPT_SHA256: 0a1cd584847d7378043f25e3618f22d121e02f80a71a18869667c1c340d18a2f
+          WEB_SHA: ed1246fa15bc05084dcb21dab2e3321f95364d3b
+          WEB_SCRIPT_SHA256: f29ceb9761ecf88edb965f55b80fe8c8b88d39c330084a5a97f0ec136134413f
         shell: bash
         run: |
           set -euo pipefail
@@ -42,7 +42,7 @@ jobs:
           gh api --header 'Accept: application/vnd.github.raw' \
             "repos/$WEB_SOURCE/contents/scripts/check_kody_review.sh?ref=$WEB_SHA" > "$checker"
           printf '%s  %s\n' "$WEB_SCRIPT_SHA256" "$checker" | sha256sum --check --status
-          [[ "$(wc -c < "$checker")" -eq 3339 ]]
+          [[ "$(wc -c < "$checker")" -eq 4906 ]]
           bash -n "$checker"
 
           sha="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.head.sha')"

@@ -24,6 +24,20 @@ aliases:
 
 原版买齐现实升级后，第一位天神特蕾莎出现。接下来，玩家会发现符文可以献祭，时间能够储存，原本互斥的研究可以同时获得，甚至连维度的等效购买量也可以用非整数表示。许多天神专属机制按真实时间计算，不随普通游戏加速同步变化。
 
+## 七种成长语言
+
+| 天神 | 新的成长对象 | 改变了什么 |
+| --- | --- | --- |
+| 特蕾莎 | 容器、献祭 | 不再使用的符文也有价值 |
+| 鹿颈长 | 遗迹碎片 | 装备效果的多样性有价值 |
+| 无名氏 | 储存时间 | 等待可以转移到更需要的时刻 |
+| 薇 | 空间之理 | 研究互斥不再是永久限制 |
+| 太阳神 | 记忆碎片与记忆 | 以前获得的碎片继续产生收益 |
+| 莱特拉 | 暗能量与奇点 | 购买不再只能用整数表示 |
+| 佩勒 | 残余与现实碎片 | 在失去旧能力后重新建立成长 |
+
+这不是严格的解锁顺序表。它更像七道从不同方向提出的题目：如果货币不再是唯一值得积累的东西，还可以积累什么？
+
 ## 特蕾莎：现实的容器
 
 [特蕾莎](/player/original/ow-teresa)（Teresa），现实之神。她的玩法从一个可以投入现实机器的容器开始；投入到一定程度，就能开放新的奖励。原版容器达到 1e14 RM 后开放她的现实，那里 IP 与 EP 收益受到 $x^{0.55}$ 的削弱。
@@ -34,7 +48,7 @@ aliases:
 
 [鹿颈长](/player/original/ow-effarig)（Effarig）的名字本身就藏着一个玩笑：把 Giraffe（长颈鹿）倒着写，恰好是 Effarig。社区 Wiki 所引的开发日志将它与开发者 SpectralFlame 经常被误认成长颈鹿的头像联系起来。开发阶段，这位天神还与特蕾莎交换过名字，机制却没有交换。
 
-原版将特蕾莎的容器灌满至 1e24 RM，即可解锁鹿颈长。每次现实可以获得遗迹碎片，收益与 EP 和使用过的不同符文类型有关；这些碎片能换取符文筛选、自动选择等功能。
+原版将特蕾莎的容器灌满至 1e24 RM，即可解锁鹿颈长。每次现实可以获得遗迹碎片，收益与 EP 和当前装备的不同符文效果种类数有关；这些碎片能换取符文筛选、自动选择等功能。
 
 鹿颈长的现实分无限、永恒、现实三层。你将在缩减后的规则下，再走一遍熟悉的三次重置。这一次，之前好不容易建立的符文组合会受到新的限制。
 
@@ -56,7 +70,7 @@ aliases:
 
 [太阳神](/player/original/ow-ra)（Ra）的主题是记忆。此前四位天神的能力在这里重新成为成长对象：记忆碎片生产记忆，记忆等级进一步开放符文炼金和多种便利性功能。
 
-你不必抛下之前学到的所有东西，去理解一个完全陌生的生产链。许多曾经见过的机制，在新的规则下会再次获得意义。
+太阳神的生产链只有两层，却和开局的维度有相似之处：碎片并不是最终购买力，而是持续生产记忆的来源。碎片本身又可以在特殊现实中增加，于是积累时间和增加生产能力再次成为两种选择。具体算例见[特殊现实](/player/gameplay/celestial-realities)。
 
 ## 莱特拉：连续的维度
 
@@ -79,17 +93,7 @@ aliases:
 <p><a class="internal" href="/player/original/ow-teresa">特蕾莎</a> · <a class="internal" href="/player/original/ow-effarig">鹿颈长</a> · <a class="internal" href="/player/original/ow-nameless-ones">无名氏</a> · <a class="internal" href="/player/original/ow-v">薇</a> · <a class="internal" href="/player/original/ow-ra">太阳神</a> · <a class="internal" href="/player/original/ow-laitela">莱特拉</a> · <a class="internal" href="/player/original/ow-pelle">佩勒</a></p>
 </nav>
 
-## 七位天神速查
-
-| 天神 | 代表性机制 |
-| --- | --- |
-| 特蕾莎 | 符文献祭 |
-| 鹿颈长 | 遗迹碎片、符文管理 |
-| 无名氏 | 时间储存、超立方体 |
-| 薇 | 特殊成就、空间之理 |
-| 太阳神 | 记忆、符文炼金 |
-| 莱特拉 | 暗物质、奇点、连续统 |
-| 佩勒 | 毁灭、裂痕 |
+## 深入阅读
 
 各天神的原版详细数值及故事见上面的独立条目，MOD 差异见 [MOD 改动](/player/gameplay/original-vs-mod)，特殊现实操作见[特殊现实](/player/gameplay/celestial-realities)。
 
@@ -103,6 +107,7 @@ aliases:
 - [天神导航原版译文](/player/original/ow-celestial-navigation)及上文各天神原版译文；原始修订、作者与许可见各页来源区。
 - [鹿颈长](https://antimatterdimensions.wiki.gg/index.php?title=Effarig&oldid=3371)：名字的来源与开发历史。
 - [无名氏](https://antimatterdimensions.wiki.gg/index.php?title=The_Nameless_Ones&oldid=3372)：储存时间、谜题和旧内部名称。
+- 鹿颈长遗迹碎片与记忆生产（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/celestials/ 下的 effarig.js、ra/ra.js）。
 - [特蕾莎](https://antimatterdimensions.wiki.gg/index.php?title=Teresa&oldid=3370)、[原版成就表](https://antimatterdimensions.wiki.gg/index.php?title=Achievements&oldid=3363)。
 
 本文依据原版社区 Wiki 的资料独立编写，涉及其内容的改编按  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)  共享；原文贡献者见各固定修订的页面历史。

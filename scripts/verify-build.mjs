@@ -219,6 +219,7 @@ const LEGACY_URLS = [
   "current/project-status",
   "current/release-status",
   "current/known-issues",
+  "developer/current/known-issues",
   "getting-started/editorial-guidelines",
   "getting-started/how-to-use",
   "getting-started/project-overview",
@@ -282,7 +283,8 @@ const LEGACY_URL_TARGETS = {
   "gameplay/stage-gates": "player/gameplay/stage-gates",
   "current/project-status": "developer/current/project-status",
   "current/release-status": "developer/current/release-status",
-  "current/known-issues": "developer/current/known-issues",
+  "current/known-issues": "developer/architecture/scheduler-state-machine",
+  "developer/current/known-issues": "developer/architecture/scheduler-state-machine",
   "getting-started/editorial-guidelines": "developer/editorial-guidelines",
   "getting-started/how-to-use": "how-to-use",
   "getting-started/project-overview": "developer/project-overview",
@@ -381,7 +383,7 @@ if (fs.existsSync(contentIndexPath)) {
   if (!keys.some((key) => key === "developer" || key.startsWith("developer/"))) {
     fail("Quartz 搜索索引缺少开发者专区")
   }
-  for (const retired of ["player/gameplay/progression-infinity-eternity", "player/gameplay/reality-time-studies", "player/faq/automation-and-unlocks", "player/faq/saves-and-compatibility", "player/gameplay/mod-changes", "player/gameplay/challenge-troubleshooting", "player/faq/progression", "player/faq/platform-and-version"]) {
+  for (const retired of ["player/gameplay/progression-infinity-eternity", "player/gameplay/reality-time-studies", "player/faq/automation-and-unlocks", "player/faq/saves-and-compatibility", "player/gameplay/mod-changes", "player/gameplay/challenge-troubleshooting", "player/faq/progression", "player/faq/platform-and-version", "developer/current/known-issues"]) {
     if (keys.includes(retired)) fail("合并后的旧入口仍在搜索索引: " + retired)
   }
   for (const legacy of ["gameplay", "original", "architecture", "history"]) {

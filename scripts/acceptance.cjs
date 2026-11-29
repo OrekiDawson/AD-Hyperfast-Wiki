@@ -74,7 +74,7 @@ const SEARCH_TERMS = [
   ['build_mod.py', 'developer/build/build-mod-retirement'],
 ];
 
-const OLD_URLS = ['/player/gameplay/challenge-troubleshooting', '/gameplay/challenge-troubleshooting', '/player/faq/progression', '/faq/progression', '/player/faq/platform-and-version', '/faq/platform', '/player/faq/automation-and-unlocks', '/player/faq/automation-and-saves', '/faq/automation-and-saves', '/player/faq/saves-and-compatibility', '/faq/saves-and-compatibility', '/player/gameplay/mod-changes', '/gameplay/mod-changes', '/player/gameplay/progression-infinity-eternity', '/gameplay/progression-infinity-eternity', '/player/gameplay/reality-time-studies', '/gameplay/reality-time-studies', '/architecture/kotlin-runtime', '/architecture/android', '/gameplay/challenges', '/build/agp', '/current/project-status'];
+const OLD_URLS = ['/current/known-issues', '/developer/current/known-issues', '/player/gameplay/challenge-troubleshooting', '/gameplay/challenge-troubleshooting', '/player/faq/progression', '/faq/progression', '/player/faq/platform-and-version', '/faq/platform', '/player/faq/automation-and-unlocks', '/player/faq/automation-and-saves', '/faq/automation-and-saves', '/player/faq/saves-and-compatibility', '/faq/saves-and-compatibility', '/player/gameplay/mod-changes', '/gameplay/mod-changes', '/player/gameplay/progression-infinity-eternity', '/gameplay/progression-infinity-eternity', '/player/gameplay/reality-time-studies', '/gameplay/reality-time-studies', '/architecture/kotlin-runtime', '/architecture/android', '/gameplay/challenges', '/build/agp', '/current/project-status'];
 const ARCHIVED_URLS = ['/history/2026-11-15-r113-180min-fail', '/developer/history/2026-11-15-r113-180min-fail'];
 const NEW_PAGES = [
   '/',

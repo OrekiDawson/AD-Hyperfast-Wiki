@@ -58,4 +58,4 @@ Web 历史上曾经有一次真实新档测试，在 10451.1 秒（约 174 分�
 
 ## 延伸阅读
 
-[发布资格](/developer/current/release-status) · [双端行为一致性](/developer/architecture/parity) · [Android 自动化停滞的排查方法](/developer/current/known-issues) · [运行证据索引](/developer/evidence/)
+[发布资格](/developer/current/release-status) · [双端行为一致性](/developer/architecture/parity) · [Android 自动化停滞的排查方法](/developer/architecture/scheduler-state-machine) · [运行证据索引](/developer/evidence/)

@@ -28,7 +28,7 @@ aliases:
 | ------------------------- | ----------------------------------------------------------------------------------- | -------------------------- |
 | 代码入口在哪里？          | [来源索引](/developer/references/source-index)、架构专题                            | 当前分支和版本边界         |
 | 这份 APK 从哪里来？       | [发布状态](/developer/current/release-status)、[AGP 构建管线](/developer/build/agp) | APK 资产、哈希和签名       |
-| 自动购买器是否真的工作？  | [自动化停滞排查](/developer/current/known-issues)                                   | 设备上的行为与状态转移     |
+| 自动购买器是否真的工作？  | [自动化停滞排查](/developer/architecture/scheduler-state-machine)                                   | 设备上的行为与状态转移     |
 | Web 与 Android 是否等价？ | [双端行为一致性](/developer/architecture/parity)                                    | 同一输入和阶段下的对照运行 |
 | 读档是否安全？            | [存档兼容排查](/developer/troubleshooting/save-compatibility)                       | 具体版本的导入、保存和回读 |
 
@@ -66,6 +66,6 @@ Web 版需要区分源码仓库、构建产物和 `oreki.net` 当前响应。一
 
 - [项目状态：从双端目标到证据边界](/developer/current/project-status)
 - [发布状态：从 APK 到可交付版本](/developer/current/release-status)
-- [Android 自动化停滞的排查方法](/developer/current/known-issues)
+- [Android 自动化停滞的排查方法](/developer/architecture/scheduler-state-machine)
 - [来源索引](/developer/references/source-index)
 - [故障排查：从症状回到源码](/developer/troubleshooting)

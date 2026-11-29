@@ -70,6 +70,12 @@ for (const file of walkSource("content").filter((file) => path.basename(file) ==
   }
   const html = fs.readFileSync(target, "utf8")
   if (!/<article\b/i.test(html)) fail("正式分类缺少正文: " + rel)
+  if (rel !== "index.html") {
+    if (!/<h1\b[^>]*class=["'][^"']*\barticle-title\b[^"']*["'][^>]*>[^<]+<\/h1>/i.test(html))
+      fail("正式分类缺少标题: " + rel)
+    if (!/<nav\b[^>]*class=["'][^"']*\bbreadcrumb-container\b[^"']*["']/i.test(html))
+      fail("正式分类缺少面包屑: " + rel)
+  }
   if (/\bclass\s*=\s*["'][^"']*\bpage-listing\b[^"']*["']/i.test(html))
     fail("分类页面仍输出自动笔记列表: " + rel)
 }

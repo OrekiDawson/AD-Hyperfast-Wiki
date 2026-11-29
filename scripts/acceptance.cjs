@@ -45,6 +45,26 @@ if (fs.existsSync(path.join(__dirname, '..', 'content'))) {
   }
 }
 
+// 所有可发布的真实 index.md 是分类验收的唯一来源，与构建检查一致。
+const contentRoot = path.join(__dirname, '..', 'content');
+const FOLDER_PAGES = walkMarkdown(contentRoot).filter(file => {
+  if (path.basename(file) !== 'index.md' || file === path.join(contentRoot, 'index.md') || file.split(path.sep).includes('ai-drafts')) return false;
+  return !/^archive:\s*(?:true|"true"|'true')\s*(?:#.*)?$/mi.test(fs.readFileSync(file, 'utf8'));
+}).map(file => {
+  const source = fs.readFileSync(file, 'utf8');
+  const title = source.match(/^title:\s*(?:"([^"\r\n]*)"|'([^'\r\n]*)'|([^#\r\n]*?))\s*(?:#.*)?$/m);
+  return { url: '/' + path.relative(contentRoot, path.dirname(file)).replaceAll('\\', '/') + '/', title: (title?.[1] ?? title?.[2] ?? title?.[3])?.trim() };
+});
+async function checkFolder(page, folder, errors, device) {
+  const { url, title } = folder;
+  if (await page.locator('.page-listing').count()) errors.push(device + '-folder-note-list:' + url);
+  if (!(await page.locator('article').count())) errors.push(device + '-folder-content-missing:' + url);
+  const heading = page.locator('h1.article-title');
+  if (await heading.count() !== 1 || !(await heading.isVisible()) || (await heading.textContent())?.trim() !== title)
+    errors.push(device + '-folder-title-missing:' + url);
+  if (!(await page.locator('.breadcrumb-container').first().isVisible()))
+    errors.push(device + '-folder-breadcrumb-missing:' + url);
+}
 const SEARCH_TERMS = [
   ['永恒挑战', 'player/gameplay/challenges'],
   ['自动购买器', 'player/gameplay/automation'],
@@ -333,12 +353,27 @@ async function run() {
     '/history',
     '/developer/history/',
   ]) {
-    const resp = await page.goto(BASE + url, { waitUntil: 'load' }).catch(() => null);
-    results.urls.push({ url, ok: !!resp && resp.status() === 200 });
-    if (NEW_PAGES.includes(url) && url.endsWith('/') && resp?.status() === 200) {
-      if (await page.locator('.page-listing').count()) results.errors.push('mobile-folder-note-list:' + url);
-      if (!(await page.locator('article').count())) results.errors.push('mobile-folder-content-missing:' + url);
-    }
+    const routePage = await mobile.newPage();
+    try {
+      const initial = await routePage.request.get(BASE + url);
+      const initialStatus = initial.status();
+      const html = await initial.text();
+      const isAlias = /<meta\b[^>]*http-equiv=["']refresh["']/i.test(html);
+      let navigationError = null;
+      try { await routePage.goto(BASE + url, { waitUntil: 'load' }); }
+      catch (error) { navigationError = String(error); if (!isAlias) throw error; }
+      await routePage.locator('article').first().waitFor({ state: 'attached', timeout: 10000 });
+      const finalRoute = normalizeRoute(routePage.url());
+      const ok = initialStatus === 200 && (!isAlias || finalRoute !== normalizeRoute(url));
+      results.urls.push({ url, ok, initialStatus, finalRoute, navigationError });
+    } catch (error) {
+      results.urls.push({ url, ok: false, error: String(error).slice(0, 300) });
+    } finally { await routePage.close(); }
+  }
+  for (const folder of FOLDER_PAGES) {
+    const resp = await page.goto(BASE + folder.url, { waitUntil: 'load' });
+    if (resp?.status() !== 200) results.errors.push('mobile-folder-http:' + folder.url);
+    await checkFolder(page, folder, results.errors, 'mobile');
   }
   results.archivedUrls = [];
   for (const url of ARCHIVED_URLS) {
@@ -402,11 +437,10 @@ async function run() {
   results.desktop.title = await dpage.title();
   results.desktop.overflow = await dpage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   results.desktop.hasSearch = (await dpage.locator('input[type="search"], input[placeholder]').count()) > 0;
-  for (const url of ['/player/', '/developer/', '/player/original/', '/player/gameplay/']) {
-    const resp = await dpage.goto(BASE + url, { waitUntil: 'load' });
-    if (resp?.status() !== 200 || !(await dpage.locator('article').count()))
-      results.errors.push('desktop-folder-content-missing:' + url);
-    if (await dpage.locator('.page-listing').count()) results.errors.push('desktop-folder-note-list:' + url);
+  for (const folder of FOLDER_PAGES) {
+    const resp = await dpage.goto(BASE + folder.url, { waitUntil: 'load' });
+    if (resp?.status() !== 200) results.errors.push('desktop-folder-http:' + folder.url);
+    await checkFolder(dpage, folder, results.errors, 'desktop');
   }
   const assertionErrors = [...results.errors];
   results.errors.push(...consoleErrors);

@@ -76,7 +76,7 @@ jobs:
   reconcile:
     name: 核验官方 Kody 回执并写入 PR HEAD
     needs: candidates
-    if: needs.candidates.outputs.rows != '[]'
+    if: needs.candidates.result == 'success' && needs.candidates.outputs.rows != '[]'
     strategy:
       fail-fast: false
       matrix:
@@ -107,8 +107,8 @@ jobs:
 
           current="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" --jq '.head.sha')"
           [[ "$current" == "$SHA" ]] || {
-            echo "::error::PR HEAD 已变化：$current"
-            exit 1
+            echo "::warning::PR HEAD 已变化（$current），跳过过期快照"
+            exit 0
           }
           result=failure
           if summary="$(bash "$checker" "$SHA" "$NUMBER")"; then
@@ -123,8 +123,8 @@ jobs:
           fi
           current="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" --jq '.head.sha')"
           [[ "$current" == "$SHA" ]] || {
-            echo "::error::核验期间 PR HEAD 已变化，拒绝写入过期 Check"
-            exit 1
+            echo "::warning::核验期间 PR HEAD 已变化，跳过写入"
+            exit 0
           }
 
           name='Kody Review Gate'

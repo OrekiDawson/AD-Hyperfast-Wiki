@@ -68,8 +68,10 @@ class KodyReviewGateContractTests(unittest.TestCase):
     def test_candidates_are_reconciled_by_exact_head(self):
         self.assertIn("group: kody-review-gate-${{ matrix.candidate.sha }}", TEXT)
         self.assertIn("fromJSON(needs.candidates.outputs.rows)", TEXT)
-        self.assertIn("PR HEAD 已变化", TEXT)
-        self.assertIn("核验期间 PR HEAD 已变化", TEXT)
+        self.assertIn("::warning::PR HEAD 已变化", TEXT)
+        self.assertIn("::warning::核验期间 PR HEAD 已变化", TEXT)
+        self.assertIn("needs.candidates.result == 'success'", TEXT)
+        self.assertIn("exit 0", TEXT)
 
     def test_existing_checks_are_converged_and_failures_have_safe_summary(self):
         self.assertIn('| .[].id', TEXT)

@@ -84,7 +84,7 @@ $$
 
 从研究 111 出发，购买 121 → 131 → 141 → 151，需要 9 + 5 + 4 + 8 = 26 TT；其余两条路线的这段成本相同，但通往不同的挑战入口。这个例子不包含抵达 111 的成本，也不是通关推荐配置。
 
-原版桌面端按 Shift 点击研究可尝试批量购买前置路径，Android 端可长按；互斥分叉需要先设置偏好。如果节点买不到，依次看可用 TT、前置节点及已选互斥路线；必要时选择研究重置，在下一次永恒结算后重新分配。完整节点编号与费用见[原版时间研究](/player/original/ow-time-studies)。
+原版桌面端按 Shift 点击研究可尝试批量购买前置路径，Android 端可长按；互斥分叉需要先设置偏好。如果节点买不到，依次看可用 TT、前置节点及已选互斥路线；必要时勾选研究重置；原版普通操作是在下一次永恒结算时返还 TT，届时可重新分配。部分特殊机制可以直接调用重置，不应与普通研究重置混同。完整节点编号与费用见[原版时间研究](/player/original/ow-time-studies)。
 
 ## 不用坍缩的收入
 
@@ -108,7 +108,7 @@ $$G=\left\lfloor\frac{\log_{10}R}{1000}\right\rfloor.$$
 | EC9 | 151 | 415 | 1e17500 无限之力 |
 | EC10 | 181 | 550 | 1e100 永恒点数 |
 
-EC4 尤其反常：先积累大量无限次数才有资格进入，进去以后反而要限制无限次数。准备 EC4 时，先核对 143 是否已购、剩余 TT 是否至少为 70、首次无限次数条件是否满足；解锁成功和挑战结算成功是两件事。通常已经满足的额外解锁条件会保留至完成该挑战，因而可以用一套研究满足条件，再换另一套研究应战；EC11、EC12 的路径限制有自己的规则。
+EC4 尤其反常：先积累大量无限次数才有资格进入，进去以后反而要限制无限次数。准备 EC4 时，先核对 143 是否已购、尚未购买 EC4 研究时剩余 TT 是否至少为 70、首次无限次数条件是否满足；70 TT 是 EC4 研究本身的价格，原版资料列出的最低累计 133 TT 是连同所需路径在内的预算，不是额外的运行时检查。购买成功后这 70 TT 已扣除，无需在挑战开始前再准备一份。解锁成功和挑战结算成功是两件事。通常已经满足的额外解锁条件会保留至完成该挑战，因而可以用一套研究满足条件，再换另一套研究应战；EC11、EC12 的路径限制有自己的规则。
 
 树的最后部分开放时间膨胀与第五至第八时间维度，继而通往现实。薇的空间之理会在更后期改变研究互斥规则。
 
@@ -119,8 +119,9 @@ EC4 尤其反常：先积累大量无限次数才有资格进入，进去以后�
 完整数值及前置关系见[原版时间研究](/player/original/ow-time-studies)；这篇文章解释研究树的选择逻辑，MOD 的调度与具体差异见 [MOD 改动](/player/gameplay/original-vs-mod)。
 
 ## 资料来源
+- 永恒挑战研究的购买判据与研究重置（[固定原版提交](https://github.com/IvarK/AntimatterDimensionsSourceCode/commit/5409e320cecef96a917cca1dfb68f1f183e499ca)；源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/ 下的 time-studies/ec-time-study.js、time-studies/time-studies.js、secret-formula/eternity/time-studies/ec-time-studies.js、eternity.js）。
 - [Time Studies](https://antimatterdimensions.wiki.gg/index.php?title=Time_Studies&oldid=3343)、普通时间研究定义（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/secret-formula/eternity/time-studies/normal-time-studies.js）。
-- 秘密成就定义（同一原版固定提交的 src/core/secret-formula/achievements/secret-achievements.js）。
+- 秘密成就定义（[固定原版提交](https://github.com/IvarK/AntimatterDimensionsSourceCode/commit/5409e320cecef96a917cca1dfb68f1f183e499ca)；源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/secret-formula/achievements/secret-achievements.js）。
 - [Eternity Challenges](https://antimatterdimensions.wiki.gg/index.php?title=Eternity_Challenges&oldid=3347)、[Reality](https://antimatterdimensions.wiki.gg/index.php?title=Reality&oldid=3235)。
 - [原版时间膨胀](/player/original/ow-dilation)、[原版薇](/player/original/ow-v)。
 

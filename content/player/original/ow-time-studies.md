@@ -145,6 +145,10 @@ aliases:
 | 303      | 225、226、233，且薇达到 18 级 | 时间研究 225、226 与鹿颈长（Effarig）的无限额外提供 50% 复制器星系 | 12           |
 | 304      | 227、228、234，且薇达到 24 级 | 维度献祭倍率平方化                                                 | 12           |
 
+## 译注
+
+原文表格将研究 141 的前置列为 121；固定原版源码的 normal-time-studies.js 中，研究 141 的 requirement 为 131（研究 131 的前置才是 121）。此处保留原表以示忠实翻译，实际购买顺序见[时间研究](/player/gameplay/time-studies)。普通研究重置的实际执行时机见同一固定提交的 eternity.js：下一次永恒结算时处理 player.respec。源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/；[固定原版提交](https://github.com/IvarK/AntimatterDimensionsSourceCode/commit/5409e320cecef96a917cca1dfb68f1f183e499ca)。
+
 ## 来源与许可
 
 - 原文：[Time Studies](https://antimatterdimensions.wiki.gg/index.php?title=Time_Studies&oldid=3343)（修订 ID `3343`；最后编辑者 KrutarMarsons）

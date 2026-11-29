@@ -106,8 +106,13 @@ jobs:
           chmod 0700 "$checker"
 
           current="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" --jq '.head.sha')"
+          [[ "$current" =~ ^[0-9a-f]{40}$ ]] || {
+            echo "::error::无法读取有效 PR HEAD：$current"
+            exit 1
+          }
           [[ "$current" == "$SHA" ]] || {
-            echo "::warning::PR HEAD 已变化（$current），跳过过期快照"
+            echo "::warning::PR HEAD 已变化（$SHA -> $current），跳过过期快照"
+            echo "Kody Review Gate: NOT RUN（HEAD $SHA -> $current）" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           }
           result=failure
@@ -122,8 +127,13 @@ jobs:
             fi
           fi
           current="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" --jq '.head.sha')"
+          [[ "$current" =~ ^[0-9a-f]{40}$ ]] || {
+            echo "::error::无法读取有效 PR HEAD：$current"
+            exit 1
+          }
           [[ "$current" == "$SHA" ]] || {
-            echo "::warning::核验期间 PR HEAD 已变化，跳过写入"
+            echo "::warning::核验期间 PR HEAD 已变化（$SHA -> $current），跳过写入"
+            echo "Kody Review Gate: NOT RUN（核验期间 HEAD $SHA -> $current）" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           }
 

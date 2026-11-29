@@ -69,16 +69,20 @@ class KodyReviewGateContractTests(unittest.TestCase):
         self.assertIn("group: kody-review-gate-${{ matrix.candidate.sha }}", TEXT)
         self.assertIn("fromJSON(needs.candidates.outputs.rows)", TEXT)
         self.assertIn("needs.candidates.result == 'success'", TEXT)
+        self.assertEqual(TEXT.count('[[ "$current" =~ ^[0-9a-f]{40}$ ]] || {'), 2)
         self.assertEqual(TEXT.count('[[ "$current" == "$SHA" ]] || {'), 2)
+        self.assertEqual(TEXT.count('Kody Review Gate: NOT RUN'), 2)
         self.assertRegex(
             TEXT,
             r'\[\[ "\$current" == "\$SHA" \]\] \|\| \{\s*'
-            r'echo "::warning::PR HEAD 已变化[^\n]*\n\s*exit 0',
+            r'echo "::warning::PR HEAD 已变化[^\n]*\n'
+            r'\s*echo "Kody Review Gate: NOT RUN[^\n]*\n\s*exit 0',
         )
         self.assertRegex(
             TEXT,
             r'\[\[ "\$current" == "\$SHA" \]\] \|\| \{\s*'
-            r'echo "::warning::核验期间 PR HEAD 已变化[^\n]*\n\s*exit 0',
+            r'echo "::warning::核验期间 PR HEAD 已变化[^\n]*\n'
+            r'\s*echo "Kody Review Gate: NOT RUN[^\n]*\n\s*exit 0',
         )
         self.assertNotIn("::error::PR HEAD 已变化", TEXT)
         self.assertNotIn("::error::核验期间 PR HEAD 已变化", TEXT)

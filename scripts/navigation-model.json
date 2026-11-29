@@ -80,7 +80,6 @@
     "developer/build/ci-cd": "CI/CD",
     "developer/troubleshooting/coroutine-abi": "协程 ABI",
     "developer/troubleshooting/save-compatibility": "存档兼容",
-    "developer/current/known-issues": "已知问题",
     "developer/current/project-status": "双端状态",
     "developer/current/release-status": "发布资格",
     "developer/references/source-index": "来源索引",
@@ -227,7 +226,6 @@
     ],
     "developer/current": [
       "developer/current/project-status",
-      "developer/current/known-issues",
       "developer/current/release-status"
     ],
     "player": [

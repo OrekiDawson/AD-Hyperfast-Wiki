@@ -1,12 +1,12 @@
 ---
 title: "全部条目"
-description: "按主题与中文标题浏览 反物质维度 MOD Wiki 的 139 个正式条目"
+description: "按主题与中文标题浏览 反物质维度 MOD Wiki 的 138 个正式条目"
 tags:
   - 导航
   - 索引
 ---
 
-这里列出当前公开发布的 **139** 个正式条目。草稿、内部归档、兼容入口和重定向不计入索引。
+这里列出当前公开发布的 **138** 个正式条目。草稿、内部归档、兼容入口和重定向不计入索引。
 
 ## 玩家专区
 
@@ -141,7 +141,6 @@ tags:
 - [Pages 产物校验](/developer/troubleshooting/web-pages-artifact-integrity)
 - [当前工程状态](/developer/current)
 - [如何阅读双端项目状态](/developer/current/project-status)
-- [Android 自动化停滞的排查方法](/developer/current/known-issues)
 - [发布资格](/developer/current/release-status)
 - [参考资料](/developer/references)
 - [源码索引](/developer/references/source-index)

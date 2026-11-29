@@ -66,7 +66,7 @@ PR、Issue、报告和历史页面属于历史层。它们能解释某个故障�
 
 - [来源索引](/developer/references/source-index)：从 Android/Web 源码、构建配置和存档边界找到原始入口；
 - [当前项目状态](/developer/current/project-status)：把双端事实转换成“可以继续什么、不能宣称什么”；
-- [自动化停滞排查](/developer/current/known-issues)：用重置前后状态和调度分支定位真实故障；
+- [自动化停滞排查](/developer/architecture/scheduler-state-machine)：用重置前后状态和调度分支定位真实故障；
 - [发布状态](/developer/current/release-status)：区分公开版本、开发候选、安装证据与发布证据；
 - 旧候选和旧报告保留在源码仓库与内部归档中；它们不能冒充当前结论。
 

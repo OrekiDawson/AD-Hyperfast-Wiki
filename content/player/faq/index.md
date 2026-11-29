@@ -9,28 +9,69 @@ aliases:
   - "/faq/platform"
 ---
 
-《反物质维度》最常见的困惑，往往不是“数字为什么这么大”，而是“这个按钮为什么现在不能用”。FAQ 按排查任务分成几个入口：先确认平台和版本，再看自动化与阶段条件；如果涉及导入、更新或重置存档，则先读存档专题。
+这里收集玩家真正会遇到的问题，先回答，再指向更详细的机制解释。
 
-## 按问题选择入口
+## 成长与重置
 
-- **平台、版本和问题反馈**：先确认 Android、Web、Stable 与 Pre-release 的区别，再判断问题是否与版本有关。见[下载与版本](/player/download-and-version/)与[平台差异](/player/gameplay/platform-differences)。
-- **自动购买器和阶段入口**：处理自动化没有动作、设置被恢复、挑战或天神入口暂不可用等问题。分别见[自动化](/player/gameplay/automation)和[阶段解锁](/player/gameplay/stage-gates)。
-- **存档与跨版本操作**：处理现实后的进度变化、跨平台导入、更新和回退。见[存档安全](/player/gameplay/saves)。
-- **从头开始游玩**：第一次打开游戏和第一次大坍缩的操作路径分别见[开始游玩](/player/getting-started/)与[第一次大坍缩](/player/getting-started/first-crunch)。
-- **阶段推进与挑战**：按进度查看从新档到挑战、永恒和后续阶段的常见门槛，分别见[阶段解锁](/player/gameplay/stage-gates)与[挑战](/player/gameplay/challenges)。
+### 第一次无限就通关了吗？
 
-如果你还不确定问题属于哪一类，先记录平台、版本、当前阶段和最后一次成功操作；不要为了“试试看”覆盖唯一存档。
+没有。原版第一次大坍缩获得一个无限点数，开放后续升级与挑战。反物质变少不是失败，而是进入新的成长循环。详见[首次无限](/player/getting-started/first-crunch)。
 
-## 版本与通关时间
+### 为什么无限点数变少了？
 
-Android 玩家从 [Android Releases](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases) 下载 APK；浏览器玩家可打开 [oreki.net](https://oreki.net/)。Stable 用于日常游玩，Pre-release 用于测试，具体风险与安装方法见[下载与版本](/player/download-and-version/)。尝试预发布版或回退前先按[存档](/player/gameplay/saves)保留独立备份及原安装包，安装问题应记录设备和错误信息。
+先确认是否购买了无限升级或完成了永恒。如果 EP 增加、永恒记录发生变化，IP 减少可能是正常结算；购买升级也会消耗 IP。若没有对应操作，重新打开游戏后却丢失永久进度，则应按[存档](/player/gameplay/saves)排查。
 
-约 180 分钟是真实新档的设计体验目标，不是每个版本、玩家或设备的保证。版本、手动操作、自动化设置及故障都会影响结果；历史测试不能替代当前版本的证据。详见[项目状态](/developer/current/project-status)。
+### 永恒入口为什么打不开？
 
-## 有效问题报告
+第一次大坍缩并不等于可以永恒。原版需要开放第八无限维度，并积累约 1.80e308 IP。核对当前按钮条件，页签出现不能代替结算。详见[阶段解锁](/player/gameplay/stage-gates)。
 
-先保护存档，再写清平台与版本、发生阶段、操作过程、预期与实际结果四类信息；必要时附去除敏感信息的截图。Android 问题可发到  [Android Issues](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/issues)，Web 问题可发到  [Web Issues](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/issues)。不要公开账号令牌、私人文件路径或包含个人数据的存档。
+## 自动购买器
 
-## 进一步阅读
+### 为什么设置又被改回去了？
 
-[玩法机制](/player/gameplay/) · [阶段解锁与页面显示](/player/gameplay/stage-gates) · [玩家术语表](/player/terminology)
+本 MOD 的调度器管理受管自动购买器的启停、购买方式和间隔。手动修改受管字段后，下一次有效调度 tick 会按当前策略重新对账。
+
+希望暂时自行操作，应先暂停 MOD 自动化总开关，再检查原版自动购买器自身状态，而不是反复修改受管字段。[自动化](/player/gameplay/automation)介绍详细机制。
+
+### 间隔越短就越快吗？
+
+不一定。调度器间隔决定检查策略的节奏，不等于资源增长速度。若缺少研究或挑战前置，再频繁地尝试也不会产生收益。先查当前资源、下一项升级价格与重置条件；若手动合法操作可以继续而自动化长期停滞，记录该操作和阶段。
+
+### 挑战怎么反而变慢了？
+
+挑战会改变规则。例如原版普通挑战 2 中，每次购买反物质维度或计数频率都会中断产出，随后逐渐恢复；不断购买反而可能降低收益。观察停止购买后的变化；若无法完成，可以先退出、取得更高永久加成再尝试。详见[挑战](/player/gameplay/challenges)。
+
+## 安装与版本
+
+### Android 更新不兼容怎么办？
+
+不要先卸载旧应用。先在游戏内导出存档，保存到应用之外，再确认 APK 是否具有相同包名及兼容签名身份，版本是否允许覆盖安装。不同签名或较低的 versionCode 可能导致拒绝安装。
+
+从[Android Releases](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases)选择版本，具体操作见[Android 安装与升级](/player/download-and-version/android)。
+
+### Web 为什么还是旧界面？
+
+打开正式入口 [oreki.net](https://oreki.net/)，先普通刷新，再尝试浏览器支持的强制刷新。不要直接清除全部站点数据，因为其中可能有本地存档。若刷新无效，导出并保存存档后再排查缓存，详见[Web 游玩指南](/player/download-and-version/web)。
+
+### 三小时一定可以通关吗？
+
+不保证。约 180 分钟是新档体验设计目标；实际耗时受版本、设备、操作、速度与故障影响。稳定版优先用于日常游玩，预发布版更适合测试。[项目状态](/developer/current/project-status)记录实际验收情况。
+
+## 存档与反馈
+
+### 能直接把存档换到另一端吗？
+
+本 MOD 追求与原版存档互通，但不保证任意版本组合都能导入。先保留独立备份，再用目标端的空存档槽（如可用）尝试导入。核对阶段、研究、成就、永久升级及自动购买器，正常关闭后重新打开确认保存结果。详见[存档](/player/gameplay/saves)。
+
+### 报告卡关需要提供什么？
+
+写清平台与版本、当前阶段、最后一次成功操作、预期与实际结果。例如「Android 某版本，完成第一次永恒后，时间维度仍不能购买，重新打开后现象相同」，比「自动化不动了」更容易定位。
+
+先保护存档，可附去除个人信息的截图，不公开账号令牌、私人路径或包含个人信息的存档。
+
+反馈：[Android Issues](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/issues) · [Web Issues](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/issues)。
+
+## 资料来源
+
+- 原版游戏内帮助（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/secret-formula/h2p.js）。
+- [原版与 MOD](/player/gameplay/original-vs-mod)、[自动化](/player/gameplay/automation)、[存档](/player/gameplay/saves)、[下载与版本](/player/download-and-version/)。

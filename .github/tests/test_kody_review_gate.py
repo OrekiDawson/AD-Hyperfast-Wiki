@@ -8,8 +8,8 @@ from pathlib import Path
 
 WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "kody-review-gate.yml"
 TEXT = WORKFLOW.read_text(encoding="utf-8")
-WEB_SHA = "64dd162e5c0a5d86359be60ed49f88b6904006e1"
-SCRIPT_SHA256 = "290c45a033308b206c4c0e3cc4587c2f36020b38cb49d46193d722da4c6ca3b6"
+WEB_SHA = "ed1246fa15bc05084dcb21dab2e3321f95364d3b"
+SCRIPT_SHA256 = "f29ceb9761ecf88edb965f55b80fe8c8b88d39c330084a5a97f0ec136134413f"
 
 
 class KodyReviewGateContractTests(unittest.TestCase):

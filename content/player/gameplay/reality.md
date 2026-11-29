@@ -48,19 +48,42 @@ $$RM=\left\lfloor\frac{27L}{4000}-26\right\rfloor.$$
 
 $$RM=\left\lfloor1000^{L/4000-1}\right\rfloor.$$
 
-首次现实的规则尤其值得留意：原始 $L$ 最高只计到 8000，超过 6000 的部分按四分之一计算。
+首次现实的规则尤其值得留意：原始 $L$ 最高只计到 8000，超过 6000 的部分按四分之一计算。因此原始指数为 8000 时，有效指数只有 6500；这不是一般现实的换算曲线。
 
 | EP | 首次现实基础 RM |
 | ---: | ---: |
 | 1e4000 | 1 |
+| 1e5000 | 7 |
 | 1e6000 | 31 |
+| 1e7000 | 48 |
 | 1e8000 | 74 |
+| 1e9000 | 74 |
+
+![首次现实与后续现实的基础 RM 收益曲线，首次曲线在 1e8000 EP 后封顶](/static/首次现实收益曲线.svg)
+
+*图：依据固定原版 machines.js 计算的理论曲线，不含额外 RM 倍率；纵轴为取整后的基础 RM，采用对数刻度。横轴是参与结算的 EP 十进制指数，而非时间。*
 
 原版第一次现实即使远远超过 1e8000 EP，也不能靠继续堆基础 EP 无限制地提高 RM。这使「立刻开始下一轮」和「先把收益做高」成为真实的选择。上表不包含后来可能获得的额外 RM 倍率，具体定义见现实机器源码（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/machines.js）。
 
 ## 符文、黑洞与自动机
 
 符文把成长从单纯提高货币变成选择组合：不同等级、效果和稀有度会改变不同游戏机制。复兴点用于开放能够减少早期重复操作的能力。黑洞则周期性加速游戏时间，自动机允许通过脚本编排操作。
+
+### 四个属性，不是一条战力
+
+一枚符文由类型、等级、稀有度、效果共同决定。类型限制可能出现的效果；等级受本轮资源影响；稀有度是影响效果强度的品质百分比；具体效果决定它究竟强化哪条生产链。等级和稀有度高，不意味着它必然适合当前目标。
+
+| 当前目标 | 选符文时优先检查 |
+| --- | --- |
+| 缩短下一轮早期恢复 | 是否强化正在拖慢恢复的维度或相关资源 |
+| 提高现实奖励 | 是否增加当前现实的瓶颈资源，或直接强化 RM 收益 |
+| 满足特殊挑战 | 效果是否被挑战限制，装备是否妨碍入场条件 |
+
+原版桌面界面可双击或拖动符文到空槽，立即生效；将符文替换到已经占用的槽会重新开始当前现实，不能当成没有代价的临时换装。整理背包前应确认想保留的符文放入保护槽；尚未解锁献祭时，删除符文不会产生献祭收益。实际 Android 操作方式以对应版本界面为准。
+
+### 先买便利还是先买倍率
+
+原版每次正常现实获得一个复兴点，复兴研究每项花费一个点，须与已购买的节点相邻；现实机器则用于现实升级和黑洞。不要把两种货币混成一个预算。优先减少每轮重新操作的时间，或增加当前瓶颈的生产能力，取决于这轮现实的目标。具体效果见[原版复兴](/player/original/ow-perks)和[原版现实升级](/player/original/ow-reality-upgrades)。
 
 这些内容会在第一次现实结算后逐步开放，随后甚至出现能储存和释放时间的天神。现实机器负责把重置转成长期购买力，符文负责组合效果，黑洞和天神则把“等待多久、何时释放”本身变成资源管理问题；它们并不是三个互不相干的奖励栏。
 
@@ -76,6 +99,7 @@ Infinity Points、Eternity Points，下一层却不叫 Reality Points，而叫 R
 ## 资料来源
 - [Reality](https://antimatterdimensions.wiki.gg/index.php?title=Reality&oldid=3235)、现实机器换算（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/machines.js）。
 - [Time Studies](https://antimatterdimensions.wiki.gg/index.php?title=Time_Studies&oldid=3343)、[原版现实升级](/player/original/ow-reality-upgrades)、[原版黑洞](/player/original/ow-black-hole)。
+- 原版符文、复兴及自动机说明（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/secret-formula/h2p.js）。
 - [原版成就表](https://antimatterdimensions.wiki.gg/index.php?title=Achievements&oldid=3363)：成就 148。
 
 本文依据原版社区 Wiki 的资料独立编写，涉及其内容的改编按  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)  共享；原文贡献者见各固定修订的页面历史。

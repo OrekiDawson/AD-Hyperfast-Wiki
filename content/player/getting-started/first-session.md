@@ -19,13 +19,28 @@ aliases:
 
 试着重复这一过程，直到第三、第四维度也开始生产。高层增加低层，低层再增加反物质，你已经建立起游戏里第一条完整可用的生产链。
 
+![开局的四级维度如何接力生产反物质](/static/新档四层工厂.svg)
+
+*图：箭头指向生产出来的对象，省略倍率与购买价格；不是游戏界面截图。*
+
+如果想亲眼看到这条链，可以在空存档中暂时关闭独立 MOD 调度器，并检查原版自动购买器是否会继续购买。买一个第二维度后，只观察第一维度数量，不必一直点击。等第一维度数量自行增长，你就已经验证了第二维度的用途。观察结束后可以恢复自己想要的托管方式。
+
 在这个过程中，留意「拥有」与「已购买」的区别。原版第一维度初始售价为 10，每购买满十个，基础购买倍率就会乘以 2，但下一组会更贵。生产出来的维度不会推动这个购买倍率。如果只差两三个就到下一组，比较一下补齐它的价格与购买更高维度的价格，再决定怎么花手里的反物质。
+
+<details>
+<summary>小问题：已经拥有 100 个一维，还差几次购买？</summary>
+<p>只知道拥有量还无法回答。如果已购买 7 个，其余都是二维生产出来的，再买 3 个就能凑齐第一组十个。若已经购买了十个，则下一次购买属于新的价格档。在没有其他修正的原版开局中，第一组的单价为 10，第二组单价变成 10,000；购买记录和拥有量解决的是两件事。</p>
+</details>
 
 ## 让时间走快一些
 
 计数频率升级会同时加快整条生产链。原版没有星系时，基础单次效果约为 ×1.125。眼前也许只快了一点，但更高层维度的产物会继续参与下层生产，所以等待一段时间之后，差别可能比第一眼看到的大得多。
 
 买不起昂贵升级时，不妨先看看较低层是否还有便宜的生产机会。可以在[反物质维度机制](/player/antimatter-dimensions-core-loop)找到全部基础价格及增长原理，但第一次玩不必先背公式。
+
+### 只快一点，还是快很多
+
+在零星系的基础状态下，连续买十次计数频率，单独把每次的速度倍率相乘，得到约 ×3.25；而一颗星系后，同样十次升级的基础乘积约为 ×3.87。这只是速度倍率的比较，真正的反物质产量还受各级维度增长影响。它解释了为什么一颗星系带来的区别，往往要等下一轮购买开始后才看得出来。
 
 ## 第一次主动清零
 
@@ -41,6 +56,16 @@ aliases:
 
 第二、第三个星系的基础需求分别是 140、200 个第八维度。游戏后面的成长，就是在一次次花掉资源与重新建立生产之间不断展开。
 
+## 不知道下一步怎么办
+
+| 观察到的现象 | 接下来做什么 |
+| --- | --- |
+| 反物质在增加，某一维度买不起 | 看其他维度或计数频率是否有便宜的有效购买 |
+| 第五至第八维度尚未开放 | 检查维度提升的数量要求 |
+| 第八维度出现，已有五次提升 | 阅读献祭按钮的预计收益与清除范围 |
+| 达到第一颗星系的要求 | 确认自己愿意重建生产链，再执行星系重置 |
+| 星系重置后一时产量很低 | 重新购买维度、计数频率与提升，观察新一轮速度 |
+
 本 MOD 的数值和自动化可能使这些步骤更快发生，实际门槛以游戏显示为准；希望自行操作时可参见[智能自动购买器](/player/gameplay/automation)的总开关说明。
 
 当反物质接近 1.80e308，你会遇到第一次大坍缩。下一篇[首次无限](/player/getting-started/first-crunch)将介绍如何把这次成长换成新的货币。
@@ -48,6 +73,7 @@ aliases:
 ## 资料来源
 - [Antimatter Dimensions](https://antimatterdimensions.wiki.gg/index.php?title=Antimatter_Dimensions&oldid=3325)。
 - [Tickspeed](https://antimatterdimensions.wiki.gg/index.php?title=Tickspeed&oldid=3334)、[Dimension Boosts](https://antimatterdimensions.wiki.gg/index.php?title=Dimension_Boosts&oldid=3333)、[Antimatter Galaxies](https://antimatterdimensions.wiki.gg/index.php?title=Antimatter_Galaxies&oldid=3335)。
+- 原版维度提升、星系与成就定义（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/ 下的 dimboost.js、galaxy.js、secret-formula/achievements/normal-achievements.js）。
 - [原版成就表](https://antimatterdimensions.wiki.gg/index.php?title=Achievements&oldid=3363)：成就 23。
 
 本文依据原版社区 Wiki 的资料独立编写，涉及其内容的改编按  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)  共享；原文贡献者见各固定修订的页面历史。

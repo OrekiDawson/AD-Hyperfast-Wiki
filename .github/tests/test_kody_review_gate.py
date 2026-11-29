@@ -70,6 +70,12 @@ class KodyReviewGateContractTests(unittest.TestCase):
         self.assertIn("fromJSON(needs.candidates.outputs.rows)", TEXT)
         self.assertIn("needs.candidates.result == 'success'", TEXT)
         self.assertEqual(TEXT.count('[[ "$current" =~ ^[0-9a-f]{40}$ ]] || {'), 2)
+        self.assertEqual(TEXT.count('::error::无法读取有效 PR HEAD'), 2)
+        self.assertRegex(
+            TEXT,
+            r'\[\[ "\$current" =~ \^\[0-9a-f\]\{40\}\$ \]\] \|\| \{\s*'
+            r'echo "::error::无法读取有效 PR HEAD[^\n]*\n\s*exit 1',
+        )
         self.assertEqual(TEXT.count('[[ "$current" == "$SHA" ]] || {'), 2)
         self.assertEqual(TEXT.count('Kody Review Gate: NOT RUN'), 2)
         self.assertRegex(

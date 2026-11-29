@@ -46,16 +46,18 @@ function walk(dir) {
 const htmlFiles = fs.existsSync(PUB) ? walk(PUB).filter((f) => f.endsWith(".html")) : []
 if (htmlFiles.length < 15) fail("HTML 页面数不足: " + htmlFiles.length)
 
-// 百科正文保留必要的日期元数据，不显示估算阅读时间。
+// ContentMeta 仅允许日期 <time> 段，不依赖 locale 的阅读时间文案。
+let datedMetadata = 0
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8")
-  const metadata = html.matchAll(/<p\b[^>]*\bclass\s*=\s*["'][^"']*\bcontent-meta\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/gi)
-  for (const [, body] of metadata) {
-    const text = body.replace(/<[^>]*>/g, "")
-    if (/\d+\s*分钟\s*阅读|\d+\s*min(?:ute)?s?\s+read/i.test(text))
-      fail("正文元数据仍显示预计阅读时间: " + file)
+  for (const [, body] of html.matchAll(/<p\b[^>]*\bclass\s*=\s*["'][^"']*\bcontent-meta\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/gi)) {
+    const dates = body.match(/<time\b[^>]*>[\s\S]*?<\/time>/gi) || []
+    if (dates.length) datedMetadata += 1
+    const remainder = body.replace(/<time\b[^>]*>[\s\S]*?<\/time>/gi, "").trim()
+    if (remainder) fail("正文元数据含日期之外的内容: " + file)
   }
 }
+if (!datedMetadata) fail("未检测到日期元数据，ContentMeta 检查可能失效")
 
 // 所有正式目录入口必须保留正文和 URL，但不输出 Quartz 自动追加的笔记列表。
 for (const file of walkSource("content").filter((file) => path.basename(file) === "index.md")) {
@@ -73,7 +75,7 @@ for (const file of walkSource("content").filter((file) => path.basename(file) ==
   if (rel !== "index.html") {
     if (!/<h1\b[^>]*class=["'][^"']*\barticle-title\b[^"']*["'][^>]*>[^<]+<\/h1>/i.test(html))
       fail("正式分类缺少标题: " + rel)
-    if (!/<nav\b[^>]*class=["'][^"']*\bbreadcrumb-container\b[^"']*["']/i.test(html))
+    if (!/<[a-z][^>]*\bclass=["'][^"']*\bbreadcrumb-container\b[^"']*["']/i.test(html))
       fail("正式分类缺少面包屑: " + rel)
   }
   if (/\bclass\s*=\s*["'][^"']*\bpage-listing\b[^"']*["']/i.test(html))

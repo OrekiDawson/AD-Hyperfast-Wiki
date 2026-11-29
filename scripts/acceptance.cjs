@@ -47,7 +47,7 @@ if (fs.existsSync(path.join(__dirname, '..', 'content'))) {
 
 // 所有可发布的真实 index.md 是分类验收的唯一来源，与构建检查一致。
 const contentRoot = path.join(__dirname, '..', 'content');
-const FOLDER_PAGES = walkMarkdown(contentRoot).filter(file => {
+const FOLDER_PAGES = (fs.existsSync(contentRoot) ? walkMarkdown(contentRoot) : []).filter(file => {
   if (path.basename(file) !== 'index.md' || file === path.join(contentRoot, 'index.md') || file.split(path.sep).includes('ai-drafts')) return false;
   return !/^archive:\s*(?:true|"true"|'true')\s*(?:#.*)?$/mi.test(fs.readFileSync(file, 'utf8'));
 }).map(file => {

@@ -30,7 +30,7 @@ jobs:
       - name: 对现有 PR 生成真实 Gate 回执
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: "177"
+          PR_NUMBER: "181"
           EXPECTED_HEAD_SHA: "9ca57909af0bf23e305a6f3b6b15162f5dfa0dbd"
           WEB_SOURCE: OrekiDawson/AD-Oreki-Edition-Web
           WEB_SHA: ed1246fa15bc05084dcb21dab2e3321f95364d3b

@@ -82,7 +82,7 @@ aliases:
 
 ## 相关条目
 
-[天神](/player/gameplay/celestials) · [现实与时间研究](/player/gameplay/reality-time-studies) · [挑战与真实结算](/player/gameplay/challenges) · [存档安全](/player/gameplay/saves)
+[天神](/player/gameplay/celestials) · [时间研究](/player/gameplay/time-studies) · [挑战与真实结算](/player/gameplay/challenges) · [存档安全](/player/gameplay/saves)
 
 ## 参考资料
 

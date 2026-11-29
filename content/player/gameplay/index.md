@@ -14,21 +14,20 @@ aliases:
 ## 成长路线
 
 - [阶段进度](/player/gameplay/stage-progression)：先建立从新档到天神的整体认识。
-- [无限](/player/gameplay/infinity)、[无限与永恒](/player/gameplay/progression-infinity-eternity)：理解最初两层重置。
+- [无限](/player/gameplay/infinity)：理解大坍缩、IP 与打破无限。
 - [永恒](/player/gameplay/eternity)、[时间研究](/player/gameplay/time-studies)：查阅研究树、挑战及时间膨胀。
-- [时间研究路线](/player/gameplay/reality-time-studies)、[现实](/player/gameplay/reality)：准备进入现实并理解重置后的恢复。
+- [现实](/player/gameplay/reality)：准备进入现实并理解重置后的恢复。
 - [天神](/player/gameplay/celestials)、[特殊现实](/player/gameplay/celestial-realities)：阅读后期机制与限制。
 
 ## 跨阶段机制
 
-- [挑战](/player/gameplay/challenges)与[挑战排障](/player/gameplay/challenge-troubleshooting)。
+- [挑战](/player/gameplay/challenges)：规则、奖励与卡关排查。
 - [智能自动购买器](/player/gameplay/automation)、[阶段解锁](/player/gameplay/stage-gates)与[存档](/player/gameplay/saves)。
 - [生产链与重置](/player/antimatter-dimensions-core-loop)与[增长与重置决策](/player/antimatter-dimensions-decisions)。
 
 ## 本 MOD 的差异
 
 - [原版与 MOD](/player/gameplay/original-vs-mod)
-- [MOD 玩法改动](/player/gameplay/mod-changes)
 - [平台差异](/player/gameplay/platform-differences)
 
 原版机制以官方 3.21.0 基线与 Web 冻结上游的读码结果为准，社区 Wiki（[Antimatter Dimensions Wiki](https://antimatterdimensions.wiki.gg/index.php?title=Antimatter_Dimensions&oldid=3325)）用于概念与分类参照。MOD 改过的阈值、倍率与自动化行为会在对应条目里单独标注；两端的集中对照见 [原版行为与 MOD 修改](/player/gameplay/original-vs-mod)。

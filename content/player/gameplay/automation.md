@@ -100,7 +100,7 @@ no-op 不应像真实动作一样推进全局收益节拍，否则一个持续�
 
 对明确由 MOD 托管的项目，策略会在下一次有效调度时重新应用启用状态、模式或间隔。你刚把一个受管字段改掉，过几秒又看见它恢复，通常不是存档损坏，而是调度器重新执行了当前策略。
 
-有一个重要例外：当前 Android 实现会尊重玩家明确关闭自动永恒的操作；只有原版现实结算触发了专门的复位条件，托管逻辑才可能重新接管。不要把“普通受管字段会恢复”套用到所有自动器设置上。具体边界可查看 R120 受管字段说明（源码定位：OrekiDawson/AD-Oreki-Edition-Android@9d8fc46ce99279720b5b3068027bb76bceb35756/reports/R120-01/scheduler-managed-authority.md） 和 自动永恒托管实现（源码定位：OrekiDawson/AD-Oreki-Edition-Android@9d8fc46ce99279720b5b3068027bb76bceb35756/app/src/main/kotlin/kajfosz/antimatterdimensions/oreki/OrekiAutoEternityAdoption.kt）。
+历史实现曾有一个例外：固定旧 Android 提交中的自动永恒托管会尊重玩家明确关闭自动永恒的操作；只有原版现实结算触发了专门的复位条件，托管逻辑才可能重新接管。这是旧提交的行为说明，不是现行托管规则的例外。现行项目约定由调度器独占全部受管配置，下一有效 tick 恢复；关闭独立总开关才停止托管。具体版本是否已经完整实现该约定，仍须运行验证。具体边界可查看 R120 受管字段说明（源码定位：OrekiDawson/AD-Oreki-Edition-Android@9d8fc46ce99279720b5b3068027bb76bceb35756/reports/R120-01/scheduler-managed-authority.md） 和 自动永恒托管实现（源码定位：OrekiDawson/AD-Oreki-Edition-Android@9d8fc46ce99279720b5b3068027bb76bceb35756/app/src/main/kotlin/kajfosz/antimatterdimensions/oreki/OrekiAutoEternityAdoption.kt）。
 
 如果希望长期改变受管行为，应调整 MOD 的总开关、目标或管理设置，而不是反复改一个会被策略接管的字段。
 
@@ -131,7 +131,7 @@ no-op 不应像真实动作一样推进全局收益节拍，否则一个持续�
 ## 给玩家的实用用法
 
 - 新解锁一个阶段后，先手动观察一次完整结算，再开启对应的自动化；这样容易发现“页面可见但条件未真的完成”的问题。
-- 想测试一个升级是否值得买，先暂时关闭相关受管自动化，避免策略在下一次调度时把设置改回去。
+- 想测试一个升级是否值得买，先关闭独立的调度器总开关，避免下一次调度覆盖手动配置。
 - 调整调度节拍时，先用默认 10 秒观察；把间隔调短只会更频繁地检查，不会绕过资源、挑战和重置门槛。
 - 发现资源在涨但进度不动时，优先检查目标、阶段和挑战，而不是连续点击重置或清空存档。
 - 更新 MOD、导入存档或排查死锁前先备份；自动化只能执行规则，不能替你恢复一个已经被错误覆盖的存档。

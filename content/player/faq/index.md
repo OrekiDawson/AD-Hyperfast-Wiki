@@ -9,28 +9,76 @@ aliases:
   - "/faq/platform"
 ---
 
-《反物质维度》最常见的困惑，往往不是“数字为什么这么大”，而是“这个按钮为什么现在不能用”。FAQ 按排查任务分成几个入口：先确认平台和版本，再看自动化与阶段条件；如果涉及导入、更新或重置存档，则先读存档专题。
+刚玩本 MOD 时，你可能遇到一些看似异常、其实符合游戏规则的现象，也可能真的遇到版本故障。这里直接回答常见问题；需要深入理解机制时，再进入相应条目。
 
-## 按问题选择入口
+## 安装与版本
 
-- **平台、版本和问题反馈**：先确认 Android、Web、Stable 与 Pre-release 的区别，再判断问题是否与版本有关。见[下载与版本](/player/download-and-version/)与[平台差异](/player/gameplay/platform-differences)。
-- **自动购买器和阶段入口**：处理自动化没有动作、设置被恢复、挑战或天神入口暂不可用等问题。分别见[自动化](/player/gameplay/automation)和[阶段解锁](/player/gameplay/stage-gates)。
-- **存档与跨版本操作**：处理现实后的进度变化、跨平台导入、更新和回退。见[存档安全](/player/gameplay/saves)。
-- **从头开始游玩**：第一次打开游戏和第一次大坍缩的操作路径分别见[开始游玩](/player/getting-started/)与[第一次大坍缩](/player/getting-started/first-crunch)。
-- **阶段推进与挑战**：按进度查看从新档到挑战、永恒和后续阶段的常见门槛，分别见[阶段解锁](/player/gameplay/stage-gates)与[挑战](/player/gameplay/challenges)。
+**在哪里下载？**
 
-如果你还不确定问题属于哪一类，先记录平台、版本、当前阶段和最后一次成功操作；不要为了“试试看”覆盖唯一存档。
+Android 使用 [Android Releases](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases)，Web 直接打开 [oreki.net](https://oreki.net/)。Stable 面向正常游玩，Pre-release 是测试候选，已知问题见对应发布说明。
 
-## 版本与通关时间
+**APK 为什么无法覆盖安装？**
 
-Android 玩家从 [Android Releases](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases) 下载 APK；浏览器玩家可打开 [oreki.net](https://oreki.net/)。Stable 用于日常游玩，Pre-release 用于测试，具体风险与安装方法见[下载与版本](/player/download-and-version/)。尝试预发布版或回退前先按[存档](/player/gameplay/saves)保留独立备份及原安装包，安装问题应记录设备和错误信息。
+先检查下载是否完整、系统版本是否满足要求，以及旧应用与新包的包名、签名及版本号是否兼容。签名不一致或降级可能导致覆盖失败。不要先卸载旧版，以免丢失本地存档。导出存档并保留旧安装包后，查[Android 安装与升级](/player/download-and-version/android)。
 
-约 180 分钟是真实新档的设计体验目标，不是每个版本、玩家或设备的保证。版本、手动操作、自动化设置及故障都会影响结果；历史测试不能替代当前版本的证据。详见[项目状态](/developer/current/project-status)。
+**网页为什么还是旧版本？**
 
-## 有效问题报告
+先确认地址正确，尝试刷新或在独立浏览器会话查看入口。隐私窗口通常不会携带普通窗口的本地存档，因此那里显示新档不代表原档丢失。清除站点数据前必须导出备份。详见[Web 游玩指南](/player/download-and-version/web)。
 
-先保护存档，再写清平台与版本、发生阶段、操作过程、预期与实际结果四类信息；必要时附去除敏感信息的截图。Android 问题可发到  [Android Issues](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/issues)，Web 问题可发到  [Web Issues](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/issues)。不要公开账号令牌、私人文件路径或包含个人数据的存档。
+## 成长与挑战
 
-## 进一步阅读
+**第一次大坍缩后，反物质怎么没了？**
 
-[玩法机制](/player/gameplay/) · [阶段解锁与页面显示](/player/gameplay/stage-gates) · [玩家术语表](/player/terminology)
+这是重置本身。原版首次基础结算会获得 1 IP 和一次无限，随后可以购买无限升级、完成普通挑战。原来的反物质已经被换成新成长能力，详见[首次无限](/player/getting-started/first-crunch)。
+
+**打破无限的按钮为什么不能用？**
+
+原版需要将大坍缩自动购买器间隔升级至 0.1 秒。本 MOD 可能调整门槛，应检查实际按钮要求，而不只是反物质的大小。打破无限与第一次永恒也是两种不同的进度，详见[无限](/player/gameplay/infinity)。
+
+**普通挑战为什么没有再次发放奖励？**
+
+原版普通挑战首次完成才提供相应解锁或升级奖励；重复游玩不会反复发放。永恒挑战则不同，每个编号可完成五次，目标和奖励随次数提高，详见[挑战](/player/gameplay/challenges)。
+
+**永恒挑战达到目标，却没有完成？**
+
+先确认当前确实进入目标挑战，且执行了对应的永恒结算。IP 达到目标与挑战实际结算是两件事。若结算后次数未增加，保存异常前后记录再反馈，不要直接修改完成次数。
+
+**现实后为什么少了很多成就？**
+
+原版现实会重置前十三行成就及其奖励，之后可以重新获得。这不表示整个存档丢失。检查现实机器、符文及复兴点是否正常结算。如果本应保留的高层资源也消失，应停止覆盖存档并备份，详见[现实](/player/gameplay/reality)。
+
+## 自动购买器
+
+**为什么刚改完设置就被改回去了？**
+
+按照 MOD 的现行托管规则，调度器在下一有效 tick 重新应用受管配置。这是所有权设计，不是设置保存失败。若想自己配置购买器，先关闭独立的调度器总开关。旧版本实际行为可能不同，详见[自动化](/player/gameplay/automation)。
+
+**调度周期改成 1 秒，游戏就快十倍吗？**
+
+不能这样计算。默认 10 秒是重新检查策略的周期，不是所有购买器的购买速度。缩短周期增加了决策机会，却无法让买不起的升级变得可买，也不能绕过挑战限制。
+
+**数字还在增长，为什么不进入下一阶段？**
+
+先看下一阶段真正需要的是哪种资源：反物质、IP、EP、时间之理还是现实资源。如果正在挑战，检查限制与奖励；若按钮有前置条件，先完成前置。自动化持续尝试却没有实际结果时，记录当前阶段、目标与最近一次合法重置，按[阶段解锁](/player/gameplay/stage-gates)排查。
+
+## 存档与体验
+
+**原版或 Android 的存档能直接导入 Web 吗？**
+
+项目目标是原版与同平台 MOD 双向兼容；Android 与 Web 的容器、版本和实现不同，不能仅凭同名资源断定能直接互读。备份原件，在独立槽或测试环境导入，检查资源、挑战、研究、重置及重新打开后的状态。详见[存档](/player/gameplay/saves)。
+
+**为什么没有商店或广告加成？**
+
+本 MOD 的设计移除付费商店及广告、商店资源加成，保留历史购买数据用于兼容。具体实现和版本区别见[原版与 MOD](/player/gameplay/original-vs-mod)。
+
+**一定能在三小时内通关吗？**
+
+约 180 分钟是新档真实墙钟体验目标，不是对任何设备或版本的保证，也不是按时间自动解锁。实际结果受版本、策略和游戏进度影响。当前验证情况见[项目状态](/developer/current/project-status)。
+
+## 报告一个问题
+
+保护原存档，记录平台、版本、发生阶段、操作过程、预期与实际结果。能稳定复现时，附上不含私人信息的截图或可公开的最小复现资料。Android 问题可提交 [Android Issues](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/issues)，Web 问题可提交 [Web Issues](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/issues)。不要公开账号凭据、私人路径或包含个人数据的存档。
+
+## 资料来源
+
+原版玩法依据固定游戏内帮助（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/secret-formula/h2p.js）及对应原版译文；MOD 托管与商店约定依据 Android、Web 与 Workspace 现行长期规则，源码坐标见[原版与 MOD](/player/gameplay/original-vs-mod)。安装、导入与排障是操作建议，不代表本次编辑已执行设备测试。

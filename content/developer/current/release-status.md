@@ -9,69 +9,77 @@ aliases:
   - "/current/release-status"
 ---
 
-本页的当前版本身份取自 release-gate-policy.json（b0e0881b；源码定位：OrekiDawson/AD-Oreki-Edition-Android@b0e0881b5eadabf40e2eb35ef8547e5aa56d40ae/scripts/release-gate-policy.json）；“公开稳定 Release”指向 [Android 3.21.0（a12b5cd6）](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases/tag/android-update-3.21.0-a12b5cd6)。
+两份 APK 可以有相同的文件名、相同的图标，甚至在游戏里显示同一个版本号，却完全不是同一份程序。对发布者而言，真正有意义的问题是：玩家下载的这一份文件，是否正是我们构建、签名、安装并测试过的那一份？
 
-“APK 能安装”不是“版本可以发布”。Android 交付链把一个候选包看成一组必须同时成立的关系：版本身份指向正确的基线，签名允许正确的安装/升级，产物内容与源码和工具一致，关键玩法与存档没有回归，最后同一个已核验的 APK 才能被复制到各个交付渠道。本页讲这套判定如何工作，不把某一轮发布过程改写成时间线。
+Android 的交付过程由此分成了几个彼此不能替代的环节。
 
-## 版本身份先于版本号大小
+## 版本号不是身份的全部
 
-当前 Android 仓库把发布身份集中写在 scripts/release-gate-policy.json（源码定位：OrekiDawson/AD-Oreki-Edition-Android@b0e0881b5eadabf40e2eb35ef8547e5aa56d40ae/scripts/release-gate-policy.json）。其中明确了：
+Android 用包名和签名识别应用，并根据版本码等条件判断升级关系。MOD 还需要区分自己的版本与原版游戏基线。
 
-- 官方基线版本是 3.21.0；
-- 当前开发身份的 versionCode 是 30210002，modVersion 是 1.0.2，状态为 development；
-- 历史已发布上限是 30210001；
-- 包名是 net.oreki.antimatterdimensions；
-- 真实新档的目标上限是 10800 秒；
-- 必需检查包括安装升级、启动、签名版本、阶段门禁、自动购买器、存档导入和 GUI；Android 与 Web 都必须有完成证据。
+以源码配置 `release-gate-policy.json` 为例，2026 年 11 月 29 日核对的配置包含：
 
-这些字段解决的是不同问题。versionCode 让 Android 判断升级顺序，versionName 给人看，modVersionState 则防止一个尚未完成真实验收的开发候选被误标为稳定版。版本号变大本身没有资格授予发布权限。
+| 字段 | 值 | 用途 |
+| --- | --- | --- |
+| baselineVersion | 3.21.0 | 原版游戏基线 |
+| package | `net.oreki.antimatterdimensions` | 应用标识 |
+| versionCode | 30210003 | Android 升级顺序 |
+| modVersion | 1.0.3 | MOD 版本 |
+| modVersionState | development | 开发身份 |
+| max_completion_seconds | 10800 | 新档真实通关目标上限 |
 
-## 签名是升级链的一部分
+源码中的开发身份并不意味着 GitHub 上没有预发布；同样，版本号更大也不意味着它已经成为稳定版。稳定版资格来自真实验收，不是版本号自动授予的。
 
-Release 构建默认要求 keys/oreki.jks 存在，并由 OREKI_KS_PASS 提供密码；app/build.gradle.kts 的正式配置启用 V3 签名，关闭 V1、V2 和 V4。若只是隔离实验，可以显式打开 oreki.allowUnsignedReleaseExperiment=true，但构建脚本会把它标成未签名实验，并且它不能进入发布渠道。
+## 签名与升级
 
-排查“旧版能装、新版不能升级”时，先比较包名和证书指纹，再看签名方案和 Android 版本兼容性；不要先删除旧应用，因为那会把升级问题伪装成全新安装成功。证书指纹也应来自实际 APK 的 apksigner verify --print-certs 输出，而不是来自配置文件的预期值。
+假设手头有两个 APK，内部代码差别不大，签名却分别来自两份不同证书。即使应用名称与包名相同，Android 也可能拒绝覆盖安装。这是在保护旧应用的数据和权限，防止另一份未经授权的程序取得它们。
 
-## 候选如何通过交付门
+因此，遇到升级失败时，不要急着卸载旧应用。先核对包名、证书指纹、版本码及签名方案。用实际产物执行 `apksigner verify --print-certs`，比查看构建配置里写着什么更能说明问题。
 
-一个候选至少要经过四个相互独立的边界：
+历史构建配置要求 `keys/oreki.jks` 和环境变量 `OREKI_KS_PASS`；隔离实验曾允许 `oreki.allowUnsignedReleaseExperiment=true`，但这种未签名产物不能进入发布渠道。具体配置应随候选源码核对，不要把历史构建方式当作永久不变的事实。参见 [APK 签名与升级兼容](/developer/build/apk-signing)。
 
-1. **产物边界。** 记录输入指纹、工具链、APK SHA-256 和大小，确保构建与验证使用的是同一个文件。Release 预算脚本的作用是拦截无输入变化的重复构建，避免“最后一次构建”在不同候选之间失去指代。
-2. **平台边界。** 在目标 Android 环境安装、升级、启动并确认前台 Activity 和进程稳定。仅有 Gradle 或 CI 通过不等于 APK 在设备上可运行。
-3. **游戏边界。** 验证阶段门禁、自动购买器、存档导入、GUI 和关键玩法；如果真实新档没有走到约定终点，就不能用启动成功代替终局证据。
-4. **渠道边界。** 各渠道应复用同一个已核验 APK 和对应 SHA-256，而不是每个渠道重新构建一份“看起来相同”的文件。任一渠道无法核对，都只能报告部分交付。
+## 从源码到玩家手机
 
-这四层故意不合并成一个绿色按钮：签名正确不能证明存档正确，游戏跑通不能证明发布包来自当前源码，GitHub Release 存在也不能证明所有渠道都拿到了同一字节流。
+一份可交付的 APK 需要回答四个不同的问题：
 
-## 公开版本与候选
+1. **构建出来的是什么？** 将源码 Commit、构建输入、工具链与 APK 的 SHA-256 绑定起来。输入没有变化时，重复构建不应制造更多难以区分的候选。
+2. **它能在设备上工作吗？** 安装、覆盖升级、冷启动及前台 Activity 的正常运行，证明产物可以在相应设备环境工作。
+3. **游戏真的能玩下去吗？** 需要观察阶段门禁、自动购买器、存档导入、GUI、真实挑战和终局；进入游戏主界面并不等于完成游戏。
+4. **玩家得到的还是同一份吗？** GitHub Releases、OneDrive、Google Drive 和本地 SSH/SFTP 应交付同一 APK，并核对大小和 SHA-256，而非各自重新打包。
 
-Android 仓库当前公开的稳定 Release 是  [Android 3.21.0（a12b5cd6）](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases/tag/android-update-3.21.0-a12b5cd6)。其 APK AD-Oreki-Edition-3.21.0.apk 的 SHA-256 为：
+想象一个特别令人头疼的故障：测试人员说存档可以读取，玩家下载后却回到了新档。如果两份 APK 的哈希不同，甚至还不必讨论存档解析算法，首先得弄清到底测试了哪个文件。这也是为什么发布链要从第一步就记住产物身份。
 
-a12b5cd620280465805ec844ea9a8554277e51d87d769dde4120fa5db842da87
+## 现在可以下载哪些版本？
 
-这个事实只说明该 Release 资产可下载且身份可追溯，不自动替当前开发候选背书。开发候选必须按当前策略重新满足签名、安装升级、玩法、存档、GUI、双端和渠道门禁；历史 Release 的哈希不能移植到新 APK 上。
+以下信息核对于 2026 年 11 月 29 日。GitHub 的 Latest 仍是正式版；预发布用于提前测试。
 
-## 排障顺序
+| 项目 | [正式 Release](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases/tag/android-update-3.21.0-a12b5cd6) | [MOD 1.0.3 预发布](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases/tag/android-prerelease-3.21.0-32e5553f) |
+| --- | --- | --- |
+| 游戏版本 | 3.21.0 | 3.21.0 |
+| 发布标识 | a12b5cd6 | 32e5553f |
+| 用途 | 日常游玩 | 测试与反馈 |
+| 本轮节奏 | 不以旧版代替新候选验收 | PACING FAIL |
 
-遇到“候选不能发布”时，按最不容易误判的顺序缩小范围：
+正式版 APK 的 SHA-256：
 
-1. 读取 release-gate-policy.json，确认包名、版本状态和必需检查没有被旧配置覆盖。
-2. 对候选 APK 做 SHA-256 和 apksigner 校验，确认检查对象就是准备交付的文件。
-3. 在保留旧应用的设备上做安装升级；失败时记录证书、签名方案和 Android 版本。
-4. 把安装问题与游戏问题分开：先确认进程和 Activity，再定位阶段、自动购买器、存档或 GUI。
-5. 最后核对每个渠道的文件大小和 SHA-256；出现分歧就回到同一个候选重新交付，而不是在渠道端“修一下”。
+`a12b5cd620280465805ec844ea9a8554277e51d87d769dde4120fa5db842da87`
 
-历史发布报告、CI 运行和渠道回执保留在对应源码仓库或内部证据目录；它们不应替代本页对发布资格和技术边界的解释。
+预发布 APK 的 SHA-256：
 
-## 参考资料
+`32e5553f0562a8d4c9d6bdea3ead3fa1384faf2c9643bf452a1cdd8a9c579a91`
 
-- Android 发布门禁策略（源码定位：OrekiDawson/AD-Oreki-Edition-Android@b0e0881b5eadabf40e2eb35ef8547e5aa56d40ae/scripts/release-gate-policy.json）
-- Android 应用构建与签名配置（源码定位：OrekiDawson/AD-Oreki-Edition-Android@b0e0881b5eadabf40e2eb35ef8547e5aa56d40ae/app/build.gradle.kts）
-- [当前公开稳定 Release](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases/tag/android-update-3.21.0-a12b5cd6)
-- Release 构建预算脚本（源码定位：OrekiDawson/AD-Oreki-Edition-Android@b0e0881b5eadabf40e2eb35ef8547e5aa56d40ae/scripts/release_budget.py）
-- [APK 签名与升级兼容](/developer/build/apk-signing)
-- [CI/CD 与受保护门禁](/developer/build/ci-cd)
+后者大小为 81,771,919 字节，源码 Commit 为 `bf53e4bcfd2431d7a3b894fcef19251fb900b6db`。发布说明记载受保护的完整 Release 构建、独立验签、API 37 覆盖安装及旧档保留，签名沿用历史证书的 V3.0。
 
-## 相关条目
+不过，本 APK 的 EC8 完整结算及后续挑战、终局、终局后稳定性、原版存档往返还没有完整验收。后来开发版虽然完成了继承档 EC1–EC12 各五次结算和首次现实重置，但它不是这个 APK，也不能提供新档的完整耗时。
 
-[AGP 构建管线](/developer/build/agp) · [从脚本补丁到 AGP](/developer/build/build-mod-retirement) · [存档兼容排查](/developer/troubleshooting/save-compatibility)
+## 发布故障排查
+
+先保留实际 APK 和存档，不要急着重打包。确认文件哈希与版本身份，验签，再复现安装和启动。若程序能正常运行却无法推进游戏，则去检查重置、阶段判据和调度器；若只有某个下载渠道出现故障，则优先对照渠道文件，而不是修改游戏代码。
+
+完整节奏与双端运行结论见[双端项目状态](/developer/current/project-status)，玩家安装步骤见 [Android 下载与升级](/player/download-and-version/android)。
+
+## 源码与参考资料
+
+- Android 仓库 Commit `b0a8bcee487e78bbd59847feefafc75edfd40c5f`，路径 `scripts/release-gate-policy.json`。
+- 历史构建配置与预算脚本：Android 仓库 Commit `b0e0881b5eadabf40e2eb35ef8547e5aa56d40ae`，路径 `app/build.gradle.kts`、`scripts/release_budget.py`。
+- [AGP 构建管线](/developer/build/agp) · [CI/CD 与受保护门禁](/developer/build/ci-cd) · [从脚本补丁到 AGP](/developer/build/build-mod-retirement) · [存档兼容排查](/developer/troubleshooting/save-compatibility)。

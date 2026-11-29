@@ -170,10 +170,22 @@ for (const [dir, title] of Object.entries(CATEGORY_TITLES)) {
 }
 
 // 内部历史归档不得进入 Pages 构建产物。
+// 仅允许历史目录的精确入口重定向；历史报告仍不得发布。
+const historyIndex = path.join(PUB, "developer/history/index.html")
 const historyEntries = htmlFiles.filter((f) =>
-  f.includes(`${path.sep}developer${path.sep}history${path.sep}`),
+  f.includes(`${path.sep}developer${path.sep}history${path.sep}`) && f !== historyIndex,
 )
 if (historyEntries.length > 0) fail("内部历史归档进入公开构建产物: " + historyEntries.length)
+if (!fs.existsSync(historyIndex)) fail("历史目录末尾斜杠入口缺少兼容重定向")
+else {
+  const html = fs.readFileSync(historyIndex, "utf8")
+  const redirect = html.match(/<meta\b[^>]*http-equiv=["']refresh["'][^>]*content=["']0;\s*url=([^"']+)["']/i)?.[1]
+  try {
+    if (!redirect || new URL(redirect, "https://wiki.oreki.net/developer/history/").pathname.replace(/\/+$/, "") !== "/developer"
+        || /<article\b/i.test(html) || !/<meta\b[^>]*name=["']robots["'][^>]*content=["']noindex["']/i.test(html))
+      fail("历史目录入口不是到开发者专区的纯重定向")
+  } catch { fail("历史目录入口重定向无效") }
+}
 
 // 旧 URL 兼容：旧入口不再作为正文目录，但规范页 alias 必须生成直接重定向。
 const LEGACY_URLS = [

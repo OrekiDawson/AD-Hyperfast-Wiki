@@ -47,6 +47,56 @@ aliases:
 
 还有一个名叫「你可别睡」的成就，取得条件偏偏是离线超过六小时，按现实时间计算。游戏甚至为不玩游戏颁发成就。这样的玩笑有时藏在名字里，有时藏在条件里；有些促使玩家重新思考购买与倍率，有些则奖励他们暂时把目光从反物质移开。[成就](/player/original/ow-achievements)和[秘密成就](/player/original/ow-achievements-secret-achievements)收录了更多这样的设计，后者含剧透。
 
+## 一份不会过时的报纸
+
+新闻滚动条不只是装饰。在原版源码中，每条消息都有独立编号，游戏会记住哪些编号已经出现过。成就「假新闻！」计算的是不同消息的数量，而不是滚过屏幕的总次数。即使同一条新闻出现五十次，也不能代替五十条不同的消息。
+
+有些新闻还是可交互的。原版编号 a130 直接邀请玩家点击，以取得秘密成就；a210 则声称点击什么也不会发生，随后认真记录你到底点击了多少次，并据此改变文字。后期新闻 l59 甚至报道了三个阵营围绕 Replicanti 的单复数形式展开的争执。一个用于积累资源的系统，竟然拥有自己的语法学战争。
+
+新闻还可以随进度出现。例如 l59 的出现条件就是解锁复制器。因此，如果想慢慢发现这些玩笑，不必把新闻列表当作必须一次刷完的任务。[秘密成就](/player/original/ow-achievements-secret-achievements)记录了新闻互动相关条件，具体消息随平台及版本而异。
+
+## 幸运究竟有多幸运
+
+秘密成就 S18 的原版说明给出了每秒十万分之一的获得概率。这个小数字很容易让人误以为，只要连续游玩十万秒就一定能拿到成就。
+
+假设每秒都是独立且有效的随机机会，概率为 $p=1/100000$，经过 $t$ 秒至少获得一次的概率为
+
+$P(t)=1-(1-p)^t.$
+
+| 有效时间 | 至少获得一次的理论概率 |
+| --- | ---: |
+| 1 小时 | 约 3.54% |
+| 3 小时 | 约 10.24% |
+| 24 小时 | 约 57.85% |
+| 100000 秒（约 27.78 小时） | 约 63.21% |
+
+![幸运秘密成就的理论累计概率](/static/幸运成就概率.svg)
+
+*图：基于独立随机机会的概率模型，横轴是有效随机机会对应的小时数，并非实际离线或 MOD 加速实测。*
+
+平均等待时间不是保证获得的期限。即使经过期望的十万秒，仍有约 36.79% 的概率没有获得成就。达到一半概率需要约 19.25 小时，达到 90% 则需要约 64 小时。秘密成就不提供生产加成，原版这项概率也不能直接当作 MOD 三小时通关的必要条件。
+
+## 冰淇淋值多少钱
+
+如果把数字记成冰淇淋，反物质不会真的变成甜点。原版记数法资料以同一个 1e29 为例，给出了以下写法：
+
+| 记数法 | 显示示例 |
+| --- | --- |
+| 科学 | 1e29 |
+| 工程 | 100e27 |
+| 字母 | 100i |
+| 表情符号 | 100 🍦 |
+| 对数 | e29.0 |
+| 无限 | 0.0941∞ |
+
+![同一数量在不同记数法下的表示](/static/同一反物质的六种写法.svg)
+
+*图：原版记数法资料中的六种等价数量显示，概念图而非游戏截图。*
+
+无限记数法的 0.0941∞ 尤其容易误读。这里比较的是对数：29 除以双精度上限的十进制对数约 308.25，得到约 0.0941。它不是说你已经攒够第一次无限所需反物质的 9.41%；真实数量比值远小于这个数字。
+
+秘密成就 S16 甚至奖励在完成永恒后使用特定「痛苦」记数法满十分钟现实时间的玩家。换一种看数字的方式，在这个游戏里也能成为一项挑战。详细格式见[原版记数法](/player/original/ow-notations)。
+
 ## 游戏会改自己的规则
 
 普通挑战 12 不只是要求你把数字变得更大，而是剪断了原来的生产链：第三维度生产第一维度，第四维度生产第二维度，奇数与偶数各走一条路。到了时间膨胀，连原本庞大的倍率也会被压缩。这种设计让游戏不必永远靠增加第九、第十个维度来延长流程：改变一条熟悉的规则，就足以提出一道新题。详见[挑战](/player/gameplay/challenges)。
@@ -65,6 +115,8 @@ aliases:
 - [Dimension Boosts](https://antimatterdimensions.wiki.gg/index.php?title=Dimension_Boosts&oldid=3333)：旧名称。
 - [Normal Challenges](https://antimatterdimensions.wiki.gg/index.php?title=Normal_Challenges&oldid=3341)：挑战 12。
 - [原版游戏源码](https://github.com/IvarK/AntimatterDimensionsSourceCode/tree/5409e320cecef96a917cca1dfb68f1f183e499ca)。
+- 原版新闻与成就定义（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/ 下的 news-ticker.js、secret-formula/news.js、secret-formula/achievements/secret-achievements.js）。
+- [原版秘密成就](/player/original/ow-achievements-secret-achievements)及[原版记数法](/player/original/ow-notations)，固定修订见各页来源区。
 - [原版成就表](https://antimatterdimensions.wiki.gg/index.php?title=Achievements&oldid=3363)：成就 22、23、28、35。
 - [原版无限资料](/player/original/ow-infinity)、[原版记数法资料](/player/original/ow-notations)：世界崩塌提示及不同的数字表示方式。
 

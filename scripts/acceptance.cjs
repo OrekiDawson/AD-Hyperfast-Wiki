@@ -333,8 +333,29 @@ async function run() {
     '/history',
     '/developer/history/',
   ]) {
-    const resp = await page.goto(BASE + url, { waitUntil: 'load' }).catch(() => null);
-    results.urls.push({ url, ok: !!resp && resp.status() === 200 });
+    // 每个入口用独立页面，避免前一个 meta refresh 尚未结束就开始下一个导航。
+    const routePage = await mobile.newPage();
+    try {
+      const initial = await routePage.request.get(BASE + url);
+      const initialStatus = initial.status();
+      const html = await initial.text();
+      const isAlias = /<meta\b[^>]*http-equiv=["']refresh["']/i.test(html);
+      let navigationError = null;
+      try {
+        await routePage.goto(BASE + url, { waitUntil: 'load' });
+      } catch (error) {
+        navigationError = String(error);
+        if (!isAlias) throw error;
+      }
+      await routePage.locator('article').first().waitFor({ state: 'attached', timeout: 10000 });
+      const finalRoute = normalizeRoute(routePage.url());
+      const ok = initialStatus === 200 && (!isAlias || finalRoute !== normalizeRoute(url));
+      results.urls.push({ url, ok, initialStatus, finalRoute, navigationError });
+    } catch (error) {
+      results.urls.push({ url, ok: false, error: String(error).slice(0, 300) });
+    } finally {
+      await routePage.close();
+    }
   }
   results.archivedUrls = [];
   for (const url of ARCHIVED_URLS) {

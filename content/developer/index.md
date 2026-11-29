@@ -4,6 +4,7 @@ description: "第一次参与 MOD、定位 Android/Web 代码、构建验证和�
 aliases:
   - "/history"
   - "/developer/history"
+  - "/developer/history/index"
 tags:
   - 开发者
   - 导航

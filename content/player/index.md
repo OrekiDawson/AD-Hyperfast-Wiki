@@ -20,9 +20,9 @@ tags:
 
 | 游戏进程 | 阅读入口 |
 | --- | --- |
-| 无限 | [无限](/player/gameplay/infinity) · [无限与永恒](/player/gameplay/progression-infinity-eternity) |
+| 无限 | [无限](/player/gameplay/infinity) |
 | 永恒 | [永恒](/player/gameplay/eternity) · [时间研究](/player/gameplay/time-studies) |
-| 现实 | [现实](/player/gameplay/reality) · [时间研究路线](/player/gameplay/reality-time-studies) |
+| 现实 | [现实](/player/gameplay/reality) |
 | 天神 | [天神](/player/gameplay/celestials) · [特殊现实](/player/gameplay/celestial-realities) |
 | 通用机制 | [挑战](/player/gameplay/challenges) · [自动购买器](/player/gameplay/automation) · [存档](/player/gameplay/saves) |
 

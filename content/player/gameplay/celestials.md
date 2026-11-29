@@ -91,7 +91,7 @@ aliases:
 | 莱特拉 | 暗物质、奇点、连续统 |
 | 佩勒 | 毁灭、裂痕 |
 
-各天神的原版详细数值及故事见上面的独立条目，MOD 差异见 [MOD 改动](/player/gameplay/mod-changes)，特殊现实操作见[特殊现实](/player/gameplay/celestial-realities)。
+各天神的原版详细数值及故事见上面的独立条目，MOD 差异见 [MOD 改动](/player/gameplay/original-vs-mod)，特殊现实操作见[特殊现实](/player/gameplay/celestial-realities)。
 
 <nav class="navbox" aria-label="成长阶段">
 <p class="navbox-title">成长阶段</p>

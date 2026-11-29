@@ -46,6 +46,42 @@ function walk(dir) {
 const htmlFiles = fs.existsSync(PUB) ? walk(PUB).filter((f) => f.endsWith(".html")) : []
 if (htmlFiles.length < 15) fail("HTML 页面数不足: " + htmlFiles.length)
 
+// ContentMeta 仅允许日期 <time> 段，不依赖 locale 的阅读时间文案。
+let datedMetadata = 0
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(file, "utf8")
+  for (const [, body] of html.matchAll(/<p\b[^>]*\bclass\s*=\s*["'][^"']*\bcontent-meta\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/gi)) {
+    const dates = body.match(/<time\b[^>]*>[\s\S]*?<\/time>/gi) || []
+    if (dates.length) datedMetadata += 1
+    const remainder = body.replace(/<time\b[^>]*>[\s\S]*?<\/time>/gi, "").trim()
+    if (remainder) fail("正文元数据含日期之外的内容: " + file)
+  }
+}
+if (!datedMetadata) fail("未检测到日期元数据，ContentMeta 检查可能失效")
+
+// 所有正式目录入口必须保留正文和 URL，但不输出 Quartz 自动追加的笔记列表。
+for (const file of walkSource("content").filter((file) => path.basename(file) === "index.md")) {
+  if (file.split(path.sep).includes("ai-drafts")) continue
+  const source = fs.readFileSync(file, "utf8")
+  if (/^archive:\s*(?:true|"true"|'true')\s*(?:#.*)?$/mi.test(source)) continue
+  const rel = path.relative("content", file).replace(/\.md$/, ".html")
+  const target = path.join(PUB, rel)
+  if (!fs.existsSync(target)) {
+    fail("正式分类入口未生成: " + rel)
+    continue
+  }
+  const html = fs.readFileSync(target, "utf8")
+  if (!/<article\b/i.test(html)) fail("正式分类缺少正文: " + rel)
+  if (rel !== "index.html") {
+    if (!/<h1\b[^>]*class=["'][^"']*\barticle-title\b[^"']*["'][^>]*>[^<]+<\/h1>/i.test(html))
+      fail("正式分类缺少标题: " + rel)
+    if (!/<[a-z][^>]*\bclass=["'][^"']*\bbreadcrumb-container\b[^"']*["']/i.test(html))
+      fail("正式分类缺少面包屑: " + rel)
+  }
+  if (/\bclass\s*=\s*["'][^"']*\bpage-listing\b[^"']*["']/i.test(html))
+    fail("分类页面仍输出自动笔记列表: " + rel)
+}
+
 // 未审核 AI 草稿不得进入公开 HTML 或 Quartz 内建搜索。
 if (htmlFiles.some((file) => file.includes(path.sep + "ai-drafts" + path.sep))) {
   fail("未审核 AI 草稿被输出成公开 HTML 页面")
@@ -136,10 +172,22 @@ for (const [dir, title] of Object.entries(CATEGORY_TITLES)) {
 }
 
 // 内部历史归档不得进入 Pages 构建产物。
+// 仅允许历史目录的精确入口重定向；历史报告仍不得发布。
+const historyIndex = path.join(PUB, "developer/history/index.html")
 const historyEntries = htmlFiles.filter((f) =>
-  f.includes(`${path.sep}developer${path.sep}history${path.sep}`),
+  f.includes(`${path.sep}developer${path.sep}history${path.sep}`) && f !== historyIndex,
 )
 if (historyEntries.length > 0) fail("内部历史归档进入公开构建产物: " + historyEntries.length)
+if (!fs.existsSync(historyIndex)) fail("历史目录末尾斜杠入口缺少兼容重定向")
+else {
+  const html = fs.readFileSync(historyIndex, "utf8")
+  const redirect = html.match(/<meta\b[^>]*http-equiv=["']refresh["'][^>]*content=["']0;\s*url=([^"']+)["']/i)?.[1]
+  try {
+    if (!redirect || new URL(redirect, "https://wiki.oreki.net/developer/history/").pathname.replace(/\/+$/, "") !== "/developer"
+        || /<article\b/i.test(html) || !/<meta\b[^>]*name=["']robots["'][^>]*content=["']noindex["']/i.test(html))
+      fail("历史目录入口不是到开发者专区的纯重定向")
+  } catch { fail("历史目录入口重定向无效") }
+}
 
 // 旧 URL 兼容：旧入口不再作为正文目录，但规范页 alias 必须生成直接重定向。
 const LEGACY_URLS = [
@@ -180,6 +228,23 @@ const LEGACY_URLS = [
   "troubleshooting/save-compatibility",
   "player/gameplay/autosave",
   "player/gameplay/save-compatibility",
+  "player/gameplay/progression-infinity-eternity",
+  "gameplay/progression-infinity-eternity",
+  "player/gameplay/reality-time-studies",
+  "gameplay/reality-time-studies",
+  "player/faq/automation-and-unlocks",
+  "player/faq/automation-and-saves",
+  "faq/automation-and-saves",
+  "player/faq/saves-and-compatibility",
+  "faq/saves-and-compatibility",
+  "player/gameplay/mod-changes",
+  "gameplay/mod-changes",
+  "player/gameplay/challenge-troubleshooting",
+  "gameplay/challenge-troubleshooting",
+  "player/faq/progression",
+  "faq/progression",
+  "player/faq/platform-and-version",
+  "faq/platform",
 ]
 for (const slug of LEGACY_URLS) {
   const aliasFile = path.join(PUB, slug + ".html")
@@ -227,6 +292,23 @@ const LEGACY_URL_TARGETS = {
   "troubleshooting/save-compatibility": "developer/troubleshooting/save-compatibility",
   "player/gameplay/autosave": "player/gameplay/saves",
   "player/gameplay/save-compatibility": "player/gameplay/saves",
+  "player/gameplay/progression-infinity-eternity": "player/gameplay/stage-progression",
+  "gameplay/progression-infinity-eternity": "player/gameplay/stage-progression",
+  "player/gameplay/reality-time-studies": "player/gameplay/time-studies",
+  "gameplay/reality-time-studies": "player/gameplay/time-studies",
+  "player/faq/automation-and-unlocks": "player/gameplay/automation",
+  "player/faq/automation-and-saves": "player/gameplay/automation",
+  "faq/automation-and-saves": "player/gameplay/automation",
+  "player/faq/saves-and-compatibility": "player/gameplay/saves",
+  "faq/saves-and-compatibility": "player/gameplay/saves",
+  "player/gameplay/mod-changes": "player/gameplay/original-vs-mod",
+  "gameplay/mod-changes": "player/gameplay/original-vs-mod",
+  "player/gameplay/challenge-troubleshooting": "player/gameplay/challenges",
+  "gameplay/challenge-troubleshooting": "player/gameplay/challenges",
+  "player/faq/progression": "player/gameplay/stage-gates",
+  "faq/progression": "player/gameplay/stage-gates",
+  "player/faq/platform-and-version": "player/faq",
+  "faq/platform": "player/faq",
 }
 for (const [legacy, target] of Object.entries(LEGACY_URL_TARGETS)) {
   const aliasFile = path.join(PUB, legacy + ".html")
@@ -243,8 +325,8 @@ for (const slug of [
   "developer/index",
   "developer/architecture/parity",
   "developer/build/apk-signing",
-  "player/gameplay/progression-infinity-eternity",
-  "player/gameplay/reality-time-studies",
+  "player/gameplay/stage-progression",
+  "player/gameplay/time-studies",
   "player/gameplay/celestials",
   "player/gameplay/original-vs-mod",
   "player/original/index",
@@ -298,6 +380,9 @@ if (fs.existsSync(contentIndexPath)) {
   }
   if (!keys.some((key) => key === "developer" || key.startsWith("developer/"))) {
     fail("Quartz 搜索索引缺少开发者专区")
+  }
+  for (const retired of ["player/gameplay/progression-infinity-eternity", "player/gameplay/reality-time-studies", "player/faq/automation-and-unlocks", "player/faq/saves-and-compatibility", "player/gameplay/mod-changes", "player/gameplay/challenge-troubleshooting", "player/faq/progression", "player/faq/platform-and-version"]) {
+    if (keys.includes(retired)) fail("合并后的旧入口仍在搜索索引: " + retired)
   }
   for (const legacy of ["gameplay", "original", "architecture", "history"]) {
     if (keys.some((key) => key === legacy || key.startsWith(legacy + "/"))) {

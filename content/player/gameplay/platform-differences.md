@@ -52,4 +52,4 @@ Android 版以原版 3.21.0 游戏及 Kotlin 适配层为基础，Web 版则使�
 
 - [Android MOD 仓库](https://github.com/OrekiDawson/AD-Oreki-Edition-Android) · [Web MOD 仓库](https://github.com/OrekiDawson/AD-Oreki-Edition-Web)。
 - 原版 Web 源码基线：IvarK/AntimatterDimensionsSourceCode，Commit `5409e320cecef96a917cca1dfb68f1f183e499ca`。
-- [MOD 玩法改动](/player/gameplay/mod-changes) · [存档安全](/player/gameplay/saves) · [双端行为一致性](/developer/architecture/parity)。
+- [原版与 MOD](/player/gameplay/original-vs-mod) · [存档安全](/player/gameplay/saves) · [双端行为一致性](/developer/architecture/parity)。

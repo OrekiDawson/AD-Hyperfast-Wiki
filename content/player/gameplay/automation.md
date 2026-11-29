@@ -6,6 +6,9 @@ tags:
   - 自动化
 aliases:
   - "/gameplay/automation"
+  - "/player/faq/automation-and-unlocks"
+  - "/player/faq/automation-and-saves"
+  - "/faq/automation-and-saves"
 ---
 
 自动购买器最像一群勤快但各自看表的帮手：维度自动购买器只关心“现在能不能买”，大坍缩自动购买器只关心“现在能不能重置”。本 MOD 又加了一位调度员，负责判断当前阶段该做什么、什么时候轮到它，以及这次尝试到底有没有改变游戏。
@@ -105,6 +108,8 @@ no-op 不应像真实动作一样推进全局收益节拍，否则一个持续�
 
 自动化死锁不一定伴随崩溃。更常见的画面是：资源还在增长，自动器也在尝试，但阶段和目标几分钟都不变。可以按下面顺序排查。
 
+先确认对应自动购买器已经解锁、调度器总开关已打开，并观察至少一个完整调度节拍。入口灰色时，检查[阶段解锁](/player/gameplay/stage-gates)；永恒挑战还需检查[时间研究](/player/gameplay/time-studies)的路径、TT 和附加条件。特殊现实中的限制见[特殊现实](/player/gameplay/celestial-realities)。
+
 ### 1. 目标资源
 
 某个维度数字变大，不代表当前阶段需要的无限点数、永恒点数或现实资源已经产生。先看自动化当前目标和下一步真正需要的条件，再判断它是否只是重复购买了低层资源。
@@ -121,7 +126,7 @@ no-op 不应像真实动作一样推进全局收益节拍，否则一个持续�
 
 挑战可能禁止某些购买、改变生产顺序，或要求不同的资源保存策略。退出挑战、完成其条件或按挑战专属路线推进后，再判断自动化是否恢复。不要只把间隔调得更短：更快地重复 no-op 不会创造收益。
 
-如果以上都不能解释停滞，请记录平台（Android/Web）、版本、当前阶段、调度节拍、最近一次合法重置以及预期动作，连同存档备份反馈到[玩家常见问题](/player/faq/)。
+如果以上都不能解释停滞，请记录平台（Android/Web）、版本、当前阶段、调度节拍、最近一次合法重置以及预期动作，反馈到[玩家常见问题](/player/faq/)。保留存档备份及复现步骤，不要公开账号令牌、私人路径或包含个人数据的存档。挑战自身的入口、限制和奖励见[原版挑战资料](https://antimatterdimensions.wiki.gg/wiki/Challenges?oldid=3106)与[原版永恒挑战资料](https://antimatterdimensions.wiki.gg/wiki/Eternity_Challenges?oldid=3347)。
 
 ## 给玩家的实用用法
 
@@ -135,4 +140,4 @@ no-op 不应像真实动作一样推进全局收益节拍，否则一个持续�
 
 ## 继续阅读
 
-[无限与永恒](/player/gameplay/progression-infinity-eternity) · [阶段解锁与页面显示](/player/gameplay/stage-gates) · [原版行为与 MOD 修改](/player/gameplay/original-vs-mod) · [存档兼容与自动保存](/player/gameplay/saves)
+[阶段进度](/player/gameplay/stage-progression) · [阶段解锁与页面显示](/player/gameplay/stage-gates) · [原版行为与 MOD 修改](/player/gameplay/original-vs-mod) · [存档兼容与自动保存](/player/gameplay/saves)

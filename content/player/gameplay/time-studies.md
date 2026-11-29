@@ -7,6 +7,8 @@ tags:
   - 永恒
 aliases:
   - "/gameplay/time-studies"
+  - "/gameplay/reality-time-studies"
+  - "/player/gameplay/reality-time-studies"
 ---
 
 如果无限阶段像是在经营一个不断扩大的生产系统，那么永恒之后，玩家还得学会花预算。屏幕上的时间研究树有许多看上去很诱人的节点，但第一批时间之理十分有限，无法把所有想要的研究同时收入囊中。
@@ -65,9 +67,11 @@ EC4 尤其反常：先积累大量无限次数才有资格进入，进去以后�
 
 树的最后部分开放时间膨胀与第五至第八时间维度，继而通往现实。薇的空间之理会在更后期改变研究互斥规则。
 
+研究树解决的是怎样分配有限的 TT；第一次现实还要核对重置条件、资源与重置后的保留项。准备结算时，请转到[现实](/player/gameplay/reality)，不要把研究路线当成全部现实前置。原版和 MOD 的具体条件也不能直接混用，详见[原版与 MOD](/player/gameplay/original-vs-mod)。
+
 如果你愿意仔细观察研究树，或许还会发现它没有画出来的内容。[秘密成就](/player/original/ow-achievements-secret-achievements)中有相应的记录，想自己寻找答案的读者可以先跳过。
 
-完整数值及前置关系见[原版时间研究](/player/original/ow-time-studies)；这篇文章解释研究树的选择逻辑，MOD 的调度与具体差异见 [MOD 改动](/player/gameplay/mod-changes)。
+完整数值及前置关系见[原版时间研究](/player/original/ow-time-studies)；这篇文章解释研究树的选择逻辑，MOD 的调度与具体差异见 [MOD 改动](/player/gameplay/original-vs-mod)。
 
 ## 资料来源
 - [Time Studies](https://antimatterdimensions.wiki.gg/index.php?title=Time_Studies&oldid=3343)、普通时间研究定义（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/secret-formula/eternity/time-studies/normal-time-studies.js）。

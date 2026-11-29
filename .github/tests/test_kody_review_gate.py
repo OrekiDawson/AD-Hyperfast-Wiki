@@ -24,7 +24,7 @@ class KodyReviewGateContractTests(unittest.TestCase):
         self.assertNotIn("github.event.pull_request.head.repo", TEXT)
         self.assertNotIn("github.event.pull_request.head.ref", TEXT)
         # The implementation checks out nothing and reads all state through APIs.
-        self.assertNotRegex(TEXT, r"(?m)^\s*-\s+name:.*checkout", re.IGNORECASE)
+        self.assertNotRegex(TEXT, re.compile(r"(?m)^\s*-\s+name:.*checkout", re.IGNORECASE))
 
     def test_shared_checker_is_immutable_and_checksum_verified(self):
         self.assertIn(f"WEB_SHA: {WEB_SHA}", TEXT)
@@ -36,7 +36,7 @@ class KodyReviewGateContractTests(unittest.TestCase):
     def test_official_receipt_and_head_are_required_by_shared_checker(self):
         self.assertIn("github.event.check_run.app.id == 413034", TEXT)
         self.assertIn("github.event.check_run.name == 'Kody Code Review'", TEXT)
-        self.assertIn('"$checker" "$sha" "$number"', TEXT)
+        self.assertIn('bash "$checker" "$SHA" "$NUMBER"', TEXT)
         self.assertIn("result=failure", TEXT)
         self.assertIn("result=success", TEXT)
 
@@ -59,6 +59,23 @@ class KodyReviewGateContractTests(unittest.TestCase):
     def test_duplicate_workflow_triggers_are_rejected(self):
         for field in ("pr_number", "check_run_id", "inputs."):
             self.assertNotIn(field, TEXT)
+
+    def test_ci_executes_contract_tests(self):
+        ci = (WORKFLOW.parent / "pr-check.yml").read_text(encoding="utf-8")
+        self.assertIn("python3 -m unittest discover -s .github/tests", ci)
+        self.assertIn("test_kody_review_gate.py", ci)
+
+    def test_candidates_are_reconciled_by_exact_head(self):
+        self.assertIn("group: kody-review-gate-${{ matrix.candidate.sha }}", TEXT)
+        self.assertIn("fromJSON(needs.candidates.outputs.rows)", TEXT)
+        self.assertIn("PR HEAD 已变化", TEXT)
+        self.assertIn("核验期间 PR HEAD 已变化", TEXT)
+
+    def test_existing_checks_are_converged_and_failures_have_safe_summary(self):
+        self.assertIn('| .[].id', TEXT)
+        self.assertIn('while read -r check_id', TEXT)
+        self.assertIn("未取得官方 Kody 完整回执，或仍有未解决线程。", TEXT)
+        self.assertNotIn("max_by(.id)", TEXT)
 
     def test_trusted_events_are_bounded(self):
         for event in ("pull_request_target", "check_run", "issue_comment",

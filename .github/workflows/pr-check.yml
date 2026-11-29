@@ -70,6 +70,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - name: Kody Gate caller contract tests
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s .github/tests -p 'test_kody_review_gate.py' -v
       - name: Validate retained daily AI scripts (syntax only; no model calls)
         run: |
           node --check scripts/ai/daily-guard.mjs

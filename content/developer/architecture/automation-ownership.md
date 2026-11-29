@@ -10,11 +10,11 @@ tags:
 
 自动购买器的“开关”并不只有一个。Android MOD 同时面对玩家的原版总开关、MOD 自己的总开关、单项自动器的当前状态，以及 MOD 对模式和间隔的托管策略。若把这些状态揉成一个 `enabled`，最常见的结果是：玩家刚关掉一个自动器，下一帧又被打开；或者 MOD 已经暂停，旧的恢复任务却在稍后突然写回。
 
-本文只讨论一个比“调度器如何选任务”更窄的问题：**某个值现在归谁所有，什么条件下允许写入，写入之后如何证明没有越权。**源码依据是 Android 仓库固定提交  [`1ec0c9cadd803f8f4e0e1c0e743c3557ab15a545`](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/tree/1ec0c9cadd803f8f4e0e1c0e743c3557ab15a545)。本文不是 APK 行为验收；它是阅读和修改托管自动购买器时的实现地图。
+本文只讨论一个比“调度器如何选任务”更窄的问题：**某个值现在归谁所有，什么条件下允许写入，写入之后如何证明没有越权。**源码依据是 Android 仓库固定提交  [`1ec0c9cadd803f8f4e0e1c0e743c3557ab15a545`](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/tree/1ec0c9cadd803f8f4e0e1c0e743c3557ab15a545)。下文的意图闩锁和 pending 机制描述该固定历史版本，不代表现行产品授权。现行设计要求调度器独占受管配置，下一有效 tick 恢复，关闭独立总开关即停止托管。Android 固定提交 b0a8bce 已在大坍缩策略中排除旧单项关闭闩锁，但自动永恒仍留有 `userClosed`；这是实现与目标的差距，不能以本文的历史说明当作现行规则。详见[玩家自动化](/player/gameplay/automation)。
 
 ## 先画出三条边界
 
-当前实现可以拆成三层：
+上述历史实现可以拆成三层：
 
 ```text
 玩家操作与原版状态
@@ -106,7 +106,7 @@ wantCrunch=true,  ownedByMod=false, pausedByStagePolicy=true  → false
 
 ## 修改时的约束
 
-新增托管字段时，先决定它属于玩家意图、策略目标还是执行记账，再决定存放位置。不要在 `OrekiStageAuto` 中复制一套“发现关闭就恢复”的快捷逻辑，也不要让纯判据函数读写存档或直接调用 `GameApi`。若一个新策略需要覆盖玩家明确关闭的单项自动器，应先重新定义产品授权和验证边界；仅靠换一个调用顺序不能证明这是合法行为。
+新增托管字段时，先决定它属于玩家意图、策略目标还是执行记账，再决定存放位置。不要在 `OrekiStageAuto` 中复制一套“发现关闭就恢复”的快捷逻辑，也不要让纯判据函数读写存档或直接调用 `GameApi`。现行产品授权已经明确由调度器独占受管配置；迁移历史闩锁时应按下一有效 tick 对账，并保留阶段门禁、合法动作检查与总开关停止托管的边界。
 
 验证也应分层：纯判据可做固定输入测试；pending/latch 可测试登记、延迟、消费和清理；调度器可测试拒绝原因与预约释放；真正的玩家行为还需要匹配版本的 APK、存档和设备观察。源码检查通过不等于玩家开关行为已经验收。
 
@@ -119,4 +119,4 @@ wantCrunch=true,  ownedByMod=false, pausedByStagePolicy=true  → false
 - `OrekiManagedAutobuyerAuthority.kt`（源码定位：OrekiDawson/AD-Oreki-Edition-Android@1ec0c9cadd803f8f4e0e1c0e743c3557ab15a545/app/src/main/kotlin/kajfosz/antimatterdimensions/oreki/OrekiManagedAutobuyerAuthority.kt）：托管目标的纯判据。
 - `OrekiAutomationScheduler.kt`（源码定位：OrekiDawson/AD-Oreki-Edition-Android@1ec0c9cadd803f8f4e0e1c0e743c3557ab15a545/app/src/main/kotlin/kajfosz/antimatterdimensions/oreki/OrekiAutomationScheduler.kt）：执行节拍、预约和结果记账。
 
-本文只完成源码阅读与文档写作，未执行 Android APK 构建、设备操作或长时间自动化验收。
+- 较新固定源码：OrekiDawson/AD-Oreki-Edition-Android@b0a8bcee487e78bbd59847feefafc75edfd40c5f/app/src/main/kotlin/kajfosz/antimatterdimensions/oreki/ 下的 OrekiStageAuto.kt、OrekiAutoEternityAdoption.kt；用于区分现行设计和历史实现。

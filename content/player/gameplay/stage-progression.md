@@ -55,6 +55,8 @@ aliases:
 
 原版首次现实要求 1e4000 EP、第八时间维度、前十三行成就及相应现实研究前置。成功现实会获得现实机器（RM）、符文和复兴点，并清理大量低层能力。这与没有结算奖励的「重新开始当前现实」并不相同。
 
+正常现实与无奖励的「重新开始当前现实」不是同一种操作；如果没有获得 RM、符文或复兴点，先确认是否执行了正常结算。
+
 进入这个阶段后，符文类型、效果和等级开始影响每轮现实的路线；现实机器用于升级，复兴点用于长期便利。完成全部现实升级后，第一位天神出现。
 
 现实之前主要考虑如何把数值做大；现实之后，还要考虑带什么符文、怎样利用黑洞及自动机。详见[现实](/player/gameplay/reality)。
@@ -83,4 +85,4 @@ aliases:
 - 原版游戏内帮助（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/secret-formula/h2p.js），维度提升、星系、普通挑战、打破无限、永恒、时间维度、永恒挑战、时间膨胀、现实及天神章节。
 - [无限（修订 3113）](https://antimatterdimensions.wiki.gg/wiki/Infinity?oldid=3113)、[永恒（修订 3118）](https://antimatterdimensions.wiki.gg/wiki/Eternity?oldid=3118)、[现实（修订 3235）](https://antimatterdimensions.wiki.gg/wiki/Reality?oldid=3235)、[天神（修订 3187）](https://antimatterdimensions.wiki.gg/wiki/Celestials?oldid=3187)。
 
-MOD 的节奏设计见[原版与 MOD](/player/gameplay/original-vs-mod)；本篇未验证当前版本的实际用时。
+MOD 的节奏设计见[原版与 MOD](/player/gameplay/original-vs-mod)。

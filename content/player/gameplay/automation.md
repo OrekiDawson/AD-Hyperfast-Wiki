@@ -100,9 +100,11 @@ no-op 不应像真实动作一样推进全局收益节拍，否则一个持续�
 
 对明确由 MOD 托管的项目，策略会在下一次有效调度时重新应用启用状态、模式或间隔。你刚把一个受管字段改掉，过几秒又看见它恢复，通常不是存档损坏，而是调度器重新执行了当前策略。
 
-历史实现曾有一个例外：固定旧 Android 提交中的自动永恒托管会尊重玩家明确关闭自动永恒的操作；只有原版现实结算触发了专门的复位条件，托管逻辑才可能重新接管。这是旧提交的行为说明，不是现行托管规则的例外。现行项目约定由调度器独占全部受管配置，下一有效 tick 恢复；关闭独立总开关才停止托管。具体版本是否已经完整实现该约定，仍须运行验证。具体边界可查看 R120 受管字段说明（源码定位：OrekiDawson/AD-Oreki-Edition-Android@9d8fc46ce99279720b5b3068027bb76bceb35756/reports/R120-01/scheduler-managed-authority.md） 和 自动永恒托管实现（源码定位：OrekiDawson/AD-Oreki-Edition-Android@9d8fc46ce99279720b5b3068027bb76bceb35756/app/src/main/kotlin/kajfosz/antimatterdimensions/oreki/OrekiAutoEternityAdoption.kt）。
+项目的现行设计要求调度器独占所有受管自动购买器配置，玩家修改后下一有效 tick 恢复；关闭独立总开关即停止托管。但这一目标不能代替具体版本的实际行为。
 
-如果希望长期改变受管行为，应调整 MOD 的总开关、目标或管理设置，而不是反复改一个会被策略接管的字段。
+Android 固定提交 b0a8bce 中，大坍缩策略已经不再使用旧单项永久关闭闩锁；同一提交的自动永恒托管仍保存 `userClosed`，明确关闭后会阻止通常的自动恢复，符合条件的现实复位才可能解除。两者不一致是实现缺口，不是新规则授予的长期例外。源码定位：OrekiDawson/AD-Oreki-Edition-Android@b0a8bcee487e78bbd59847feefafc75edfd40c5f/app/src/main/kotlin/kajfosz/antimatterdimensions/oreki/ 下的 OrekiStageAuto.kt 与 OrekiAutoEternityAdoption.kt。具体发行版本应以实际运行结果为准。
+
+如需暂时自行配置，先关闭独立的调度器总开关，再检查原版购买器的实际开关与模式。若托管开启后受管字段长期未恢复，按[阶段解锁](/player/gameplay/stage-gates)与[自动化所有权](/developer/architecture/automation-ownership)排查，不把旧闩锁当作长期控制方式。
 
 ## 进度死锁
 

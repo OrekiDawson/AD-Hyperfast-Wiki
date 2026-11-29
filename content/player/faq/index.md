@@ -19,17 +19,25 @@ Android 使用 [Android Releases](https://github.com/OrekiDawson/AD-Oreki-Editio
 
 **APK 为什么无法覆盖安装？**
 
-先检查下载是否完整、系统版本是否满足要求，以及旧应用与新包的包名、签名及版本号是否兼容。签名不一致或降级可能导致覆盖失败。不要先卸载旧版，以免丢失本地存档。导出存档并保留旧安装包后，查[Android 安装与升级](/player/download-and-version/android)。
+先检查下载是否完整、系统版本是否满足要求，以及旧应用与新包的包名、签名及版本号是否兼容。签名不一致或降级可能导致覆盖失败。不要先卸载旧版，以免丢失本地存档。导出存档并保留旧安装包后，查阅 [Android 安装与升级](/player/download-and-version/android)。
 
 **网页为什么还是旧版本？**
 
-先确认地址正确，尝试刷新或在独立浏览器会话查看入口。隐私窗口通常不会携带普通窗口的本地存档，因此那里显示新档不代表原档丢失。清除站点数据前必须导出备份。详见[Web 游玩指南](/player/download-and-version/web)。
+先确认地址正确，尝试刷新或在独立浏览器会话查看入口。隐私窗口通常不会携带普通窗口的本地存档，因此那里显示新档不代表原档丢失。清除站点数据前必须导出备份。详见 [Web 游玩指南](/player/download-and-version/web)。
 
 ## 成长与挑战
 
 **第一次大坍缩后，反物质怎么没了？**
 
 这是重置本身。原版首次基础结算会获得 1 IP 和一次无限，随后可以购买无限升级、完成普通挑战。原来的反物质已经被换成新成长能力，详见[首次无限](/player/getting-started/first-crunch)。
+
+**无限点数为什么变少了？**
+
+购买无限升级会消费 IP，永恒也会重置低层资源。若 EP 和永恒次数增加，IP 减少可能是正常结算。没有对应操作却丢失永久进度时，应先备份并按[存档](/player/gameplay/saves)排查。
+
+**永恒入口为什么打不开？**
+
+原版需要解锁第八无限维度并取得约 1.80e308 IP。第一次大坍缩或页签可见都不等于条件满足，详见[阶段解锁](/player/gameplay/stage-gates)。
 
 **打破无限的按钮为什么不能用？**
 
@@ -38,6 +46,10 @@ Android 使用 [Android Releases](https://github.com/OrekiDawson/AD-Oreki-Editio
 **普通挑战为什么没有再次发放奖励？**
 
 原版普通挑战首次完成才提供相应解锁或升级奖励；重复游玩不会反复发放。永恒挑战则不同，每个编号可完成五次，目标和奖励随次数提高，详见[挑战](/player/gameplay/challenges)。
+
+**为什么挑战里越买反而越慢？**
+
+普通挑战 2 中，每次购买反物质维度或计数频率都会让产出中断并逐渐恢复。观察停止购买后的产量变化；若无法完成，可先退出并取得更高永久加成。详见[挑战](/player/gameplay/challenges)。
 
 **永恒挑战达到目标，却没有完成？**
 
@@ -51,7 +63,7 @@ Android 使用 [Android Releases](https://github.com/OrekiDawson/AD-Oreki-Editio
 
 **为什么刚改完设置就被改回去了？**
 
-按照 MOD 的现行托管规则，调度器在下一有效 tick 重新应用受管配置。这是所有权设计，不是设置保存失败。若想自己配置购买器，先关闭独立的调度器总开关。旧版本实际行为可能不同，详见[自动化](/player/gameplay/automation)。
+按 MOD 的现行设计，调度器在下一有效 tick 重新应用受管配置。若想自行配置购买器，先关闭独立的调度器总开关，再检查原版自动购买器的状态。部分 Android 实现仍有单项关闭闩锁，版本边界详见[自动化](/player/gameplay/automation)。
 
 **调度周期改成 1 秒，游戏就快十倍吗？**
 
@@ -81,4 +93,4 @@ Android 使用 [Android Releases](https://github.com/OrekiDawson/AD-Oreki-Editio
 
 ## 资料来源
 
-原版玩法依据固定游戏内帮助（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/secret-formula/h2p.js）及对应原版译文；MOD 托管与商店约定依据 Android、Web 与 Workspace 现行长期规则，源码坐标见[原版与 MOD](/player/gameplay/original-vs-mod)。安装、导入与排障是操作建议，不代表本次编辑已执行设备测试。
+原版玩法依据固定游戏内帮助（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/secret-formula/h2p.js）及对应原版译文；MOD 托管与商店约定依据 Android、Web 与 Workspace 现行长期规则，源码坐标见[原版与 MOD](/player/gameplay/original-vs-mod)。

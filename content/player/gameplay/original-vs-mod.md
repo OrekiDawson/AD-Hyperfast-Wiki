@@ -13,7 +13,7 @@ aliases:
 
 把《反物质维度》改造成约三小时的一趟旅程，难题并不是把所有倍率同时调大。早期维度生产、无限后的挑战与最后的天神，等待时间的成因各不相同。本 MOD 缩短重复劳动和部分资源积累过程，但保留真正的购买、挑战、重置与通关。
 
-本文区分长期设计约定与实际源码。数值对照来自 2026 年 11 月 29 日读取的固定提交，不代表当前公开发行包已经包含相同修改。
+本文区分长期设计约定与实际源码。下文数值适用于所列固定源码版本，不是 Android 参数表，也不保证已部署到公开发行版。
 
 ## 薇的六道门
 
@@ -35,17 +35,17 @@ aliases:
 | 虚幻升级 25 的成本 | 1.6e15 | 5e9 |
 | 莱特拉熵公式中的除数 | 1e11 | 2e7 |
 
-第一行比较的是反物质的十进制指数，不是反物质数量本身。第二行降低购买所需的虚幻机器；第三行改变特殊现实中熵增长的速度。
+第一行比较的是反物质的十进制指数，不是反物质数量本身。虚幻升级 15 仍要求本次现实的第一无限维度历史最大值为零；若已经取得第一无限维度，即使反物质够多，也无法通过这一轮的条件。第二行降低购买所需的虚幻机器；第三行改变特殊现实中熵增长的速度。
 
 原版莱特拉的熵增长公式把反物质对数除以该除数，再平方并限制上界。在其他条件相同、未触及上界时，改变除数会产生平方级的速度差异，而不只是简单地增加一个普通速度倍率。玩家仍须真正完成特殊现实。
 
-这些参数已经核对固定原版和 Web 源码，未逐项核对 Android 发行 APK。游玩时以自己的版本为准。
+这些数值描述所列 Web 源码版本，不代表 Android 发行 APK 具有相同参数。
 
 ## 谁在操作购买器
 
 原版自动购买器主要解决「什么时候执行购买」；MOD 调度器还要解决「现在优先推进哪个目标」。项目现行约定是：开启托管时，由调度器独占自动购买器配置，玩家的修改在下一有效 tick 按合法状态重新计算恢复。独立总开关关闭后停止托管，不擅自重新开启。
 
-调度周期可设 1～60 秒，默认 10 秒，这不是每个原版自动购买器的购买间隔。Android 的受管权限代码也明确按新的 tick 对账，不在同一个 tick 重复写入。但规则是否已在每个公开版本完整落实，仍需要运行验证。具体见[自动化](/player/gameplay/automation)。
+调度周期可设 1～60 秒，默认 10 秒，这不是每个原版自动购买器的购买间隔。Android 的受管权限代码也明确按新的 tick 对账，不在同一个 tick 重复写入。Android 固定提交中的自动永恒托管仍有玩家关闭闩锁，说明实现与独占托管目标存在差距；不能把目标当作已发布行为。具体见[自动化](/player/gameplay/automation)。
 
 ## 为什么没有商店
 
@@ -70,8 +70,8 @@ Android 商店策略代码关闭购买与广告效果，并让旧 STD 记录按�
 ## 资料来源
 
 - 原版源码（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/secret-formula/celestials/v.js）；同一提交的 src/core/secret-formula/reality/imaginary-upgrades.js 与 src/core/celestials/laitela/laitela.js。
-- Web MOD（源码定位：OrekiDawson/AD-Oreki-Edition-Web@cfc4960508c64f01bb8d201543817b8af33f295d/src/core/secret-formula/celestials/v.js）；同一提交的 src/core/secret-formula/reality/imaginary-upgrades.js、src/core/celestials/laitela/laitela.js、src/core/shop.js。
-- Android（源码定位：OrekiDawson/AD-Oreki-Edition-Android@b0a8bcee487e78bbd59847feefafc75edfd40c5f/app/src/main/kotlin/kajfosz/antimatterdimensions/oreki/OrekiShopRules.kt）；同目录的 OrekiManagedAutobuyerAuthority.kt。
+- Web MOD（源码定位：OrekiDawson/AD-Oreki-Edition-Web@cfc4960508c64f01bb8d201543817b8af33f295d/src/core/secret-formula/celestials/v.js）；同一提交的 src/core/secret-formula/reality/imaginary-upgrades.js、src/core/celestials/laitela/laitela.js、src/core/shop.js、src/core/oreki-managed-autobuyer-state.js。
+- Android（源码定位：OrekiDawson/AD-Oreki-Edition-Android@b0a8bcee487e78bbd59847feefafc75edfd40c5f/app/src/main/kotlin/kajfosz/antimatterdimensions/oreki/OrekiShopRules.kt）；同目录的 OrekiManagedAutobuyerAuthority.kt、OrekiAutoEternityAdoption.kt 与 OrekiStageAuto.kt。
 - 项目规则：上述 Android、Web 固定提交的 AGENTS.md，以及 OrekiDawson/AD-Oreki-Edition-Workspace@0f469641b5511d263ab41440fbe378661db7d336 的 AGENTS.md。
 
 另见[双端差异](/player/gameplay/platform-differences)、[特殊现实](/player/gameplay/celestial-realities)与[原版 Wiki 译文](/player/original/)。

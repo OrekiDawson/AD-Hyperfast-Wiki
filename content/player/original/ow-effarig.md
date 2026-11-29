@@ -103,6 +103,10 @@ $$nerfFactor = 3 * \left( 1-\frac{c}{c+\sqrt{\log_{10}\left(resource\right)}} \r
 
 原文此节仅含上述两条琐事引用的同一条开发日志链接；译文以脚注形式保留。
 
+## 译注
+
+遗迹碎片公式中的 Distinct Glyph Count 是原文用词，不能直接理解为不同符文类型或装备槽数量。固定原版源码 effarig.js 的 glyphEffectAmount 将已装备的符文效果按两组位掩码去重并计数，不含同伴符文；shardsGained 以该数量为指数，另有炼金效果乘数。原文及公式照录，实际计算见[特殊现实](/player/gameplay/celestial-realities)。源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/celestials/effarig.js；[固定原版提交](https://github.com/IvarK/AntimatterDimensionsSourceCode/commit/5409e320cecef96a917cca1dfb68f1f183e499ca)。
+
 ## 来源与许可
 
 - 原文：[Effarig](https://antimatterdimensions.wiki.gg/index.php?title=Effarig&oldid=3371)（页面 ID 378；修订 ID 3371；最后编辑者 KrutarMarsons）

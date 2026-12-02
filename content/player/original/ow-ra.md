@@ -62,9 +62,9 @@ $$Cost_{Upgrade}~\geq~0.5*{requiredMemories_{LevelCap}}$$
 
 把「{天神名}」升到「当前等级 + 1」的成本公式（$n$ = 当前等级）：
 
-$$\left\lfloor\left({n+\frac{n^2}{10}}\right)^{5.52}*\left({1.5^{Max(0,n-15)}}\right)*10^6\right\rfloor$$
+$$\left\lfloor\left({n+\frac{n^2}{10}}\right)^{5.52}*\left({1.5^{\max(0,n-15)}}\right)*10^6\right\rfloor$$
 
-其中：$adjustedLevel = n+\frac{n^2}{10}$；$post15Scaling = 1.5^{Max(0,n-15)}$。该式与官方源码 `Ra.requiredMemoriesForLevel` 一致；原文公式的底数与表格不一致，译文按源码和表格更正并保留此说明。起始成本为 $1.69\text{e}6~(1.69~\text{M})$，末次（升到 25 级）成本为 $1.37\text{e}18~(1.37~\text{Qt})$，最大等级 25。
+其中：$adjustedLevel = n+\frac{n^2}{10}$；$post15Scaling = 1.5^{\max(0,n-15)}$。该式与官方源码 `Ra.requiredMemoriesForLevel` 一致；原文公式的底数与表格不一致，译文按源码和表格更正并保留此说明。起始成本为 $1.69\text{e}6~(1.69~\text{M})$，末次（升到 25 级）成本为 $1.37\text{e}18~(1.37~\text{Qt})$，最大等级 25。
 
 下表列出各等级时 3 种升级的成本。原文此表为可折叠表格（mw-collapsible），译文保留全部 25 行。
 
@@ -135,7 +135,7 @@ $$\left\lfloor\left({n+\frac{n^2}{10}}\right)^{5.52}*\left({1.5^{Max(0,n-15)}}\r
 | effarigXP                                     | 克隆     | 5    | 所有记忆碎片按最高符文等级产出更多记忆                                                                                                            | $1+\frac{GlyphLevel_{Best}}{7000}$                                                                                       | 9          |
 | enslavedUnlock                                | 链接     | 8    | 解锁无名氏的记忆                                                                                                                                  |                                                                                                                          | 11         |
 | glyphEffectCount                              | 盲文点阵 | 10   | 符文始终拥有 4 个效果，鹿颈长符文最多可有 7 个                                                                                                    |                                                                                                                          | 10         |
-| relicShardGlyphLevelBoost                     | 火焰     | 15   | 按获得的遗迹碎片提高符文等级                                                                                                                      | $100*\log_{10}\left(Max\left({RS_{Gained}},1\right)\right)^2$                                                            | 12         |
+| relicShardGlyphLevelBoost                     | 火焰     | 15   | 按获得的遗迹碎片提高符文等级                                                                                                                      | $100*\log_{10}\left(\max\left({RS_{Gained}},1\right)\right)^2$                                                            | 12         |
 | maxGlyphRarityAndShardSacrificeBoost          | 安卡     | 25   | 符文生成时始终为 $100\%$ 稀有度；符文献祭获取按遗迹碎片提升到某个幂                                                                               | $1*\frac{5*\log_{10}\left(\log_{10}\left(RS+10\right)\right)}{100}$                                                      | 13         |
 | **无名氏的记忆解锁**                          |          |      |                                                                                                                                                   |                                                                                                                          |            |
 | blackHolePowerAutobuyers                      | 圆环     | 1    | 解锁[黑洞](/player/original/ow-black-hole)强度升级自动购买器                                                                                      |                                                                                                                          | 14         |
@@ -143,7 +143,7 @@ $$\left\lfloor\left({n+\frac{n^2}{10}}\right)^{5.52}*\left({1.5^{Max(0,n-15)}}\r
 | enslavedXP                                    | 秒表     | 5    | 所有记忆碎片按总游玩时长产出更多记忆                                                                                                              | $1+\frac{\log_{10}\left(Milliseconds\right)}{200}$                                                                       | 16         |
 | vUnlock                                       | ⌬        | 8    | 解锁薇的记忆                                                                                                                                      |                                                                                                                          | 18         |
 | autoPulseTime                                 | 扩张箭头 | 10   | 黑洞充能只使用 $99\%$ 的游戏速度；每 5 个 tick 自动释放 $1\%$ 的储存游戏时间                                                                      | 降低更新频率会让黑洞「脉冲」更快，提高则更慢                                                                             | 17         |
-| peakGamespeedDT                               | 转速表   | 15   | 按每个现实的游戏速度峰值获得更多膨胀时间                                                                                                          | $Max\left(\left(\log_{10}\left(GameSpeed_{Peak}\right)-90\right)^3,1\right)$                                             | 19         |
+| peakGamespeedDT                               | 转速表   | 15   | 按每个现实的游戏速度峰值获得更多膨胀时间                                                                                                          | $\max\left(\left(\log_{10}\left(GameSpeed_{Peak}\right)-90\right)^3,1\right)$                                             | 19         |
 | allGamespeedGlyphs                            | 时钟     | 25   | 所有基础符文都获得时间符文的游戏速度效果，时间符文则获得一项额外效果                                                                              |                                                                                                                          | 20         |
 | **薇的记忆解锁**                              |          |      |                                                                                                                                                   |                                                                                                                          |            |
 | instantECAndRealityUpgradeAutobuyers          | 同步     | 1    | 可重复购买的[现实升级](/player/original/ow-reality-upgrades)自动购买，[自动永恒挑战](/player/original/ow-eternity-challenges)瞬时完成             |                                                                                                                          | 21         |
@@ -156,7 +156,7 @@ $$\left\lfloor\left({n+\frac{n^2}{10}}\right)^{5.52}*\left({1.5^{Max(0,n-15)}}\r
 
 ### continuousTTBoost 的详细效果
 
-设 $TheoremBoostFactor = Min\left(10,\frac{Max\left(0,~\log_{10}\left({TT}\right)-350\right)}{50}\right)$，则：
+设 $TheoremBoostFactor = \min\left(10,\frac{\max\left(0,~\log_{10}\left({TT}\right)-350\right)}{50}\right)$，则：
 
 | 资源                      | 公式                              |
 | ------------------------- | --------------------------------- |

@@ -30,13 +30,13 @@ aliases:
 
 在莱特拉的现实内，反物质会产生「熵」，以百分比计量。熵的产生速度由以下公式决定，主因是反物质：
 
-$$\frac{Min\left(Max\left(\left(\frac{\log_{10}\left({AM}+1\right)}{10^{11}}\right)^{2},0\right),100\right)}{200}$$
+$$\frac{\min\left(\max\left(\left(\frac{\log_{10}\left({AM}+1\right)}{10^{11}}\right)^{2},0\right),100\right)}{200}$$
 
 [^laitela-entropy]: 熵的产生速度上限为每秒 $50\%$。玩家至少需要 $1\text{e}1,000,000,000,000~(\text{e}1\text{e}12;~\text{e}1~\text{T})$ 反物质才能达到该速度，从而最快在 2 秒内完成莱特拉的现实。
 
 熵达到 $100\%~(1)$ 会使现实失稳，实际上等于退出该现实。随后玩家会按自己在现实中达到 $100\%$ 的速度获得奖励[^laitela-reward-threshold]。该现实可以重复挑战以获得更快的失稳速度，从而提升奖励效果。奖励是暗物质维度的乘数：
 
-$$Max\left(100^{Completions}~*~\left(\frac{360}{Seconds}\right)^2,~1\right)$$
+$$\max\left(100^{Completions}~*~\left(\frac{360}{Seconds}\right)^2,~1\right)$$
 
 [^laitela-reward-threshold]: 至少需要 $9.84\text{e}74,535,599,249~(9.84\text{e}7.454\text{e}10;~9.84\text{e}74.536~\text{B})$ 反物质，才能在 6 分钟内完成莱特拉的现实、让奖励开始生效（前提是玩家 8 个维度全部激活）。
 

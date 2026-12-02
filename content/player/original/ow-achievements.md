@@ -76,14 +76,14 @@ aliases:
 | 53 | 绝对不值得 / Definitely not worth it | 把所有常规自动购买器的间隔升满。 |  |
 | 54 | 这更快！/ That's FASTER! | 在 10 分钟内完成无限。 | 开局 $5\text{e}5~(500~\text{K})$ 反物质。 |
 | 55 | 「永远」也没那么长 / Forever isn't that long | 在 1 分钟内完成无限。 | 开局 $5\text{e}10~(50~\text{B})$ 反物质。 |
-| 56 | 死亡如麻 / Many Deaths | 在 3 分钟内完成第 2 反物质维度自动购买器挑战。 | 无限的前 3 分钟内所有反物质维度更强；公式 $Max\left(\tfrac{6}{Minutes+3},~1\right)$。 |
+| 56 | 死亡如麻 / Many Deaths | 在 3 分钟内完成第 2 反物质维度自动购买器挑战。 | 无限的前 3 分钟内所有反物质维度更强；公式 $\max\left(\tfrac{6}{Minutes+3},~1\right)$。 |
 | 57 | 来自众神的礼物 / Gift from the Gods | 在 3 分钟内完成第 8 反物质维度自动购买器挑战。 | 维度献祭更强（与「众神很满意」相同）。 |
 | 58 | 这样挺好。/ This is fine. | 在 3 分钟内完成计数频率自动购买器挑战。 | 「购买 10 个反物质维度」乘数 +$1\%$。 |
 | 61 | 练块头 / Bulked Up | 把全部反物质维度自动购买器的批量升到 512。 | 反物质维度自动购买器批量无限。 |
 | 62 | 哦，你还在？/ Oh, hey... You're still here? | 达到 $\text{e}8~(100~\text{M})$（原文截断）。 |  |
 | 63 | 新的开始 / A new beginning | 开始产生无限之力。 |  |
 | 64 | 零死亡 / Zero Deaths | 在普通挑战中、不使用维度提升或反物质星系就达到无限。 | 反物质维度 1–4 +$25\%$。 |
-| 65 | 算不上挑战 / Not-so-challenging | 普通挑战总用时低于 3 分钟。 | 无限的前 3 分钟内所有反物质维度更强（仅挑战内）；公式 $Max\left(\tfrac{4}{Minutes+1},~1\right)$。 |
+| 65 | 算不上挑战 / Not-so-challenging | 普通挑战总用时低于 3 分钟。 | 无限的前 3 分钟内所有反物质维度更强（仅挑战内）；公式 $\max\left(\tfrac{4}{Minutes+1},~1\right)$。 |
 | 66 | 比平方土豆还快 / Faster than a squared potato | 每秒 tick 数超过 e58。 | 开局计数频率 $\times1.02$；该条件是成就 45 条件的平方（$\text{e}29^2$）。 |
 | 67 | 无限挑战 / Infinitely Challenging | 完成一个无限挑战。 |  |
 | 68 | 你又为了成就来一遍？/ You did this again just for the achievement right? | 在 10 秒内完成第 3 反物质维度自动购买器挑战。 | 第 1 反物质维度 +$50\%$。 |
@@ -92,7 +92,7 @@ aliases:
 | 73 | 这个成就并不存在 / THIS ACHIEVEMENT DOESN'T EXIST | 达到 9.9999e9,999 反物质。 | 反物质维度按当前反物质获得乘数：$AM^{0.00002}+1$。 |
 | 74 | 一秒都没丢 / Not a second lost | 所有普通挑战最佳用时总和低于 5 秒。 | 所有反物质维度 +$40\%$（仅挑战内）。 |
 | 75 | 新维度？？？/ NEW DIMENSIONS??? | 解锁第 4 无限维度。 | 成就加成影响无限维度，效果基于反物质维度的成就加成。 |
-| 76 | 每个维度一个 / One for each dimension | 游玩 8 天。 | 按游玩时长给反物质维度极小乘数：$Max\left(\left(\tfrac{TotalDays}{2}^{0.05}\right),~1\right)$。 |
+| 76 | 每个维度一个 / One for each dimension | 游玩 8 天。 | 按游玩时长给反物质维度极小乘数：$\max\left(\left(\tfrac{TotalDays}{2}^{0.05}\right),~1\right)$。 |
 | 77 | 100 万可不少 / 1 Million is a lot | 达到 $\text{e}6~(1~\text{M})$ 无限之力。（Android 上此成就与「零死亡」的位置互换。） |  |
 | 78 | 眨眼之间 / Blink of an eye | 在 250 毫秒内完成无限。 | 开局 $5\text{e}25~(50~\text{Sp})$ 反物质。 |
 | 81 | 游戏设计是我的热情 / Game Design Is My Passion | 在 15 秒内打过无限挑战 5。 |  |
@@ -103,8 +103,8 @@ aliases:
 | 86 | 你也会弯折时间？/ Do you even bend time bro? | 达到每次计数频率升级 ×$\text{e}3~(\times1~\text{K})$ 反物质。 | 所有星系 +$1\%$。 |
 | 87 | 两百万次无限 / 2 MILLION INFINITIES | 完成 $2\text{e}6~(2~\text{M})$ 次无限。 |  |
 | 88 | 又一个无限梗 / Yet another infinity reference | 在一次维度献祭里拿到 $\times$∞ 乘数。 | 维度献祭更强（与「众神很满意」「来自众神的礼物」相同）。 |
-| 91 | 荒唐速度 / Ludicrous Speed | 在 2 秒内大坍缩拿到 e200 无限点数。 | 无限的前 5 秒内所有反物质维度显著更强：$Max\left((5-Seconds)*60,~1\right)$。 |
-| 92 | 我为谁都不刹车！/ I brake for NOBODY! | 在 20 秒内大坍缩拿到 e250 无限点数。 | 无限的前 60 秒内所有反物质维度显著更强：$Max\left((1-Minutes)*100,~1\right)$。 |
+| 91 | 荒唐速度 / Ludicrous Speed | 在 2 秒内大坍缩拿到 e200 无限点数。 | 无限的前 5 秒内所有反物质维度显著更强：$\max\left((5-Seconds)*60,~1\right)$。 |
+| 92 | 我为谁都不刹车！/ I brake for NOBODY! | 在 20 秒内大坍缩拿到 e250 无限点数。 | 无限的前 60 秒内所有反物质维度显著更强：$\max\left((1-Minutes)*100,~1\right)$。 |
 | 93 | 最大超速 / MAXIMUM OVERDRIVE | 大坍缩拿到 e300 无限点数。 | 无限点数额外 ×4。 |
 | 94 | 无限的第 4.3333 分钟 / 4.3333 minutes of Infinity | 达到 e260 无限之力。 | 无限之力获取翻倍。 |
 | 95 | 这安全吗？/ Is this safe? | 在 1 小时内获得 ∞ 复制器。 | 无限时保留复制器与 1 个复制器星系。 |
@@ -113,7 +113,7 @@ aliases:
 | 98 | 距无限 0 度 / 0 degrees from Infinity | 解锁第 8 无限维度。 |  |
 | 101 | 8 个谁有那功夫 / 8 nobody got time for that | 在没买第 1–7 反物质维度的情况下完成永恒。 |  |
 | 102 | 这一英里走了一个永恒 / This mile took an eternity | 取得全部永恒里程碑。 |  |
-| 103 | 此成就并不存在 II / Tätä saavutusta ei ole olemassa II | 达到 9.99999e999 无限点数。 | 改进 IP 公式：$log(x)/308$ ➜ $log(x)/307.8$。 |
+| 103 | 此成就并不存在 II / Tätä saavutusta ei ole olemassa II | 达到 9.99999e999 无限点数。 | 改进 IP 公式：$\log(x)/308$ ➜ $\log(x)/307.8$。 |
 | 104 | 那算不上一场永恒 / That wasn't an eternity | 在 30 秒内完成永恒。 | 永恒开局带 $5\text{e}25~(50~\text{Sp})$ 无限点数。 |
 | 105 | 无限时间 / Infinite Time | 拥有 308 次来自时间维度的计数频率升级。 | 时间维度按计数频率获得乘数：${Tickspeed}^{0.000005}$。 |
 | 106 | 蜂群 / The swarm | 在 15 秒内拿到 10 个复制器星系。 |  |
@@ -124,7 +124,7 @@ aliases:
 | 113 | 永恒是新的无限 / Eternities are the new infinity | 在 250 毫秒内完成永恒。 |  永恒次数 ×2。 |
 | 114 | 你是个错误 / You're a mistake | 让一个永恒挑战失败。 | 逐渐消退的成就感。 |
 | 115 | 我希望我有 7 次永恒 / I wish I had gotten 7 eternities | 在永恒挑战中开始一次无限挑战。 |  |
-| 116 | 我真的需要无限吗 / Do I really need to infinity | 只靠 1 次无限完成永恒。 | 按无限次数给 IP 乘数：$X=Max\left({Infinities},~1\right)^{\tfrac{\log_{10}(2)}4}$。 |
+| 116 | 我真的需要无限吗 / Do I really need to infinity | 只靠 1 次无限完成永恒。 | 按无限次数给 IP 乘数：$X=\max\left({Infinities},~1\right)^{\tfrac{\log_{10}(2)}4}$。 |
 | 117 | Costco 也卖维度提升了！/ Costco sells Dimboosts now! | 一次批量买 750 次维度提升。 | 维度提升对反物质维度的乘数 +$1\%$。 |
 | 118 | 超过 9000 了！/ IT'S OVER 9000 | 维度献祭总乘数达到 e9,000。 | 维度献祭不再重置反物质维度；开启自动购买器时每 tick 触发。 |
 | 121 | 你能拿到无限 IP 吗？/ Can you get infinite IP? | 达到 e30,008 无限点数。 |  |
@@ -136,7 +136,7 @@ aliases:
 | 127 | 但我还想要另一个威望层…… / But I wanted another prestige layer... | 达到 ∞ 永恒点数。 |  |
 | 128 | 我得怎么做才能摆脱你 / What do I have to do to get rid of you | 在没有任何时间研究的情况下达到 e22,000 无限点数。 | 时间维度乘以时间研究数量（EC 与膨胀研究不计，因此该效果最高为（剧透）62）。 |
 | 131 | 没有伦理的消费 / No ethical consumption | 获得 $2\text{e}9~(2~\text{B})$ 储存无限次数。 | 无限次数 ×2；永恒后永久保留 5% 无限次数作为储存无限。 |
-| 132 | 独特的雪花 / Unique snowflakes | 在当前永恒中不获得任何复制器星系的情况下拥有 569 个反物质星系。 | 按反物质星系给超光速粒子与膨胀时间乘数：$1.22*Max\left({AG}^{0.04},~1\right)$。 |
+| 132 | 独特的雪花 / Unique snowflakes | 在当前永恒中不获得任何复制器星系的情况下拥有 569 个反物质星系。 | 按反物质星系给超光速粒子与膨胀时间乘数：$1.22*\max\left({AG}^{0.04},~1\right)$。 |
 | 133 | 我从来不喜欢这些无限玩意 / I never liked this infinity stuff anyway | 在不购买任何无限维度或 ×2 IP 升级的情况下达到 e200,000 无限点数。 | 永恒开局时全部无限挑战已解锁并完成。 |
 | 134 | 什么时候才够？/ When will it be enough? | 达到 e18,000 复制器。 | 在 ∞ 复制器以下时复制器获取速度快 2 倍。 |
 | 135 | 比土豆快 286078 次方 / Faster than a potato^286078 | 每秒 tick 数超过 e8,296,262。 | 条件是成就 45 条件的 286,078 次方（$\text{e}29^{286,078}$）。 |
@@ -165,7 +165,7 @@ aliases:
 | 164 | 无限乘二 / Infinity times two | 获得 ∞ 次无限。 | 无限次数 ×1,024；奖励文字用完整数字而非记数法（应为 1.02e3）。 |
 | 165 | 完美平衡 / Perfectly balanced | 获得一枚等级 5,000、所有等级因子权重相等的符文。 | 解锁自动优化符文等级因子。 |
 | 166 | 好耶 / Nicenice. | 获得一枚等级恰好 6,969 的符文。 | 符文等级 +69。 |
-| 167 | 层先生？抱歉，名单上没有你 / Mr. Layer? Sorry, you're not on the list | 达到 ∞ 现实机器。 | 按当前现实机器获得更多现实机器：$Max\left(log_2\left({RM}\right),~1\right)$。 |
+| 167 | 层先生？抱歉，名单上没有你 / Mr. Layer? Sorry, you're not on the list | 达到 ∞ 现实机器。 | 按当前现实机器获得更多现实机器：$\max\left(\log_2\left({RM}\right),~1\right)$。 |
 | 168 | 哇，我们到一半了 / Woah, we're halfway there | 太阳神记忆总等级达到 50。 | 记忆获取 +$10\%$。 |
 | 171 | 神很欣慰 / The god is delighted | 每种可献祭的符文至少献祭一次。 | 符文献祭 ×2。 |
 | 172 | 现实搭车指南 / Hitchhiker's Guide to Reality | 在没有任何充能无限升级、没装备符文、没买三体研究的情况下，为 ∞ 现实机器完成现实。 |  |

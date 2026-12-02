@@ -26,13 +26,13 @@ aliases:
 | --- | --- | --- | --- | --- |
 | **第 1 列** |  |  |  |  |
 | timeMult | 1 | 反物质维度按游玩时长与特蕾莎等级获得幂次效果 | $1+\log_{10}\left(\log_{10}\left(Milliseconds\right)\right)*\frac{\sqrt{Level}}{150}$ |  |
-| 18Mult | 1 | 第 1、8 层反物质维度按无限次数与特蕾莎等级获得幂次效果 | $1+\log_{10}\left(Max\left(1,\log_{10}\left(Infinities_{Total}\right)\right)\right)*\frac{\sqrt{Level}}{150}$ |  |
-| 36Mult | 1 | 第 3、6 层反物质维度按无限次数与特蕾莎等级获得幂次效果 | $1+\log_{10}\left(Max\left(1,\log_{10}\left(Infinities_{Total}\right)\right)\right)*\frac{\sqrt{Level}}{150}$ |  |
+| 18Mult | 1 | 第 1、8 层反物质维度按无限次数与特蕾莎等级获得幂次效果 | $1+\log_{10}\left(\max\left(1,\log_{10}\left(Infinities_{Total}\right)\right)\right)*\frac{\sqrt{Level}}{150}$ |  |
+| 36Mult | 1 | 第 3、6 层反物质维度按无限次数与特蕾莎等级获得幂次效果 | $1+\log_{10}\left(\max\left(1,\log_{10}\left(Infinities_{Total}\right)\right)\right)*\frac{\sqrt{Level}}{150}$ |  |
 | resetBoost | 1 | 按特蕾莎等级降低维度提升需求 | $\frac{1}{1+\tfrac{\sqrt{Level}}{10}}$ | 特蕾莎 25 级时为 $\times0.6667$ |
 | **第 2 列** |  |  |  |  |
 | dimMult | 1 | 「购买 10 个反物质维度」的乘数按特蕾莎等级获得幂次效果 | $1+\frac{Level}{200}$ | 特蕾莎 25 级时为 $^{1.125}$ 次方 |
-| 27Mult | 1 | 第 2、7 层反物质维度按无限次数与特蕾莎等级获得幂次效果 | $1+\log_{10}\left(Max\left(1,\log_{10}\left(Infinities_{Total}\right)\right)\right)*\frac{\sqrt{Level}}{150}$ |  |
-| 45Mult | 1 | 第 4、5 层反物质维度按无限次数与特蕾莎等级获得幂次效果 | $1+\log_{10}\left(Max\left(1,\log_{10}\left(Infinities_{Total}\right)\right)\right)*\frac{\sqrt{Level}}{150}$ |  |
+| 27Mult | 1 | 第 2、7 层反物质维度按无限次数与特蕾莎等级获得幂次效果 | $1+\log_{10}\left(\max\left(1,\log_{10}\left(Infinities_{Total}\right)\right)\right)*\frac{\sqrt{Level}}{150}$ |  |
+| 45Mult | 1 | 第 4、5 层反物质维度按无限次数与特蕾莎等级获得幂次效果 | $1+\log_{10}\left(\max\left(1,\log_{10}\left(Infinities_{Total}\right)\right)\right)*\frac{\sqrt{Level}}{150}$ |  |
 | galaxyBoost | 2 | 所有星系按特蕾莎等级变强 | $2+\frac{\sqrt{Level}}{100}$ | 特蕾莎 25 级时 $+105\%$（$\times2.05$） |
 | **第 3 列** |  |  |  |  |
 | timeMult2 | 3 | 反物质维度按「本次无限已过时间」与特蕾莎等级获得幂次效果 | $1+\log_{10}\left(\log_{10}\left(Milliseconds+100\right)\right)*\frac{\sqrt{Level}}{150}$ |  |

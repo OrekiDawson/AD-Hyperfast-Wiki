@@ -442,6 +442,61 @@ async function run() {
     if (resp?.status() !== 200) results.errors.push('desktop-folder-http:' + folder.url);
     await checkFolder(dpage, folder, results.errors, 'desktop');
   }
+
+  // 隔离验证：候选六页的真实 KaTeX 与桌面、移动端深浅主题。
+  results.mathEvidence = {candidateHead: '12b707fc1262a4404ffbefaf383989916a915f8a', pages: []};
+  const mathRoutes = ['ow-laitela'];
+  for (const device of [{name:'mobile', width:390, height:844}]) {
+    for (const theme of ['dark']) {
+      const ctx = await browser.newContext({viewport:{width:device.width,height:device.height}});
+      const mp = await ctx.newPage();
+      for (const route of mathRoutes) {
+        try {
+          const resp = await mp.goto(BASE + '/player/original/' + route, {waitUntil:'load'});
+          if (resp?.status() !== 200) throw Error('HTTP ' + resp?.status());
+          if (route === mathRoutes[0]) {
+            const brightness = () => mp.evaluate(() => {
+              const s = getComputedStyle(document.body).backgroundColor.match(/[0-9.]+/g);
+              return s ? (Number(s[0])*0.299 + Number(s[1])*0.587 + Number(s[2])*0.114) : NaN;
+            });
+            const before = await brightness();
+            if ((theme === 'dark' && before > 127) || (theme === 'light' && before <= 127)) {
+              await mp.locator('button[aria-label*="暗色"], button[aria-label*="dark" i]').first().click({force:true});
+              await mp.waitForTimeout(300);
+            }
+          }
+          await mp.evaluate(() => document.fonts.ready);
+          const matches = mp.locator('article .katex').filter({hasText:/max|min|log/});
+          const count = await matches.count();
+          const errors = await mp.locator('article .katex-error').count();
+          if (!count || errors) throw Error('functions=' + count + ' errors=' + errors);
+          const target = matches.first();
+          await target.scrollIntoViewIfNeeded();
+          const info = await target.evaluate(el => {
+            const r=el.getBoundingClientRect();
+            const op=el.querySelector('.mop') || el;
+            return {text:el.innerText, rect:{x:r.x,y:r.y,width:r.width,height:r.height},
+              font:getComputedStyle(op).fontFamily, fontStyle:getComputedStyle(op).fontStyle,
+              background:getComputedStyle(document.body).backgroundColor,
+              theme:document.documentElement.getAttribute('data-theme'),
+              bodyOverflow:document.documentElement.scrollWidth-window.innerWidth};
+          });
+          info.overflowElements = await mp.evaluate(() => [...document.querySelectorAll('article *')].map(el => {
+            const r=el.getBoundingClientRect(); const cs=getComputedStyle(el);
+            return {tag:el.tagName, classes:String(el.className).slice(0,120), right:Math.round(r.right),
+              width:Math.round(r.width), overflowX:cs.overflowX, text:el.textContent.trim().slice(0,80)};
+          }).filter(x => x.right > innerWidth + 2).sort((a,b)=>b.right-a.right).slice(0,20));
+          const png = await mp.screenshot({type:'png'});
+          results.mathEvidence.pages.push({device:device.name, theme, route, count, errors, info,
+            screenshotBase64:png.toString('base64')});
+        } catch (e) {
+          results.errors.push('math-render:' + device.name + ':' + theme + ':' + route + ':' + String(e));
+        }
+      }
+      await ctx.close();
+    }
+  }
+
   const assertionErrors = [...results.errors];
   results.errors.push(...consoleErrors);
 

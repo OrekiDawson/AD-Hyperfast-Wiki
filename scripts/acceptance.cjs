@@ -443,51 +443,70 @@ async function run() {
     await checkFolder(dpage, folder, results.errors, 'desktop');
   }
 
-  // 隔离验证：候选六页的真实 KaTeX 与桌面、移动端深浅主题。
-  results.mathEvidence = {candidateHead: '1b8160578ff654efe79c0aa396adc7a1af8820ed', pages: []};
-  const mathRoutes = ['ow-achievements', 'ow-charged-infinity-upgrades',
-    'ow-eternity-challenges-challenges-pelle', 'ow-laitela', 'ow-pelle', 'ow-ra'];
-  for (const device of [{name:'mobile', width:390, height:844}, {name:'desktop', width:1280, height:900}]) {
-    for (const theme of ['dark', 'light']) {
-      const ctx = await browser.newContext({viewport:{width:device.width,height:device.height}});
-      const mp = await ctx.newPage();
-      for (const route of mathRoutes) {
+
+  // 隔离验证：由基线与候选构建 HTML 的 KaTeX 节点逐一对应得到。
+  const targets = {
+    'ow-achievements': {total:57, formulas:[[16,['max']],[20,['max']],[28,['max']],[37,['max']],[38,['max']],[39,['log']],[40,['log']],[43,['max']],[46,['max']],[54,['max','log']]]},
+    'ow-charged-infinity-upgrades': {total:21, formulas:[[4,['max']],[5,['max']],[10,['max']],[11,['max']]]},
+    'ow-eternity-challenges-challenges-pelle': {total:4, formulas:[[2,['min']]]},
+    'ow-laitela': {total:141, formulas:[[1,['min','max']],[4,['max']]]},
+    'ow-pelle': {total:77, formulas:[[32,['min','max']],[63,['max','max']],[66,['max']],[76,['min']]]},
+    'ow-ra': {total:122, formulas:[[23,['max']],[25,['max']],[89,['max']],[97,['max']],[100,['min','max']]]}
+  };
+  results.mathEvidence = {candidateHead:'1b8160578ff654efe79c0aa396adc7a1af8820ed',
+    baselineHead:'12b707fc1262a4404ffbefaf383989916a915f8a', pages:[]};
+  for (const device of [{name:'mobile',width:390,height:844},{name:'desktop',width:1280,height:900}]) {
+    for (const theme of ['dark','light']) {
+      const ctx=await browser.newContext({viewport:{width:device.width,height:device.height}});
+      const mp=await ctx.newPage();
+      for (const [route,spec] of Object.entries(targets)) {
         try {
-          const resp = await mp.goto(BASE + '/player/original/' + route, {waitUntil:'load'});
-          if (resp?.status() !== 200) throw Error('HTTP ' + resp?.status());
-          if (route === mathRoutes[0]) {
-            const brightness = () => mp.evaluate(() => {
-              const s = getComputedStyle(document.body).backgroundColor.match(/[0-9.]+/g);
-              return s ? (Number(s[0])*0.299 + Number(s[1])*0.587 + Number(s[2])*0.114) : NaN;
-            });
-            const before = await brightness();
-            if ((theme === 'dark' && before > 127) || (theme === 'light' && before <= 127)) {
+          const resp=await mp.goto(BASE+'/player/original/'+route,{waitUntil:'load'});
+          if(resp?.status()!==200) throw Error('HTTP '+resp?.status());
+          if(route==='ow-achievements') {
+            const brightness=()=>mp.evaluate(()=>{const s=getComputedStyle(document.body).backgroundColor.match(/[0-9.]+/g);return s?(+s[0]*.299 + +s[1]*.587 + +s[2]*.114):NaN});
+            const n=await brightness();
+            if((theme==='dark' && n>127)||(theme==='light' && n<=127)) {
               await mp.locator('button[aria-label*="暗色"], button[aria-label*="dark" i]').first().click({force:true});
               await mp.waitForTimeout(300);
             }
           }
-          await mp.evaluate(() => document.fonts.ready);
-          const matches = mp.locator('article .katex').filter({hasText:/max|min|log/});
-          const count = await matches.count();
-          const errors = await mp.locator('article .katex-error').count();
-          if (!count || errors) throw Error('functions=' + count + ' errors=' + errors);
-          const target = matches.first();
-          await target.scrollIntoViewIfNeeded();
-          const info = await target.evaluate(el => {
-            const r=el.getBoundingClientRect();
-            const op=el.querySelector('.mop') || el;
-            return {text:el.innerText, rect:{x:r.x,y:r.y,width:r.width,height:r.height},
-              font:getComputedStyle(op).fontFamily, fontStyle:getComputedStyle(op).fontStyle,
-              background:getComputedStyle(document.body).backgroundColor,
-              theme:document.documentElement.getAttribute('data-theme'),
-              bodyOverflow:document.documentElement.scrollWidth-window.innerWidth};
-          });
-          const png = await mp.screenshot({type:'png'});
-          results.mathEvidence.pages.push({device:device.name, theme, route, count, errors, info,
-            screenshotBase64:png.toString('base64')});
-        } catch (e) {
-          results.errors.push('math-render:' + device.name + ':' + theme + ':' + route + ':' + String(e));
-        }
+          await mp.evaluate(()=>document.fonts.ready);
+          const formulas=mp.locator('article .katex');
+          if(await formulas.count()!==spec.total) throw Error('formula-count '+await formulas.count()+' expected '+spec.total);
+          for(const [index,expected] of spec.formulas) {
+            try {
+              const target=formulas.nth(index);
+              await target.evaluate(el=>el.scrollIntoView({block:'center',inline:'center'}));
+              await mp.waitForTimeout(50);
+              const info=await target.evaluate((el,expected)=>{
+                const all=[...el.querySelectorAll('.mop')];
+                const used=new Set();
+                const ops=expected.map(name=>{
+                  const op=all.find(x=>x.textContent.trim()===name&&!used.has(x));
+                  if(!op)return {name,missing:true};
+                  used.add(op);const r=op.getBoundingClientRect();const st=getComputedStyle(op);
+                  let clip={left:0,top:0,right:innerWidth,bottom:innerHeight};
+                  for(let p=op.parentElement;p;p=p.parentElement) {
+                    const ps=getComputedStyle(p), pr=p.getBoundingClientRect();
+                    if(/auto|scroll|hidden|clip/.test(ps.overflowX)){clip.left=Math.max(clip.left,pr.left);clip.right=Math.min(clip.right,pr.right)}
+                    if(/auto|scroll|hidden|clip/.test(ps.overflowY)){clip.top=Math.max(clip.top,pr.top);clip.bottom=Math.min(clip.bottom,pr.bottom)}
+                  }
+                  return {name,missing:false,style:st.fontStyle,font:st.fontFamily,
+                    rect:{left:r.left,right:r.right,top:r.top,bottom:r.bottom},
+                    fullyVisible:r.width>0&&r.height>0&&r.left>=clip.left-1&&r.right<=clip.right+1&&r.top>=clip.top-1&&r.bottom<=clip.bottom+1};
+                });
+                const r=el.getBoundingClientRect();
+                return {text:el.innerText,ops,rect:{left:r.left,right:r.right,top:r.top,bottom:r.bottom},
+                  background:getComputedStyle(document.body).backgroundColor,
+                  overflow:document.documentElement.scrollWidth-innerWidth};
+              },expected);
+              if(info.ops.some(x=>x.missing||x.style!=='normal')) throw Error('operator-missing-or-not-upright '+JSON.stringify(info.ops));
+              const png=await mp.screenshot({type:'png'});
+              results.mathEvidence.pages.push({device:device.name,theme,route,index,expected,info,screenshotBase64:png.toString('base64')});
+            } catch(e) {results.errors.push('math-node:'+device.name+':'+theme+':'+route+':'+index+':'+String(e))}
+          }
+        } catch(e) {results.errors.push('math-page:'+device.name+':'+theme+':'+route+':'+String(e))}
       }
       await ctx.close();
     }

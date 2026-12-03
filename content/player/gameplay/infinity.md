@@ -42,7 +42,7 @@ JavaScript 普通双精度数值的最大有限值是 $(2-2^{-52})\times2^{1023}
 
 第一次大坍缩后，先看自己卡在哪里，而不是把刚赚到的 IP 全花掉：
 
-1. **下一次大坍缩还很慢。** 先用无限升级缩短重跑时间，再去完成普通挑战。原版的大坍缩自动购买器由普通挑战 12 解锁；其他购买器的条件见[挑战](/player/gameplay/challenges)。
+1. **下一次大坍缩还很慢。** 先用无限升级缩短重跑时间，再去完成普通挑战。如果你想开大坍缩自动购买器，别只盯着 IP 余额：原版要等**累计 16 次无限**才开放普通挑战 12，打赢这关才解锁自动购买器。挑战入口没开时，先手动多跑几次大坍缩；已经看见入口，再去打挑战。其他购买器的条件见[挑战](/player/gameplay/challenges)。
 2. **自动购买器已能用，打破无限却还是灰的。** 看的是大坍缩自动购买器的**间隔升级**，不是设定的触发条件，也不是你上次跑了多久。用 IP 把间隔升到 0.1 秒，才可以点击「打破无限」。原版必须先完成普通挑战 12；本 MOD 的 Web 实现可以在首次大坍缩后就运行这个自动购买器，但要升级间隔，仍要完成普通挑战 12。Android 不按 Web 的条件推断，直接看游戏里的挑战奖励和升级按钮。
 3. **已打破无限，却总在 1.80e308 左右重来。** 打破无限移除的是普通流程的反物质上限，不会阻止自动购买器提前大坍缩。若想冲更高的 IP 或无限维度的反物质门槛，先留出一轮不急着重置的时间。原版可暂时关掉大坍缩自动购买器；本 MOD 中受调度器管理的设置可能被重新应用，先按[自动化](/player/gameplay/automation)检查接管状态。
 
@@ -94,5 +94,6 @@ $M$ 是 IP 倍率，$AM_{max}$ 是本次无限达到过的最高反物质。成�
 - [Infinity](https://antimatterdimensions.wiki.gg/index.php?title=Infinity&oldid=3113)、[Break Infinity](https://antimatterdimensions.wiki.gg/index.php?title=Break_Infinity&oldid=3349)。
 - [Infinity Dimensions](https://antimatterdimensions.wiki.gg/index.php?title=Infinity_Dimensions&oldid=3344)、[Infinity Challenges](https://antimatterdimensions.wiki.gg/index.php?title=Infinity_Challenges&oldid=3359)。
 - [Eternity](https://antimatterdimensions.wiki.gg/index.php?title=Eternity&oldid=3118)；大坍缩奖励及入口（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/big-crunch.js）、玩家重置条件（源码定位：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca/src/core/player.js）。
+- 普通挑战 12 的开放与奖励：IvarK/AntimatterDimensionsSourceCode@5409e320cecef96a917cca1dfb68f1f183e499ca，src/core/normal-challenges.js 的 `isUnlocked` 与 src/core/secret-formula/challenges/normal-challenges.js 中的 `id: 12`。
 
 本文依据原版社区 Wiki 的资料独立编写，涉及其内容的改编按  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)  共享；原文贡献者见各固定修订的页面历史。

@@ -1,0 +1,159 @@
+[
+  {
+    "path": "static/antimatter-dimensions-production-chain.svg",
+    "proof": "Git and page-context design evidence; permission terms not explicit",
+    "copy_license_verified": false,
+    "history": [
+      "daa0d16cc1f1fe5657d7c986488d72a1d163b731 docs: 收口标杆稿索引与译文标题命名空间"
+    ],
+    "svg": {
+      "title": "反物质维度生产链",
+      "embedded_image_count": 0,
+      "script_count": 0,
+      "external_href_count": 0
+    }
+  },
+  {
+    "path": "static/icon.png",
+    "proof": "project-created branding per 版权与许可",
+    "copy_license_verified": false,
+    "history": [
+      "2f0fe1d263ea9b2a60c75052fd5ff8f2d340ee54 R130：重塑 Wiki 品牌与百科首页 (#141)",
+      "bd4de119ff02765791440c2aa0d3081c985413ba 首页：重塑品牌与百科门户布局"
+    ],
+    "svg": null
+  },
+  {
+    "path": "static/icon.svg",
+    "proof": "project-created branding per 版权与许可",
+    "copy_license_verified": false,
+    "history": [
+      "2f0fe1d263ea9b2a60c75052fd5ff8f2d340ee54 R130：重塑 Wiki 品牌与百科首页 (#141)",
+      "bd4de119ff02765791440c2aa0d3081c985413ba 首页：重塑品牌与百科门户布局"
+    ],
+    "svg": {
+      "title": "反物质维度 Wiki",
+      "embedded_image_count": 0,
+      "script_count": 0,
+      "external_href_count": 0
+    }
+  },
+  {
+    "path": "static/安卓应用构建流程.svg",
+    "proof": "Git and page-context design evidence; permission terms not explicit",
+    "copy_license_verified": false,
+    "history": [
+      "ab9eba8c432a70e9a79e0b2272fd519425dbd1b4 统一五张原创图解的中文文件名及引用路径",
+      "9aff55f61978e74d5d7997a3fde83de6daabed12 增加成长路线、数学曲线、研究分叉与技术流程图"
+    ],
+    "svg": {
+      "title": "Android APK 组装流程",
+      "embedded_image_count": 0,
+      "script_count": 0,
+      "external_href_count": 0
+    }
+  },
+  {
+    "path": "static/尾数与指数乘法归一化.svg",
+    "proof": "Git and page-context design evidence; permission terms not explicit",
+    "copy_license_verified": false,
+    "history": [
+      "ab9eba8c432a70e9a79e0b2272fd519425dbd1b4 统一五张原创图解的中文文件名及引用路径",
+      "9aff55f61978e74d5d7997a3fde83de6daabed12 增加成长路线、数学曲线、研究分叉与技术流程图"
+    ],
+    "svg": {
+      "title": "尾数与指数",
+      "embedded_image_count": 0,
+      "script_count": 0,
+      "external_href_count": 0
+    }
+  },
+  {
+    "path": "static/成长阶段与长期资源.svg",
+    "proof": "Git and page-context design evidence; permission terms not explicit",
+    "copy_license_verified": false,
+    "history": [
+      "ab9eba8c432a70e9a79e0b2272fd519425dbd1b4 统一五张原创图解的中文文件名及引用路径",
+      "9aff55f61978e74d5d7997a3fde83de6daabed12 增加成长路线、数学曲线、研究分叉与技术流程图"
+    ],
+    "svg": {
+      "title": "成长阶段与长期资源",
+      "embedded_image_count": 0,
+      "script_count": 0,
+      "external_href_count": 0
+    }
+  },
+  {
+    "path": "static/时间研究收益交叉.svg",
+    "proof": "Git and page-context design evidence; permission terms not explicit",
+    "copy_license_verified": false,
+    "history": [
+      "12b707fc1262a4404ffbefaf383989916a915f8a 知识质量规则及永恒、时间研究、现实示范稿 (#177)"
+    ],
+    "svg": {
+      "title": "时间研究的三种 EP 乘数",
+      "embedded_image_count": 0,
+      "script_count": 0,
+      "external_href_count": 0
+    }
+  },
+  {
+    "path": "static/时间研究路线分叉.svg",
+    "proof": "Git and page-context design evidence; permission terms not explicit",
+    "copy_license_verified": false,
+    "history": [
+      "12b707fc1262a4404ffbefaf383989916a915f8a 知识质量规则及永恒、时间研究、现实示范稿 (#177)",
+      "ab9eba8c432a70e9a79e0b2272fd519425dbd1b4 统一五张原创图解的中文文件名及引用路径",
+      "9aff55f61978e74d5d7997a3fde83de6daabed12 增加成长路线、数学曲线、研究分叉与技术流程图"
+    ],
+    "svg": {
+      "title": "时间研究局部前置关系",
+      "embedded_image_count": 0,
+      "script_count": 0,
+      "external_href_count": 0
+    }
+  },
+  {
+    "path": "static/永恒资源循环.svg",
+    "proof": "Git and page-context design evidence; permission terms not explicit",
+    "copy_license_verified": false,
+    "history": [
+      "12b707fc1262a4404ffbefaf383989916a915f8a 知识质量规则及永恒、时间研究、现实示范稿 (#177)"
+    ],
+    "svg": {
+      "title": "永恒阶段资源循环",
+      "embedded_image_count": 0,
+      "script_count": 0,
+      "external_href_count": 0
+    }
+  },
+  {
+    "path": "static/生产链八次方增长.svg",
+    "proof": "Git and page-context design evidence; permission terms not explicit",
+    "copy_license_verified": false,
+    "history": [
+      "ab9eba8c432a70e9a79e0b2272fd519425dbd1b4 统一五张原创图解的中文文件名及引用路径",
+      "9aff55f61978e74d5d7997a3fde83de6daabed12 增加成长路线、数学曲线、研究分叉与技术流程图"
+    ],
+    "svg": {
+      "title": "生产链的八次方增长",
+      "embedded_image_count": 0,
+      "script_count": 0,
+      "external_href_count": 0
+    }
+  },
+  {
+    "path": "static/首次现实收益曲线.svg",
+    "proof": "Git and page-context design evidence; permission terms not explicit",
+    "copy_license_verified": false,
+    "history": [
+      "12b707fc1262a4404ffbefaf383989916a915f8a 知识质量规则及永恒、时间研究、现实示范稿 (#177)"
+    ],
+    "svg": {
+      "title": "现实机器基础收益",
+      "embedded_image_count": 0,
+      "script_count": 0,
+      "external_href_count": 0
+    }
+  }
+]

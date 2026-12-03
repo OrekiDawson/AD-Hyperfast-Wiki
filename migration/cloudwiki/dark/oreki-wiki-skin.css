@@ -1,0 +1,98 @@
+/* MediaWiki:Common.css candidate: only the Oreki migration content wrapper.
+   Native Citizen/Vector/Minerva owns the whole-page palette and picker. */
+.mw-parser-output .oreki-wiki {
+  --oreki-color: var(--color-base, #202122);
+  --oreki-muted: var(--color-subtle, #54595d);
+  --oreki-surface: var(--background-color-neutral-subtle, #f8f9fa);
+  --oreki-line: var(--border-color-subtle, #a2a9b1);
+  --oreki-link: var(--color-link, var(--color-progressive, #36c));
+  --oreki-visited: var(--color-link--visited, var(--color-visited, #6a329f));
+  --oreki-new: var(--color-link-new, var(--color-destructive, #b32424));
+  --oreki-focus: var(--border-color-progressive, #36c);
+  max-inline-size: 100%;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+@media screen {
+  html.skin-theme-clientpref-night .mw-parser-output .oreki-wiki,
+  html.skin-theme-clientpref-black .mw-parser-output .oreki-wiki {
+    --oreki-color: var(--color-base, #eaecf0);
+    --oreki-muted: var(--color-subtle, #c8ccd1);
+    --oreki-surface: var(--background-color-neutral-subtle, #27292d);
+    --oreki-line: var(--border-color-subtle, #72777d);
+    --oreki-link: var(--color-link, var(--color-progressive, #8ab4f8));
+    --oreki-visited: var(--color-link--visited, var(--color-visited, #d0adf0));
+    --oreki-new: var(--color-link-new, var(--color-destructive, #ffaaa7));
+    --oreki-focus: var(--border-color-progressive, #8ab4f8);
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  html.skin-theme-clientpref-os .mw-parser-output .oreki-wiki {
+    --oreki-color: var(--color-base, #eaecf0);
+    --oreki-muted: var(--color-subtle, #c8ccd1);
+    --oreki-surface: var(--background-color-neutral-subtle, #27292d);
+    --oreki-line: var(--border-color-subtle, #72777d);
+    --oreki-link: var(--color-link, var(--color-progressive, #8ab4f8));
+    --oreki-visited: var(--color-link--visited, var(--color-visited, #d0adf0));
+    --oreki-new: var(--color-link-new, var(--color-destructive, #ffaaa7));
+    --oreki-focus: var(--border-color-progressive, #8ab4f8);
+  }
+}
+.mw-parser-output .oreki-wiki .oreki-panel,
+.mw-parser-output .oreki-wiki .oreki-notice {
+  background-color: var(--oreki-surface);
+  color: var(--oreki-color);
+  border: 1px solid var(--oreki-line);
+  padding: .55em .85em;
+  margin-block: .6em;
+}
+.mw-parser-output .oreki-wiki .oreki-panel a,
+.mw-parser-output .oreki-wiki .oreki-notice a,
+.mw-parser-output .oreki-wiki .oreki-table-scroll a { color: var(--oreki-link); }
+.mw-parser-output .oreki-wiki .oreki-panel a:visited,
+.mw-parser-output .oreki-wiki .oreki-notice a:visited,
+.mw-parser-output .oreki-wiki .oreki-table-scroll a:visited { color: var(--oreki-visited); }
+.mw-parser-output .oreki-wiki .oreki-panel a.new,
+.mw-parser-output .oreki-wiki .oreki-notice a.new,
+.mw-parser-output .oreki-wiki .oreki-table-scroll a.new { color: var(--oreki-new); }
+.mw-parser-output .oreki-wiki a:focus-visible,
+.mw-parser-output .oreki-wiki .oreki-table-scroll:focus-visible { outline: 2px solid var(--oreki-focus); outline-offset: 2px; }
+
+.mw-parser-output .oreki-wiki .oreki-table-scroll,
+.mw-parser-output .oreki-wiki .oreki-math-display,
+.mw-parser-output .oreki-wiki pre {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+.mw-parser-output .oreki-wiki .oreki-table-scroll .wikitable {
+  margin: .4em 0;
+  border-collapse: collapse;
+  background-color: var(--oreki-surface);
+  color: var(--oreki-color);
+}
+.mw-parser-output .oreki-wiki .oreki-table-scroll .wikitable th,
+.mw-parser-output .oreki-wiki .oreki-table-scroll .wikitable td {
+  padding: .4em .65em;
+  border: 1px solid var(--oreki-line);
+}
+.mw-parser-output .oreki-wiki .oreki-table-scroll .wikitable th {
+  background-color: var(--oreki-surface);
+  color: var(--oreki-color);
+}
+.mw-parser-output .oreki-wiki .oreki-math-display {
+  background-color: var(--oreki-surface);
+  color: var(--oreki-color);
+  border-inline-start: 2px solid var(--oreki-line);
+  padding: .35em .6em;
+}
+.mw-parser-output .oreki-wiki .oreki-caption { color: var(--oreki-muted); }
+.mw-parser-output .oreki-wiki .oreki-figure img { max-inline-size: 100%; block-size: auto; vertical-align: middle; }
+/* Apply only after reviewing a light-authored transparent diagram. Preserve its
+   semantic colours. Never invert logos, screenshots or all SVGs site-wide. */
+.mw-parser-output .oreki-wiki .oreki-figure.oreki-figure-light img {
+  background-color: #f8f9fa;
+  border: 1px solid var(--oreki-line);
+  box-sizing: border-box;
+}
+
+.mw-parser-output .oreki-wiki .oreki-math-display code { background-color: var(--oreki-surface); color: var(--oreki-color); }

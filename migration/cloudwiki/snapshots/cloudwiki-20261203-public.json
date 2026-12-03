@@ -1,0 +1,67 @@
+{
+  "complete": true,
+  "cursor": 3,
+  "endpoint": "https://admod.cloudwiki.us/api.php",
+  "existing": 3,
+  "finished": "2026-12-03T09:58:52.723938+00:00",
+  "mapping_sha256": "27a946272e6291bbce2306c97f2bcf95b00e6d74db5dbc45860b5b3cf3b86e32",
+  "pages": {
+    "Project:迁移试验-20261203/无限之力": {
+      "content": "''迁移试验，用于检查名称、链接与公式显示。''\n== 无限之力从哪来 ==\n第一无限维度生产无限之力。设其数量为 ''P''，基础转换倍率可写成 <code>max(1, P<sup>7</sup>)</code>。例如，''P'' 从 10 增至 11 时，应比较 10<sup>7</sup> 和 11<sup>7</sup>，而不是把维度产量直接加 10%。\n== 适用条件 ==\n7 是基础指数；以后期效果改变指数时，以当局规则为准。永恒挑战 9 不采用这项常规增益。[[Project:迁移试验-20261203/首页|返回试验导航]]。\n== 来源 ==\n改编自 [https://wiki.oreki.net/player/gameplay/infinity 无限]，原作者：反物质维度MOD 知识库贡献者。依据 [https://creativecommons.org/licenses/by-sa/4.0/ CC BY-SA 4.0] 摘写并调整公式格式。",
+      "exists": true,
+      "model": "wikitext",
+      "mw_sha1": "466ee8847b532dc384105f2c1e5c25f996332e55",
+      "namespace": 4,
+      "pageid": 3,
+      "parent_rev": 0,
+      "protection": [],
+      "redirect": false,
+      "rev": 3,
+      "sha256": "64ead5cf88bcce61f24f4e31a3c6ef9037c5f9134bdb01ebc16f13b50b01baca",
+      "timestamp": "2026-12-03T09:51:35Z",
+      "title": "Project:迁移试验-20261203/无限之力",
+      "url": "https://admod.cloudwiki.us/wiki/Project:%E8%BF%81%E7%A7%BB%E8%AF%95%E9%AA%8C-20261203/%E6%97%A0%E9%99%90%E4%B9%8B%E5%8A%9B"
+    },
+    "Project:迁移试验-20261203/首页": {
+      "content": "''迁移试验。本页不是正式首页。''\n== 玩家入口 ==\n* [[Project:迁移试验-20261203/无限之力|无限之力]]：用指数看懂无限维度如何强化反物质维度。\n* [[Project:迁移试验-20261203/时间研究路线|时间研究路线]]：比较主动、被动与闲置路线。\n* [https://wiki.oreki.net/ 现有知识库] 继续提供完整导航。\n== 来源 ==\n改编自 [https://wiki.oreki.net/ 反物质维度 MOD Wiki 首页]，原作者：反物质维度MOD 知识库贡献者。依据 [https://creativecommons.org/licenses/by-sa/4.0/ CC BY-SA 4.0] 改写导航与格式。",
+      "exists": true,
+      "model": "wikitext",
+      "mw_sha1": "a847624c1cf5f3c95c832e723d0509df0498d193",
+      "namespace": 4,
+      "pageid": 2,
+      "parent_rev": 0,
+      "protection": [],
+      "redirect": false,
+      "rev": 2,
+      "sha256": "227df77c46d5a42315138c0e41e00d65f8f0ef9ff6aa3633b92d01a2ffe020c6",
+      "timestamp": "2026-12-03T09:51:31Z",
+      "title": "Project:迁移试验-20261203/首页",
+      "url": "https://admod.cloudwiki.us/wiki/Project:%E8%BF%81%E7%A7%BB%E8%AF%95%E9%AA%8C-20261203/%E9%A6%96%E9%A1%B5"
+    },
+    "首页": {
+      "content": "__NOTOC__ 欢迎来到您的新 wiki！您可能会发现以下链接很有用：mediawiki.org 上的 [https://www.mediawiki.org/wiki/Help:Contents Help:Contents]",
+      "exists": true,
+      "model": "wikitext",
+      "mw_sha1": "f407ba162d936f89039c11b8db4859a43d451597",
+      "namespace": 0,
+      "pageid": 1,
+      "parent_rev": 0,
+      "protection": [],
+      "redirect": false,
+      "rev": 1,
+      "sha256": "e7b128f8699fa6b9841ac2c0ab43c7ef891270257639b59b158c058d2a216cf0",
+      "timestamp": "2026-12-01T09:37:11Z",
+      "title": "首页",
+      "url": "https://admod.cloudwiki.us/wiki/%E9%A6%96%E9%A1%B5"
+    }
+  },
+  "source_sha": "cloudwiki-export",
+  "started": "2026-12-03T09:58:52.325363+00:00",
+  "target_titles": [
+    "Project:迁移试验-20261203/无限之力",
+    "Project:迁移试验-20261203/首页",
+    "首页"
+  ],
+  "updated": "2026-12-03T09:58:52.722717+00:00",
+  "version": 1
+}

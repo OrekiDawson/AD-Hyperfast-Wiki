@@ -1,0 +1,315 @@
+old_url,target_title,kind,source_path
+https://wiki.oreki.net/,首页,canonical,content/index.md
+https://wiki.oreki.net/all-entries,全部条目,canonical,content/all-entries.md
+https://wiki.oreki.net/antimatter-dimensions,反物质维度,legacy_alias_or_directory,content/player/antimatter-dimensions.md
+https://wiki.oreki.net/antimatter-dimensions-core-loop,反物质维度机制,legacy_alias_or_directory,content/player/antimatter-dimensions-core-loop.md
+https://wiki.oreki.net/antimatter-dimensions-decisions,增长与重置,legacy_alias_or_directory,content/player/antimatter-dimensions-decisions.md
+https://wiki.oreki.net/architecture,架构,legacy_alias_or_directory,content/developer/architecture/index.md
+https://wiki.oreki.net/architecture/android,Android 架构,legacy_alias_or_directory,content/developer/architecture/android.md
+https://wiki.oreki.net/architecture/directory-migration,Android 工程为什么要回到根目录,legacy_alias_or_directory,content/developer/architecture/directory-migration.md
+https://wiki.oreki.net/architecture/kotlin-runtime,Kotlin 运行时,legacy_alias_or_directory,content/developer/architecture/kotlin-runtime.md
+https://wiki.oreki.net/architecture/parity,双端行为一致性,legacy_alias_or_directory,content/developer/architecture/parity.md
+https://wiki.oreki.net/architecture/web,Web 架构,legacy_alias_or_directory,content/developer/architecture/web.md
+https://wiki.oreki.net/build,构建与交付,legacy_alias_or_directory,content/developer/build/index.md
+https://wiki.oreki.net/build/agp,AGP 构建管线：从源码到 APK,legacy_alias_or_directory,content/developer/build/agp.md
+https://wiki.oreki.net/build/apk-signing,APK 签名与升级兼容,legacy_alias_or_directory,content/developer/build/apk-signing.md
+https://wiki.oreki.net/build/artifact-provenance,构建溯源,legacy_alias_or_directory,content/developer/build/artifact-provenance.md
+https://wiki.oreki.net/build/build-mod-retirement,构建脚本退役,legacy_alias_or_directory,content/developer/build/build-mod-retirement.md
+https://wiki.oreki.net/build/ci-cd,持续集成与交付,legacy_alias_or_directory,content/developer/build/ci-cd.md
+https://wiki.oreki.net/build/r8,R8：压缩代码，更不能压缩边界,legacy_alias_or_directory,content/developer/build/r8.md
+https://wiki.oreki.net/build/signature-backfill,DEX 签名回填,legacy_alias_or_directory,content/developer/build/signature-backfill.md
+https://wiki.oreki.net/copyright,版权与许可,canonical,content/copyright.md
+https://wiki.oreki.net/current,当前工程状态,legacy_alias_or_directory,content/developer/current/index.md
+https://wiki.oreki.net/current/known-issues,调度器状态机,legacy_alias_or_directory,content/developer/architecture/scheduler-state-machine.md
+https://wiki.oreki.net/current/project-status,如何阅读双端项目状态,legacy_alias_or_directory,content/developer/current/project-status.md
+https://wiki.oreki.net/current/release-status,发布资格,legacy_alias_or_directory,content/developer/current/release-status.md
+https://wiki.oreki.net/developer,开发者专区,legacy_alias_or_directory,content/developer/index.md
+https://wiki.oreki.net/developer/,开发者专区,legacy_alias_or_directory,content/developer/index.md
+https://wiki.oreki.net/developer/ai-summaries,AI Summary 索引,legacy_alias_or_directory,content/developer/ai-summaries/index.md
+https://wiki.oreki.net/developer/ai-summaries/,AI Summary 索引,legacy_alias_or_directory,content/developer/ai-summaries/index.md
+https://wiki.oreki.net/developer/ai-summaries/index,AI Summary 索引,canonical,content/developer/ai-summaries/index.md
+https://wiki.oreki.net/developer/architecture,架构,legacy_alias_or_directory,content/developer/architecture/index.md
+https://wiki.oreki.net/developer/architecture/,架构,legacy_alias_or_directory,content/developer/architecture/index.md
+https://wiki.oreki.net/developer/architecture/android,Android 架构,canonical,content/developer/architecture/android.md
+https://wiki.oreki.net/developer/architecture/android-gui-sync,Android 界面同步,canonical,content/developer/architecture/android-gui-sync.md
+https://wiki.oreki.net/developer/architecture/automation-ownership,自动化所有权,canonical,content/developer/architecture/automation-ownership.md
+https://wiki.oreki.net/developer/architecture/celestial-implementation,天神判据与跨端编码,canonical,content/developer/architecture/celestial-implementation.md
+https://wiki.oreki.net/developer/architecture/derived-state-invalidation,派生状态,canonical,content/developer/architecture/derived-state-invalidation.md
+https://wiki.oreki.net/developer/architecture/directory-migration,Android 工程为什么要回到根目录,canonical,content/developer/architecture/directory-migration.md
+https://wiki.oreki.net/developer/architecture/effect-model,效果模型,canonical,content/developer/architecture/effect-model.md
+https://wiki.oreki.net/developer/architecture/gui-stage-gates,Android 阶段门禁与 GUI 判据,canonical,content/developer/architecture/gui-stage-gates.md
+https://wiki.oreki.net/developer/architecture/index,架构,canonical,content/developer/architecture/index.md
+https://wiki.oreki.net/developer/architecture/kotlin-runtime,Kotlin 运行时,canonical,content/developer/architecture/kotlin-runtime.md
+https://wiki.oreki.net/developer/architecture/numeric-model,数值模型,canonical,content/developer/architecture/numeric-model.md
+https://wiki.oreki.net/developer/architecture/parity,双端行为一致性,canonical,content/developer/architecture/parity.md
+https://wiki.oreki.net/developer/architecture/save-progress-comparator,存档进度比较,canonical,content/developer/architecture/save-progress-comparator.md
+https://wiki.oreki.net/developer/architecture/scheduler-state-machine,调度器状态机,canonical,content/developer/architecture/scheduler-state-machine.md
+https://wiki.oreki.net/developer/architecture/tutorial-content-pipeline,教程内容管线,canonical,content/developer/architecture/tutorial-content-pipeline.md
+https://wiki.oreki.net/developer/architecture/web,Web 架构,canonical,content/developer/architecture/web.md
+https://wiki.oreki.net/developer/architecture/web-offline-simulation,Web 离线进度,canonical,content/developer/architecture/web-offline-simulation.md
+https://wiki.oreki.net/developer/architecture/web-ui-reactivity,Web 界面响应,canonical,content/developer/architecture/web-ui-reactivity.md
+https://wiki.oreki.net/developer/build,构建与交付,legacy_alias_or_directory,content/developer/build/index.md
+https://wiki.oreki.net/developer/build/,构建与交付,legacy_alias_or_directory,content/developer/build/index.md
+https://wiki.oreki.net/developer/build/agp,AGP 构建管线：从源码到 APK,canonical,content/developer/build/agp.md
+https://wiki.oreki.net/developer/build/apk-signing,APK 签名与升级兼容,canonical,content/developer/build/apk-signing.md
+https://wiki.oreki.net/developer/build/artifact-provenance,构建溯源,canonical,content/developer/build/artifact-provenance.md
+https://wiki.oreki.net/developer/build/build-mod-retirement,构建脚本退役,canonical,content/developer/build/build-mod-retirement.md
+https://wiki.oreki.net/developer/build/ci-cd,持续集成与交付,canonical,content/developer/build/ci-cd.md
+https://wiki.oreki.net/developer/build/index,构建与交付,canonical,content/developer/build/index.md
+https://wiki.oreki.net/developer/build/r8,R8：压缩代码，更不能压缩边界,canonical,content/developer/build/r8.md
+https://wiki.oreki.net/developer/build/signature-backfill,DEX 签名回填,canonical,content/developer/build/signature-backfill.md
+https://wiki.oreki.net/developer/current,当前工程状态,legacy_alias_or_directory,content/developer/current/index.md
+https://wiki.oreki.net/developer/current/,当前工程状态,legacy_alias_or_directory,content/developer/current/index.md
+https://wiki.oreki.net/developer/current/index,当前工程状态,canonical,content/developer/current/index.md
+https://wiki.oreki.net/developer/current/known-issues,调度器状态机,legacy_alias_or_directory,content/developer/architecture/scheduler-state-machine.md
+https://wiki.oreki.net/developer/current/project-status,如何阅读双端项目状态,canonical,content/developer/current/project-status.md
+https://wiki.oreki.net/developer/current/release-status,发布资格,canonical,content/developer/current/release-status.md
+https://wiki.oreki.net/developer/editorial-guidelines,开发者文档怎么读、怎么写,canonical,content/developer/editorial-guidelines.md
+https://wiki.oreki.net/developer/evidence,运行证据索引,legacy_alias_or_directory,content/developer/evidence/index.md
+https://wiki.oreki.net/developer/evidence/,运行证据索引,legacy_alias_or_directory,content/developer/evidence/index.md
+https://wiki.oreki.net/developer/evidence/index,运行证据索引,canonical,content/developer/evidence/index.md
+https://wiki.oreki.net/developer/first-contribution,第一次参与 Android 开发,canonical,content/developer/first-contribution.md
+https://wiki.oreki.net/developer/history,开发者专区,legacy_alias_or_directory,content/developer/index.md
+https://wiki.oreki.net/developer/history/index,开发者专区,legacy_alias_or_directory,content/developer/index.md
+https://wiki.oreki.net/developer/index,开发者专区,canonical,content/developer/index.md
+https://wiki.oreki.net/developer/project-overview,MOD 项目地图,canonical,content/developer/project-overview.md
+https://wiki.oreki.net/developer/references,参考资料,legacy_alias_or_directory,content/developer/references/index.md
+https://wiki.oreki.net/developer/references/,参考资料,legacy_alias_or_directory,content/developer/references/index.md
+https://wiki.oreki.net/developer/references/index,参考资料,canonical,content/developer/references/index.md
+https://wiki.oreki.net/developer/references/source-index,源码索引,canonical,content/developer/references/source-index.md
+https://wiki.oreki.net/developer/reverse-engineering,逆向与语义映射,legacy_alias_or_directory,content/developer/reverse-engineering/index.md
+https://wiki.oreki.net/developer/reverse-engineering/,逆向与语义映射,legacy_alias_or_directory,content/developer/reverse-engineering/index.md
+https://wiki.oreki.net/developer/reverse-engineering/decompilation,反编译与源码恢复,canonical,content/developer/reverse-engineering/decompilation.md
+https://wiki.oreki.net/developer/reverse-engineering/dex-abi,DEX 与 ABI,canonical,content/developer/reverse-engineering/dex-abi.md
+https://wiki.oreki.net/developer/reverse-engineering/index,逆向与语义映射,canonical,content/developer/reverse-engineering/index.md
+https://wiki.oreki.net/developer/reverse-engineering/smali-recovery,从 Smali 调用点恢复可用 API,canonical,content/developer/reverse-engineering/smali-recovery.md
+https://wiki.oreki.net/developer/troubleshooting,故障排查,legacy_alias_or_directory,content/developer/troubleshooting/index.md
+https://wiki.oreki.net/developer/troubleshooting/,故障排查,legacy_alias_or_directory,content/developer/troubleshooting/index.md
+https://wiki.oreki.net/developer/troubleshooting/coroutine-abi,协程 ABI 排查,canonical,content/developer/troubleshooting/coroutine-abi.md
+https://wiki.oreki.net/developer/troubleshooting/index,故障排查,canonical,content/developer/troubleshooting/index.md
+https://wiki.oreki.net/developer/troubleshooting/save-compatibility,存档兼容排查,canonical,content/developer/troubleshooting/save-compatibility.md
+https://wiki.oreki.net/developer/troubleshooting/web-module-startup,Web 启动链,canonical,content/developer/troubleshooting/web-module-startup.md
+https://wiki.oreki.net/developer/troubleshooting/web-pages-artifact-integrity,Pages 产物校验,canonical,content/developer/troubleshooting/web-pages-artifact-integrity.md
+https://wiki.oreki.net/download-and-version,下载与版本,legacy_alias_or_directory,content/player/download-and-version/index.md
+https://wiki.oreki.net/download-and-version/android,Android：Release、安装与升级,legacy_alias_or_directory,content/player/download-and-version/android.md
+https://wiki.oreki.net/download-and-version/web,Web：入口、缓存与版本识别,legacy_alias_or_directory,content/player/download-and-version/web.md
+https://wiki.oreki.net/faq/automation-and-saves,自动化,legacy_alias_or_directory,content/player/gameplay/automation.md
+https://wiki.oreki.net/faq/platform,玩家常见问题,legacy_alias_or_directory,content/player/faq/index.md
+https://wiki.oreki.net/faq/progression,阶段解锁,legacy_alias_or_directory,content/player/gameplay/stage-gates.md
+https://wiki.oreki.net/faq/saves-and-compatibility,存档,legacy_alias_or_directory,content/player/gameplay/saves.md
+https://wiki.oreki.net/gameplay,玩法机制,legacy_alias_or_directory,content/player/gameplay/index.md
+https://wiki.oreki.net/gameplay/automation,自动化,legacy_alias_or_directory,content/player/gameplay/automation.md
+https://wiki.oreki.net/gameplay/autosave,存档,legacy_alias_or_directory,content/player/gameplay/saves.md
+https://wiki.oreki.net/gameplay/celestial-realities,特殊现实,legacy_alias_or_directory,content/player/gameplay/celestial-realities.md
+https://wiki.oreki.net/gameplay/celestials,天神,legacy_alias_or_directory,content/player/gameplay/celestials.md
+https://wiki.oreki.net/gameplay/challenge-troubleshooting,挑战,legacy_alias_or_directory,content/player/gameplay/challenges.md
+https://wiki.oreki.net/gameplay/challenges,挑战,legacy_alias_or_directory,content/player/gameplay/challenges.md
+https://wiki.oreki.net/gameplay/eternity,永恒,legacy_alias_or_directory,content/player/gameplay/eternity.md
+https://wiki.oreki.net/gameplay/infinity,无限,legacy_alias_or_directory,content/player/gameplay/infinity.md
+https://wiki.oreki.net/gameplay/mod-changes,原版与 MOD,legacy_alias_or_directory,content/player/gameplay/original-vs-mod.md
+https://wiki.oreki.net/gameplay/original-vs-mod,原版与 MOD,legacy_alias_or_directory,content/player/gameplay/original-vs-mod.md
+https://wiki.oreki.net/gameplay/platform-differences,Android 与 Web：版本和行为差异,legacy_alias_or_directory,content/player/gameplay/platform-differences.md
+https://wiki.oreki.net/gameplay/progression-infinity-eternity,阶段进度：从新档到天神,legacy_alias_or_directory,content/player/gameplay/stage-progression.md
+https://wiki.oreki.net/gameplay/reality,现实,legacy_alias_or_directory,content/player/gameplay/reality.md
+https://wiki.oreki.net/gameplay/reality-time-studies,时间研究,legacy_alias_or_directory,content/player/gameplay/time-studies.md
+https://wiki.oreki.net/gameplay/save-compatibility,存档,legacy_alias_or_directory,content/player/gameplay/saves.md
+https://wiki.oreki.net/gameplay/saves,存档,legacy_alias_or_directory,content/player/gameplay/saves.md
+https://wiki.oreki.net/gameplay/stage-gate-troubleshooting,阶段解锁,legacy_alias_or_directory,content/player/gameplay/stage-gates.md
+https://wiki.oreki.net/gameplay/stage-gates,阶段解锁,legacy_alias_or_directory,content/player/gameplay/stage-gates.md
+https://wiki.oreki.net/gameplay/stage-progression,阶段进度：从新档到天神,legacy_alias_or_directory,content/player/gameplay/stage-progression.md
+https://wiki.oreki.net/gameplay/time-studies,时间研究,legacy_alias_or_directory,content/player/gameplay/time-studies.md
+https://wiki.oreki.net/getting-started,开始游玩,legacy_alias_or_directory,content/player/getting-started/index.md
+https://wiki.oreki.net/getting-started/editorial-guidelines,开发者文档怎么读、怎么写,legacy_alias_or_directory,content/developer/editorial-guidelines.md
+https://wiki.oreki.net/getting-started/first-crunch,首次无限,legacy_alias_or_directory,content/player/getting-started/first-crunch.md
+https://wiki.oreki.net/getting-started/first-session,初始阶段,legacy_alias_or_directory,content/player/getting-started/first-session.md
+https://wiki.oreki.net/getting-started/how-to-use,如何使用本知识库,legacy_alias_or_directory,content/how-to-use.md
+https://wiki.oreki.net/getting-started/project-overview,MOD 项目地图,legacy_alias_or_directory,content/developer/project-overview.md
+https://wiki.oreki.net/history,开发者专区,legacy_alias_or_directory,content/developer/index.md
+https://wiki.oreki.net/how-to-use,如何使用本知识库,canonical,content/how-to-use.md
+https://wiki.oreki.net/index,首页,legacy_alias_or_directory,content/index.md
+https://wiki.oreki.net/mods,MOD 介绍,legacy_alias_or_directory,content/player/mods/index.md
+https://wiki.oreki.net/original,原版译文,legacy_alias_or_directory,content/player/original/index.md
+https://wiki.oreki.net/original/ow-achievements,原版:成就,legacy_alias_or_directory,content/player/original/ow-achievements.md
+https://wiki.oreki.net/original/ow-achievements-secret-achievements,原版:秘密成就,legacy_alias_or_directory,content/player/original/ow-achievements-secret-achievements.md
+https://wiki.oreki.net/original/ow-ad-bonus,原版:广告加成,legacy_alias_or_directory,content/player/original/ow-ad-bonus.md
+https://wiki.oreki.net/original/ow-antimatter-dimensions,原版:反物质维度（游戏机制）,legacy_alias_or_directory,content/player/original/ow-antimatter-dimensions.md
+https://wiki.oreki.net/original/ow-antimatter-galaxies,原版:反物质星系,legacy_alias_or_directory,content/player/original/ow-antimatter-galaxies.md
+https://wiki.oreki.net/original/ow-automation,原版:自动化,legacy_alias_or_directory,content/player/original/ow-automation.md
+https://wiki.oreki.net/original/ow-black-hole,原版:黑洞,legacy_alias_or_directory,content/player/original/ow-black-hole.md
+https://wiki.oreki.net/original/ow-break-infinity,原版:打破无限,legacy_alias_or_directory,content/player/original/ow-break-infinity.md
+https://wiki.oreki.net/original/ow-celestial-navigation,原版:天神导航,legacy_alias_or_directory,content/player/original/ow-celestial-navigation.md
+https://wiki.oreki.net/original/ow-celestial-navigation-gallery,原版:天神导航·图库,legacy_alias_or_directory,content/player/original/ow-celestial-navigation-gallery.md
+https://wiki.oreki.net/original/ow-celestials,原版:天神,legacy_alias_or_directory,content/player/original/ow-celestials.md
+https://wiki.oreki.net/original/ow-challenges,原版:挑战,legacy_alias_or_directory,content/player/original/ow-challenges.md
+https://wiki.oreki.net/original/ow-charged-infinity-upgrades,原版:充能无限升级,legacy_alias_or_directory,content/player/original/ow-charged-infinity-upgrades.md
+https://wiki.oreki.net/original/ow-dilation,原版:时间膨胀,legacy_alias_or_directory,content/player/original/ow-dilation.md
+https://wiki.oreki.net/original/ow-dilation-upgrades,原版:膨胀升级,legacy_alias_or_directory,content/player/original/ow-dilation-upgrades.md
+https://wiki.oreki.net/original/ow-dilation-upgrades-doomed,原版:膨胀升级（被毁灭的现实）,legacy_alias_or_directory,content/player/original/ow-dilation-upgrades-doomed.md
+https://wiki.oreki.net/original/ow-dimension-boosts,原版:维度提升,legacy_alias_or_directory,content/player/original/ow-dimension-boosts.md
+https://wiki.oreki.net/original/ow-dimensional-sacrifice,原版:维度献祭,legacy_alias_or_directory,content/player/original/ow-dimensional-sacrifice.md
+https://wiki.oreki.net/original/ow-dimensions,原版:维度,legacy_alias_or_directory,content/player/original/ow-dimensions.md
+https://wiki.oreki.net/original/ow-effarig,原版:鹿颈长,legacy_alias_or_directory,content/player/original/ow-effarig.md
+https://wiki.oreki.net/original/ow-effarig-quotes,原版:鹿颈长·引语,legacy_alias_or_directory,content/player/original/ow-effarig-quotes.md
+https://wiki.oreki.net/original/ow-eternity,原版:永恒,legacy_alias_or_directory,content/player/original/ow-eternity.md
+https://wiki.oreki.net/original/ow-eternity-challenges,原版:永恒挑战,legacy_alias_or_directory,content/player/original/ow-eternity-challenges.md
+https://wiki.oreki.net/original/ow-eternity-challenges-challenges,原版:永恒挑战·挑战明细,legacy_alias_or_directory,content/player/original/ow-eternity-challenges-challenges.md
+https://wiki.oreki.net/original/ow-eternity-challenges-challenges-pelle,原版:永恒挑战明细,legacy_alias_or_directory,content/player/original/ow-eternity-challenges-challenges-pelle.md
+https://wiki.oreki.net/original/ow-eternity-milestones,原版:永恒里程碑,legacy_alias_or_directory,content/player/original/ow-eternity-milestones.md
+https://wiki.oreki.net/original/ow-eternity-upgrades,原版:永恒升级,legacy_alias_or_directory,content/player/original/ow-eternity-upgrades.md
+https://wiki.oreki.net/original/ow-glyph-alchemy,原版:符文炼金,legacy_alias_or_directory,content/player/original/ow-glyph-alchemy.md
+https://wiki.oreki.net/original/ow-imaginary-upgrades,原版:虚幻升级,legacy_alias_or_directory,content/player/original/ow-imaginary-upgrades.md
+https://wiki.oreki.net/original/ow-infinity,原版:无限,legacy_alias_or_directory,content/player/original/ow-infinity.md
+https://wiki.oreki.net/original/ow-infinity-challenges,原版:无限挑战,legacy_alias_or_directory,content/player/original/ow-infinity-challenges.md
+https://wiki.oreki.net/original/ow-infinity-dimensions,原版:无限维度,legacy_alias_or_directory,content/player/original/ow-infinity-dimensions.md
+https://wiki.oreki.net/original/ow-infinity-upgrades,原版:无限升级,legacy_alias_or_directory,content/player/original/ow-infinity-upgrades.md
+https://wiki.oreki.net/original/ow-infinity-upgrades-upgrades,原版:无限升级（升级表）,legacy_alias_or_directory,content/player/original/ow-infinity-upgrades-upgrades.md
+https://wiki.oreki.net/original/ow-laitela,原版:莱特拉,legacy_alias_or_directory,content/player/original/ow-laitela.md
+https://wiki.oreki.net/original/ow-laitela-quotes,原版:莱特拉·引语,legacy_alias_or_directory,content/player/original/ow-laitela-quotes.md
+https://wiki.oreki.net/original/ow-mods,原版:Mod 一览,legacy_alias_or_directory,content/player/original/ow-mods.md
+https://wiki.oreki.net/original/ow-nameless-ones,原版:无名氏,legacy_alias_or_directory,content/player/original/ow-nameless-ones.md
+https://wiki.oreki.net/original/ow-nameless-ones-quotes,原版:无名氏·引语,legacy_alias_or_directory,content/player/original/ow-nameless-ones-quotes.md
+https://wiki.oreki.net/original/ow-normal-challenges,原版:普通挑战,legacy_alias_or_directory,content/player/original/ow-normal-challenges.md
+https://wiki.oreki.net/original/ow-notations,原版:记数法,legacy_alias_or_directory,content/player/original/ow-notations.md
+https://wiki.oreki.net/original/ow-pelle,原版:佩勒,legacy_alias_or_directory,content/player/original/ow-pelle.md
+https://wiki.oreki.net/original/ow-pelle-upgrades,原版:佩勒升级,legacy_alias_or_directory,content/player/original/ow-pelle-upgrades.md
+https://wiki.oreki.net/original/ow-perks,原版:复兴,legacy_alias_or_directory,content/player/original/ow-perks.md
+https://wiki.oreki.net/original/ow-prestige,原版:重置成长（威望）,legacy_alias_or_directory,content/player/original/ow-prestige.md
+https://wiki.oreki.net/original/ow-ra,原版:太阳神,legacy_alias_or_directory,content/player/original/ow-ra.md
+https://wiki.oreki.net/original/ow-ra-quotes,原版:太阳神·引语,legacy_alias_or_directory,content/player/original/ow-ra-quotes.md
+https://wiki.oreki.net/original/ow-reality,原版:现实,legacy_alias_or_directory,content/player/original/ow-reality.md
+https://wiki.oreki.net/original/ow-reality-upgrades,原版:现实升级,legacy_alias_or_directory,content/player/original/ow-reality-upgrades.md
+https://wiki.oreki.net/original/ow-replicanti,原版:复制器,legacy_alias_or_directory,content/player/original/ow-replicanti.md
+https://wiki.oreki.net/original/ow-save-bank,原版:存档库,legacy_alias_or_directory,content/player/original/ow-save-bank.md
+https://wiki.oreki.net/original/ow-shortcuts,原版:快捷键,legacy_alias_or_directory,content/player/original/ow-shortcuts.md
+https://wiki.oreki.net/original/ow-teresa,原版:特蕾莎,legacy_alias_or_directory,content/player/original/ow-teresa.md
+https://wiki.oreki.net/original/ow-terminology,原版:术语（佩勒用词）,legacy_alias_or_directory,content/player/original/ow-terminology.md
+https://wiki.oreki.net/original/ow-tickspeed,原版:计数频率,legacy_alias_or_directory,content/player/original/ow-tickspeed.md
+https://wiki.oreki.net/original/ow-tickspeed-galaxy-breakdown-doomed,原版:计数频率明细,legacy_alias_or_directory,content/player/original/ow-tickspeed-galaxy-breakdown-doomed.md
+https://wiki.oreki.net/original/ow-time-dimensions,原版:时间维度,legacy_alias_or_directory,content/player/original/ow-time-dimensions.md
+https://wiki.oreki.net/original/ow-time-studies,原版:时间研究,legacy_alias_or_directory,content/player/original/ow-time-studies.md
+https://wiki.oreki.net/original/ow-v,原版:薇,legacy_alias_or_directory,content/player/original/ow-v.md
+https://wiki.oreki.net/original/ow-v-quotes,原版:薇·引语,legacy_alias_or_directory,content/player/original/ow-v-quotes.md
+https://wiki.oreki.net/player,玩家专区,legacy_alias_or_directory,content/player/index.md
+https://wiki.oreki.net/player/,玩家专区,legacy_alias_or_directory,content/player/index.md
+https://wiki.oreki.net/player/antimatter-dimensions,反物质维度,canonical,content/player/antimatter-dimensions.md
+https://wiki.oreki.net/player/antimatter-dimensions-core-loop,反物质维度机制,canonical,content/player/antimatter-dimensions-core-loop.md
+https://wiki.oreki.net/player/antimatter-dimensions-decisions,增长与重置,canonical,content/player/antimatter-dimensions-decisions.md
+https://wiki.oreki.net/player/download-and-version,下载与版本,legacy_alias_or_directory,content/player/download-and-version/index.md
+https://wiki.oreki.net/player/download-and-version/,下载与版本,legacy_alias_or_directory,content/player/download-and-version/index.md
+https://wiki.oreki.net/player/download-and-version/android,Android：Release、安装与升级,canonical,content/player/download-and-version/android.md
+https://wiki.oreki.net/player/download-and-version/index,下载与版本,canonical,content/player/download-and-version/index.md
+https://wiki.oreki.net/player/download-and-version/web,Web：入口、缓存与版本识别,canonical,content/player/download-and-version/web.md
+https://wiki.oreki.net/player/faq,玩家常见问题,legacy_alias_or_directory,content/player/faq/index.md
+https://wiki.oreki.net/player/faq/,玩家常见问题,legacy_alias_or_directory,content/player/faq/index.md
+https://wiki.oreki.net/player/faq/automation-and-saves,自动化,legacy_alias_or_directory,content/player/gameplay/automation.md
+https://wiki.oreki.net/player/faq/automation-and-unlocks,自动化,legacy_alias_or_directory,content/player/gameplay/automation.md
+https://wiki.oreki.net/player/faq/index,玩家常见问题,canonical,content/player/faq/index.md
+https://wiki.oreki.net/player/faq/platform-and-version,玩家常见问题,legacy_alias_or_directory,content/player/faq/index.md
+https://wiki.oreki.net/player/faq/progression,阶段解锁,legacy_alias_or_directory,content/player/gameplay/stage-gates.md
+https://wiki.oreki.net/player/faq/saves-and-compatibility,存档,legacy_alias_or_directory,content/player/gameplay/saves.md
+https://wiki.oreki.net/player/gameplay,玩法机制,legacy_alias_or_directory,content/player/gameplay/index.md
+https://wiki.oreki.net/player/gameplay/,玩法机制,legacy_alias_or_directory,content/player/gameplay/index.md
+https://wiki.oreki.net/player/gameplay/automation,自动化,canonical,content/player/gameplay/automation.md
+https://wiki.oreki.net/player/gameplay/autosave,存档,legacy_alias_or_directory,content/player/gameplay/saves.md
+https://wiki.oreki.net/player/gameplay/celestial-realities,特殊现实,canonical,content/player/gameplay/celestial-realities.md
+https://wiki.oreki.net/player/gameplay/celestials,天神,canonical,content/player/gameplay/celestials.md
+https://wiki.oreki.net/player/gameplay/challenge-troubleshooting,挑战,legacy_alias_or_directory,content/player/gameplay/challenges.md
+https://wiki.oreki.net/player/gameplay/challenges,挑战,canonical,content/player/gameplay/challenges.md
+https://wiki.oreki.net/player/gameplay/eternity,永恒,canonical,content/player/gameplay/eternity.md
+https://wiki.oreki.net/player/gameplay/index,玩法机制,canonical,content/player/gameplay/index.md
+https://wiki.oreki.net/player/gameplay/infinity,无限,canonical,content/player/gameplay/infinity.md
+https://wiki.oreki.net/player/gameplay/mod-changes,原版与 MOD,legacy_alias_or_directory,content/player/gameplay/original-vs-mod.md
+https://wiki.oreki.net/player/gameplay/original-vs-mod,原版与 MOD,canonical,content/player/gameplay/original-vs-mod.md
+https://wiki.oreki.net/player/gameplay/platform-differences,Android 与 Web：版本和行为差异,canonical,content/player/gameplay/platform-differences.md
+https://wiki.oreki.net/player/gameplay/progression-infinity-eternity,阶段进度：从新档到天神,legacy_alias_or_directory,content/player/gameplay/stage-progression.md
+https://wiki.oreki.net/player/gameplay/reality,现实,canonical,content/player/gameplay/reality.md
+https://wiki.oreki.net/player/gameplay/reality-time-studies,时间研究,legacy_alias_or_directory,content/player/gameplay/time-studies.md
+https://wiki.oreki.net/player/gameplay/save-compatibility,存档,legacy_alias_or_directory,content/player/gameplay/saves.md
+https://wiki.oreki.net/player/gameplay/saves,存档,canonical,content/player/gameplay/saves.md
+https://wiki.oreki.net/player/gameplay/stage-gates,阶段解锁,canonical,content/player/gameplay/stage-gates.md
+https://wiki.oreki.net/player/gameplay/stage-progression,阶段进度：从新档到天神,canonical,content/player/gameplay/stage-progression.md
+https://wiki.oreki.net/player/gameplay/time-studies,时间研究,canonical,content/player/gameplay/time-studies.md
+https://wiki.oreki.net/player/getting-started,开始游玩,legacy_alias_or_directory,content/player/getting-started/index.md
+https://wiki.oreki.net/player/getting-started/,开始游玩,legacy_alias_or_directory,content/player/getting-started/index.md
+https://wiki.oreki.net/player/getting-started/first-crunch,首次无限,canonical,content/player/getting-started/first-crunch.md
+https://wiki.oreki.net/player/getting-started/first-session,初始阶段,canonical,content/player/getting-started/first-session.md
+https://wiki.oreki.net/player/getting-started/index,开始游玩,canonical,content/player/getting-started/index.md
+https://wiki.oreki.net/player/index,玩家专区,canonical,content/player/index.md
+https://wiki.oreki.net/player/mods,MOD 介绍,legacy_alias_or_directory,content/player/mods/index.md
+https://wiki.oreki.net/player/mods/,MOD 介绍,legacy_alias_or_directory,content/player/mods/index.md
+https://wiki.oreki.net/player/mods/index,MOD 介绍,canonical,content/player/mods/index.md
+https://wiki.oreki.net/player/original,原版译文,legacy_alias_or_directory,content/player/original/index.md
+https://wiki.oreki.net/player/original/,原版译文,legacy_alias_or_directory,content/player/original/index.md
+https://wiki.oreki.net/player/original/index,原版译文,canonical,content/player/original/index.md
+https://wiki.oreki.net/player/original/ow-achievements,原版:成就,canonical,content/player/original/ow-achievements.md
+https://wiki.oreki.net/player/original/ow-achievements-secret-achievements,原版:秘密成就,canonical,content/player/original/ow-achievements-secret-achievements.md
+https://wiki.oreki.net/player/original/ow-ad-bonus,原版:广告加成,canonical,content/player/original/ow-ad-bonus.md
+https://wiki.oreki.net/player/original/ow-antimatter-dimensions,原版:反物质维度（游戏机制）,canonical,content/player/original/ow-antimatter-dimensions.md
+https://wiki.oreki.net/player/original/ow-antimatter-galaxies,原版:反物质星系,canonical,content/player/original/ow-antimatter-galaxies.md
+https://wiki.oreki.net/player/original/ow-automation,原版:自动化,canonical,content/player/original/ow-automation.md
+https://wiki.oreki.net/player/original/ow-black-hole,原版:黑洞,canonical,content/player/original/ow-black-hole.md
+https://wiki.oreki.net/player/original/ow-break-infinity,原版:打破无限,canonical,content/player/original/ow-break-infinity.md
+https://wiki.oreki.net/player/original/ow-celestial-navigation,原版:天神导航,canonical,content/player/original/ow-celestial-navigation.md
+https://wiki.oreki.net/player/original/ow-celestial-navigation-gallery,原版:天神导航·图库,canonical,content/player/original/ow-celestial-navigation-gallery.md
+https://wiki.oreki.net/player/original/ow-celestials,原版:天神,canonical,content/player/original/ow-celestials.md
+https://wiki.oreki.net/player/original/ow-challenges,原版:挑战,canonical,content/player/original/ow-challenges.md
+https://wiki.oreki.net/player/original/ow-charged-infinity-upgrades,原版:充能无限升级,canonical,content/player/original/ow-charged-infinity-upgrades.md
+https://wiki.oreki.net/player/original/ow-dilation,原版:时间膨胀,canonical,content/player/original/ow-dilation.md
+https://wiki.oreki.net/player/original/ow-dilation-upgrades,原版:膨胀升级,canonical,content/player/original/ow-dilation-upgrades.md
+https://wiki.oreki.net/player/original/ow-dilation-upgrades-doomed,原版:膨胀升级（被毁灭的现实）,canonical,content/player/original/ow-dilation-upgrades-doomed.md
+https://wiki.oreki.net/player/original/ow-dimension-boosts,原版:维度提升,canonical,content/player/original/ow-dimension-boosts.md
+https://wiki.oreki.net/player/original/ow-dimensional-sacrifice,原版:维度献祭,canonical,content/player/original/ow-dimensional-sacrifice.md
+https://wiki.oreki.net/player/original/ow-dimensions,原版:维度,canonical,content/player/original/ow-dimensions.md
+https://wiki.oreki.net/player/original/ow-effarig,原版:鹿颈长,canonical,content/player/original/ow-effarig.md
+https://wiki.oreki.net/player/original/ow-effarig-quotes,原版:鹿颈长·引语,canonical,content/player/original/ow-effarig-quotes.md
+https://wiki.oreki.net/player/original/ow-eternity,原版:永恒,canonical,content/player/original/ow-eternity.md
+https://wiki.oreki.net/player/original/ow-eternity-challenges,原版:永恒挑战,canonical,content/player/original/ow-eternity-challenges.md
+https://wiki.oreki.net/player/original/ow-eternity-challenges-challenges,原版:永恒挑战·挑战明细,canonical,content/player/original/ow-eternity-challenges-challenges.md
+https://wiki.oreki.net/player/original/ow-eternity-challenges-challenges-pelle,原版:永恒挑战明细,canonical,content/player/original/ow-eternity-challenges-challenges-pelle.md
+https://wiki.oreki.net/player/original/ow-eternity-milestones,原版:永恒里程碑,canonical,content/player/original/ow-eternity-milestones.md
+https://wiki.oreki.net/player/original/ow-eternity-upgrades,原版:永恒升级,canonical,content/player/original/ow-eternity-upgrades.md
+https://wiki.oreki.net/player/original/ow-glyph-alchemy,原版:符文炼金,canonical,content/player/original/ow-glyph-alchemy.md
+https://wiki.oreki.net/player/original/ow-imaginary-upgrades,原版:虚幻升级,canonical,content/player/original/ow-imaginary-upgrades.md
+https://wiki.oreki.net/player/original/ow-infinity,原版:无限,canonical,content/player/original/ow-infinity.md
+https://wiki.oreki.net/player/original/ow-infinity-challenges,原版:无限挑战,canonical,content/player/original/ow-infinity-challenges.md
+https://wiki.oreki.net/player/original/ow-infinity-dimensions,原版:无限维度,canonical,content/player/original/ow-infinity-dimensions.md
+https://wiki.oreki.net/player/original/ow-infinity-upgrades,原版:无限升级,canonical,content/player/original/ow-infinity-upgrades.md
+https://wiki.oreki.net/player/original/ow-infinity-upgrades-upgrades,原版:无限升级（升级表）,canonical,content/player/original/ow-infinity-upgrades-upgrades.md
+https://wiki.oreki.net/player/original/ow-laitela,原版:莱特拉,canonical,content/player/original/ow-laitela.md
+https://wiki.oreki.net/player/original/ow-laitela-quotes,原版:莱特拉·引语,canonical,content/player/original/ow-laitela-quotes.md
+https://wiki.oreki.net/player/original/ow-mods,原版:Mod 一览,canonical,content/player/original/ow-mods.md
+https://wiki.oreki.net/player/original/ow-nameless-ones,原版:无名氏,canonical,content/player/original/ow-nameless-ones.md
+https://wiki.oreki.net/player/original/ow-nameless-ones-quotes,原版:无名氏·引语,canonical,content/player/original/ow-nameless-ones-quotes.md
+https://wiki.oreki.net/player/original/ow-normal-challenges,原版:普通挑战,canonical,content/player/original/ow-normal-challenges.md
+https://wiki.oreki.net/player/original/ow-notations,原版:记数法,canonical,content/player/original/ow-notations.md
+https://wiki.oreki.net/player/original/ow-pelle,原版:佩勒,canonical,content/player/original/ow-pelle.md
+https://wiki.oreki.net/player/original/ow-pelle-upgrades,原版:佩勒升级,canonical,content/player/original/ow-pelle-upgrades.md
+https://wiki.oreki.net/player/original/ow-perks,原版:复兴,canonical,content/player/original/ow-perks.md
+https://wiki.oreki.net/player/original/ow-prestige,原版:重置成长（威望）,canonical,content/player/original/ow-prestige.md
+https://wiki.oreki.net/player/original/ow-ra,原版:太阳神,canonical,content/player/original/ow-ra.md
+https://wiki.oreki.net/player/original/ow-ra-quotes,原版:太阳神·引语,canonical,content/player/original/ow-ra-quotes.md
+https://wiki.oreki.net/player/original/ow-reality,原版:现实,canonical,content/player/original/ow-reality.md
+https://wiki.oreki.net/player/original/ow-reality-upgrades,原版:现实升级,canonical,content/player/original/ow-reality-upgrades.md
+https://wiki.oreki.net/player/original/ow-replicanti,原版:复制器,canonical,content/player/original/ow-replicanti.md
+https://wiki.oreki.net/player/original/ow-save-bank,原版:存档库,canonical,content/player/original/ow-save-bank.md
+https://wiki.oreki.net/player/original/ow-shortcuts,原版:快捷键,canonical,content/player/original/ow-shortcuts.md
+https://wiki.oreki.net/player/original/ow-teresa,原版:特蕾莎,canonical,content/player/original/ow-teresa.md
+https://wiki.oreki.net/player/original/ow-terminology,原版:术语（佩勒用词）,canonical,content/player/original/ow-terminology.md
+https://wiki.oreki.net/player/original/ow-tickspeed,原版:计数频率,canonical,content/player/original/ow-tickspeed.md
+https://wiki.oreki.net/player/original/ow-tickspeed-galaxy-breakdown-doomed,原版:计数频率明细,canonical,content/player/original/ow-tickspeed-galaxy-breakdown-doomed.md
+https://wiki.oreki.net/player/original/ow-time-dimensions,原版:时间维度,canonical,content/player/original/ow-time-dimensions.md
+https://wiki.oreki.net/player/original/ow-time-studies,原版:时间研究,canonical,content/player/original/ow-time-studies.md
+https://wiki.oreki.net/player/original/ow-v,原版:薇,canonical,content/player/original/ow-v.md
+https://wiki.oreki.net/player/original/ow-v-quotes,原版:薇·引语,canonical,content/player/original/ow-v-quotes.md
+https://wiki.oreki.net/player/terminology,玩家术语表,canonical,content/player/terminology.md
+https://wiki.oreki.net/references,参考资料,legacy_alias_or_directory,content/developer/references/index.md
+https://wiki.oreki.net/references/source-index,源码索引,legacy_alias_or_directory,content/developer/references/source-index.md
+https://wiki.oreki.net/references/terminology,玩家术语表,legacy_alias_or_directory,content/player/terminology.md
+https://wiki.oreki.net/reverse-engineering,逆向与语义映射,legacy_alias_or_directory,content/developer/reverse-engineering/index.md
+https://wiki.oreki.net/reverse-engineering/decompilation,反编译与源码恢复,legacy_alias_or_directory,content/developer/reverse-engineering/decompilation.md
+https://wiki.oreki.net/reverse-engineering/dex-abi,DEX 与 ABI,legacy_alias_or_directory,content/developer/reverse-engineering/dex-abi.md
+https://wiki.oreki.net/troubleshooting,故障排查,legacy_alias_or_directory,content/developer/troubleshooting/index.md
+https://wiki.oreki.net/troubleshooting/coroutine-abi,协程 ABI 排查,legacy_alias_or_directory,content/developer/troubleshooting/coroutine-abi.md
+https://wiki.oreki.net/troubleshooting/save-compatibility,存档兼容排查,legacy_alias_or_directory,content/developer/troubleshooting/save-compatibility.md
+https://wiki.oreki.net/wiki-not,反物质维度 MOD：本站不是什么,canonical,content/wiki-not.md
+https://wiki.oreki.net/wiki-rules,反物质维度 MOD：知识库规则,canonical,content/wiki-rules.md

@@ -1,0 +1,1886 @@
+[
+  {
+    "old_url": "https://wiki.oreki.net/",
+    "target_title": "首页",
+    "kind": "canonical",
+    "source_path": "content/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/all-entries",
+    "target_title": "全部条目",
+    "kind": "canonical",
+    "source_path": "content/all-entries.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/antimatter-dimensions",
+    "target_title": "反物质维度",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/antimatter-dimensions.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/antimatter-dimensions-core-loop",
+    "target_title": "反物质维度机制",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/antimatter-dimensions-core-loop.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/antimatter-dimensions-decisions",
+    "target_title": "增长与重置",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/antimatter-dimensions-decisions.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/architecture",
+    "target_title": "架构",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/architecture/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/architecture/android",
+    "target_title": "Android 架构",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/architecture/android.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/architecture/directory-migration",
+    "target_title": "Android 工程为什么要回到根目录",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/architecture/directory-migration.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/architecture/kotlin-runtime",
+    "target_title": "Kotlin 运行时",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/architecture/kotlin-runtime.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/architecture/parity",
+    "target_title": "双端行为一致性",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/architecture/parity.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/architecture/web",
+    "target_title": "Web 架构",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/architecture/web.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/build",
+    "target_title": "构建与交付",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/build/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/build/agp",
+    "target_title": "AGP 构建管线：从源码到 APK",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/build/agp.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/build/apk-signing",
+    "target_title": "APK 签名与升级兼容",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/build/apk-signing.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/build/artifact-provenance",
+    "target_title": "构建溯源",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/build/artifact-provenance.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/build/build-mod-retirement",
+    "target_title": "构建脚本退役",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/build/build-mod-retirement.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/build/ci-cd",
+    "target_title": "持续集成与交付",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/build/ci-cd.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/build/r8",
+    "target_title": "R8：压缩代码，更不能压缩边界",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/build/r8.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/build/signature-backfill",
+    "target_title": "DEX 签名回填",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/build/signature-backfill.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/copyright",
+    "target_title": "版权与许可",
+    "kind": "canonical",
+    "source_path": "content/copyright.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/current",
+    "target_title": "当前工程状态",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/current/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/current/known-issues",
+    "target_title": "调度器状态机",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/architecture/scheduler-state-machine.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/current/project-status",
+    "target_title": "如何阅读双端项目状态",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/current/project-status.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/current/release-status",
+    "target_title": "发布资格",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/current/release-status.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer",
+    "target_title": "开发者专区",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/",
+    "target_title": "开发者专区",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/ai-summaries",
+    "target_title": "AI Summary 索引",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/ai-summaries/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/ai-summaries/",
+    "target_title": "AI Summary 索引",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/ai-summaries/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/ai-summaries/index",
+    "target_title": "AI Summary 索引",
+    "kind": "canonical",
+    "source_path": "content/developer/ai-summaries/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture",
+    "target_title": "架构",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/architecture/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/",
+    "target_title": "架构",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/architecture/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/android",
+    "target_title": "Android 架构",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/android.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/android-gui-sync",
+    "target_title": "Android 界面同步",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/android-gui-sync.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/automation-ownership",
+    "target_title": "自动化所有权",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/automation-ownership.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/celestial-implementation",
+    "target_title": "天神判据与跨端编码",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/celestial-implementation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/derived-state-invalidation",
+    "target_title": "派生状态",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/derived-state-invalidation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/directory-migration",
+    "target_title": "Android 工程为什么要回到根目录",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/directory-migration.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/effect-model",
+    "target_title": "效果模型",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/effect-model.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/gui-stage-gates",
+    "target_title": "Android 阶段门禁与 GUI 判据",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/gui-stage-gates.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/index",
+    "target_title": "架构",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/kotlin-runtime",
+    "target_title": "Kotlin 运行时",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/kotlin-runtime.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/numeric-model",
+    "target_title": "数值模型",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/numeric-model.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/parity",
+    "target_title": "双端行为一致性",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/parity.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/save-progress-comparator",
+    "target_title": "存档进度比较",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/save-progress-comparator.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/scheduler-state-machine",
+    "target_title": "调度器状态机",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/scheduler-state-machine.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/tutorial-content-pipeline",
+    "target_title": "教程内容管线",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/tutorial-content-pipeline.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/web",
+    "target_title": "Web 架构",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/web.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/web-offline-simulation",
+    "target_title": "Web 离线进度",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/web-offline-simulation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/architecture/web-ui-reactivity",
+    "target_title": "Web 界面响应",
+    "kind": "canonical",
+    "source_path": "content/developer/architecture/web-ui-reactivity.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/build",
+    "target_title": "构建与交付",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/build/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/build/",
+    "target_title": "构建与交付",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/build/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/build/agp",
+    "target_title": "AGP 构建管线：从源码到 APK",
+    "kind": "canonical",
+    "source_path": "content/developer/build/agp.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/build/apk-signing",
+    "target_title": "APK 签名与升级兼容",
+    "kind": "canonical",
+    "source_path": "content/developer/build/apk-signing.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/build/artifact-provenance",
+    "target_title": "构建溯源",
+    "kind": "canonical",
+    "source_path": "content/developer/build/artifact-provenance.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/build/build-mod-retirement",
+    "target_title": "构建脚本退役",
+    "kind": "canonical",
+    "source_path": "content/developer/build/build-mod-retirement.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/build/ci-cd",
+    "target_title": "持续集成与交付",
+    "kind": "canonical",
+    "source_path": "content/developer/build/ci-cd.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/build/index",
+    "target_title": "构建与交付",
+    "kind": "canonical",
+    "source_path": "content/developer/build/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/build/r8",
+    "target_title": "R8：压缩代码，更不能压缩边界",
+    "kind": "canonical",
+    "source_path": "content/developer/build/r8.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/build/signature-backfill",
+    "target_title": "DEX 签名回填",
+    "kind": "canonical",
+    "source_path": "content/developer/build/signature-backfill.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/current",
+    "target_title": "当前工程状态",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/current/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/current/",
+    "target_title": "当前工程状态",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/current/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/current/index",
+    "target_title": "当前工程状态",
+    "kind": "canonical",
+    "source_path": "content/developer/current/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/current/known-issues",
+    "target_title": "调度器状态机",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/architecture/scheduler-state-machine.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/current/project-status",
+    "target_title": "如何阅读双端项目状态",
+    "kind": "canonical",
+    "source_path": "content/developer/current/project-status.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/current/release-status",
+    "target_title": "发布资格",
+    "kind": "canonical",
+    "source_path": "content/developer/current/release-status.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/editorial-guidelines",
+    "target_title": "开发者文档怎么读、怎么写",
+    "kind": "canonical",
+    "source_path": "content/developer/editorial-guidelines.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/evidence",
+    "target_title": "运行证据索引",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/evidence/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/evidence/",
+    "target_title": "运行证据索引",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/evidence/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/evidence/index",
+    "target_title": "运行证据索引",
+    "kind": "canonical",
+    "source_path": "content/developer/evidence/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/first-contribution",
+    "target_title": "第一次参与 Android 开发",
+    "kind": "canonical",
+    "source_path": "content/developer/first-contribution.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/history",
+    "target_title": "开发者专区",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/history/index",
+    "target_title": "开发者专区",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/index",
+    "target_title": "开发者专区",
+    "kind": "canonical",
+    "source_path": "content/developer/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/project-overview",
+    "target_title": "MOD 项目地图",
+    "kind": "canonical",
+    "source_path": "content/developer/project-overview.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/references",
+    "target_title": "参考资料",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/references/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/references/",
+    "target_title": "参考资料",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/references/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/references/index",
+    "target_title": "参考资料",
+    "kind": "canonical",
+    "source_path": "content/developer/references/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/references/source-index",
+    "target_title": "源码索引",
+    "kind": "canonical",
+    "source_path": "content/developer/references/source-index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/reverse-engineering",
+    "target_title": "逆向与语义映射",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/reverse-engineering/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/reverse-engineering/",
+    "target_title": "逆向与语义映射",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/reverse-engineering/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/reverse-engineering/decompilation",
+    "target_title": "反编译与源码恢复",
+    "kind": "canonical",
+    "source_path": "content/developer/reverse-engineering/decompilation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/reverse-engineering/dex-abi",
+    "target_title": "DEX 与 ABI",
+    "kind": "canonical",
+    "source_path": "content/developer/reverse-engineering/dex-abi.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/reverse-engineering/index",
+    "target_title": "逆向与语义映射",
+    "kind": "canonical",
+    "source_path": "content/developer/reverse-engineering/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/reverse-engineering/smali-recovery",
+    "target_title": "从 Smali 调用点恢复可用 API",
+    "kind": "canonical",
+    "source_path": "content/developer/reverse-engineering/smali-recovery.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/troubleshooting",
+    "target_title": "故障排查",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/troubleshooting/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/troubleshooting/",
+    "target_title": "故障排查",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/troubleshooting/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/troubleshooting/coroutine-abi",
+    "target_title": "协程 ABI 排查",
+    "kind": "canonical",
+    "source_path": "content/developer/troubleshooting/coroutine-abi.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/troubleshooting/index",
+    "target_title": "故障排查",
+    "kind": "canonical",
+    "source_path": "content/developer/troubleshooting/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/troubleshooting/save-compatibility",
+    "target_title": "存档兼容排查",
+    "kind": "canonical",
+    "source_path": "content/developer/troubleshooting/save-compatibility.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/troubleshooting/web-module-startup",
+    "target_title": "Web 启动链",
+    "kind": "canonical",
+    "source_path": "content/developer/troubleshooting/web-module-startup.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/developer/troubleshooting/web-pages-artifact-integrity",
+    "target_title": "Pages 产物校验",
+    "kind": "canonical",
+    "source_path": "content/developer/troubleshooting/web-pages-artifact-integrity.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/download-and-version",
+    "target_title": "下载与版本",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/download-and-version/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/download-and-version/android",
+    "target_title": "Android：Release、安装与升级",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/download-and-version/android.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/download-and-version/web",
+    "target_title": "Web：入口、缓存与版本识别",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/download-and-version/web.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/faq/automation-and-saves",
+    "target_title": "自动化",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/automation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/faq/platform",
+    "target_title": "玩家常见问题",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/faq/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/faq/progression",
+    "target_title": "阶段解锁",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/stage-gates.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/faq/saves-and-compatibility",
+    "target_title": "存档",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/saves.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay",
+    "target_title": "玩法机制",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/automation",
+    "target_title": "自动化",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/automation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/autosave",
+    "target_title": "存档",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/saves.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/celestial-realities",
+    "target_title": "特殊现实",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/celestial-realities.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/celestials",
+    "target_title": "天神",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/celestials.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/challenge-troubleshooting",
+    "target_title": "挑战",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/challenges.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/challenges",
+    "target_title": "挑战",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/challenges.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/eternity",
+    "target_title": "永恒",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/eternity.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/infinity",
+    "target_title": "无限",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/infinity.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/mod-changes",
+    "target_title": "原版与 MOD",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/original-vs-mod.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/original-vs-mod",
+    "target_title": "原版与 MOD",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/original-vs-mod.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/platform-differences",
+    "target_title": "Android 与 Web：版本和行为差异",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/platform-differences.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/progression-infinity-eternity",
+    "target_title": "阶段进度：从新档到天神",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/stage-progression.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/reality",
+    "target_title": "现实",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/reality.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/reality-time-studies",
+    "target_title": "时间研究",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/time-studies.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/save-compatibility",
+    "target_title": "存档",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/saves.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/saves",
+    "target_title": "存档",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/saves.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/stage-gate-troubleshooting",
+    "target_title": "阶段解锁",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/stage-gates.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/stage-gates",
+    "target_title": "阶段解锁",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/stage-gates.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/stage-progression",
+    "target_title": "阶段进度：从新档到天神",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/stage-progression.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/gameplay/time-studies",
+    "target_title": "时间研究",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/time-studies.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/getting-started",
+    "target_title": "开始游玩",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/getting-started/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/getting-started/editorial-guidelines",
+    "target_title": "开发者文档怎么读、怎么写",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/editorial-guidelines.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/getting-started/first-crunch",
+    "target_title": "首次无限",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/getting-started/first-crunch.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/getting-started/first-session",
+    "target_title": "初始阶段",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/getting-started/first-session.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/getting-started/how-to-use",
+    "target_title": "如何使用本知识库",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/how-to-use.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/getting-started/project-overview",
+    "target_title": "MOD 项目地图",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/project-overview.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/history",
+    "target_title": "开发者专区",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/how-to-use",
+    "target_title": "如何使用本知识库",
+    "kind": "canonical",
+    "source_path": "content/how-to-use.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/index",
+    "target_title": "首页",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/mods",
+    "target_title": "MOD 介绍",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/mods/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original",
+    "target_title": "原版译文",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-achievements",
+    "target_title": "原版:成就",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-achievements.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-achievements-secret-achievements",
+    "target_title": "原版:秘密成就",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-achievements-secret-achievements.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-ad-bonus",
+    "target_title": "原版:广告加成",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-ad-bonus.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-antimatter-dimensions",
+    "target_title": "原版:反物质维度（游戏机制）",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-antimatter-dimensions.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-antimatter-galaxies",
+    "target_title": "原版:反物质星系",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-antimatter-galaxies.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-automation",
+    "target_title": "原版:自动化",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-automation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-black-hole",
+    "target_title": "原版:黑洞",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-black-hole.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-break-infinity",
+    "target_title": "原版:打破无限",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-break-infinity.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-celestial-navigation",
+    "target_title": "原版:天神导航",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-celestial-navigation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-celestial-navigation-gallery",
+    "target_title": "原版:天神导航·图库",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-celestial-navigation-gallery.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-celestials",
+    "target_title": "原版:天神",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-celestials.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-challenges",
+    "target_title": "原版:挑战",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-challenges.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-charged-infinity-upgrades",
+    "target_title": "原版:充能无限升级",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-charged-infinity-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-dilation",
+    "target_title": "原版:时间膨胀",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-dilation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-dilation-upgrades",
+    "target_title": "原版:膨胀升级",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-dilation-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-dilation-upgrades-doomed",
+    "target_title": "原版:膨胀升级（被毁灭的现实）",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-dilation-upgrades-doomed.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-dimension-boosts",
+    "target_title": "原版:维度提升",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-dimension-boosts.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-dimensional-sacrifice",
+    "target_title": "原版:维度献祭",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-dimensional-sacrifice.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-dimensions",
+    "target_title": "原版:维度",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-dimensions.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-effarig",
+    "target_title": "原版:鹿颈长",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-effarig.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-effarig-quotes",
+    "target_title": "原版:鹿颈长·引语",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-effarig-quotes.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-eternity",
+    "target_title": "原版:永恒",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-eternity.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-eternity-challenges",
+    "target_title": "原版:永恒挑战",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-eternity-challenges.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-eternity-challenges-challenges",
+    "target_title": "原版:永恒挑战·挑战明细",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-eternity-challenges-challenges.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-eternity-challenges-challenges-pelle",
+    "target_title": "原版:永恒挑战明细",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-eternity-challenges-challenges-pelle.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-eternity-milestones",
+    "target_title": "原版:永恒里程碑",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-eternity-milestones.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-eternity-upgrades",
+    "target_title": "原版:永恒升级",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-eternity-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-glyph-alchemy",
+    "target_title": "原版:符文炼金",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-glyph-alchemy.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-imaginary-upgrades",
+    "target_title": "原版:虚幻升级",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-imaginary-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-infinity",
+    "target_title": "原版:无限",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-infinity.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-infinity-challenges",
+    "target_title": "原版:无限挑战",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-infinity-challenges.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-infinity-dimensions",
+    "target_title": "原版:无限维度",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-infinity-dimensions.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-infinity-upgrades",
+    "target_title": "原版:无限升级",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-infinity-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-infinity-upgrades-upgrades",
+    "target_title": "原版:无限升级（升级表）",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-infinity-upgrades-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-laitela",
+    "target_title": "原版:莱特拉",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-laitela.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-laitela-quotes",
+    "target_title": "原版:莱特拉·引语",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-laitela-quotes.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-mods",
+    "target_title": "原版:Mod 一览",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-mods.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-nameless-ones",
+    "target_title": "原版:无名氏",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-nameless-ones.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-nameless-ones-quotes",
+    "target_title": "原版:无名氏·引语",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-nameless-ones-quotes.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-normal-challenges",
+    "target_title": "原版:普通挑战",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-normal-challenges.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-notations",
+    "target_title": "原版:记数法",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-notations.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-pelle",
+    "target_title": "原版:佩勒",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-pelle.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-pelle-upgrades",
+    "target_title": "原版:佩勒升级",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-pelle-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-perks",
+    "target_title": "原版:复兴",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-perks.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-prestige",
+    "target_title": "原版:重置成长（威望）",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-prestige.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-ra",
+    "target_title": "原版:太阳神",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-ra.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-ra-quotes",
+    "target_title": "原版:太阳神·引语",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-ra-quotes.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-reality",
+    "target_title": "原版:现实",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-reality.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-reality-upgrades",
+    "target_title": "原版:现实升级",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-reality-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-replicanti",
+    "target_title": "原版:复制器",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-replicanti.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-save-bank",
+    "target_title": "原版:存档库",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-save-bank.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-shortcuts",
+    "target_title": "原版:快捷键",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-shortcuts.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-teresa",
+    "target_title": "原版:特蕾莎",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-teresa.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-terminology",
+    "target_title": "原版:术语（佩勒用词）",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-terminology.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-tickspeed",
+    "target_title": "原版:计数频率",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-tickspeed.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-tickspeed-galaxy-breakdown-doomed",
+    "target_title": "原版:计数频率明细",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-tickspeed-galaxy-breakdown-doomed.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-time-dimensions",
+    "target_title": "原版:时间维度",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-time-dimensions.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-time-studies",
+    "target_title": "原版:时间研究",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-time-studies.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-v",
+    "target_title": "原版:薇",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-v.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/original/ow-v-quotes",
+    "target_title": "原版:薇·引语",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/ow-v-quotes.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player",
+    "target_title": "玩家专区",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/",
+    "target_title": "玩家专区",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/antimatter-dimensions",
+    "target_title": "反物质维度",
+    "kind": "canonical",
+    "source_path": "content/player/antimatter-dimensions.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/antimatter-dimensions-core-loop",
+    "target_title": "反物质维度机制",
+    "kind": "canonical",
+    "source_path": "content/player/antimatter-dimensions-core-loop.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/antimatter-dimensions-decisions",
+    "target_title": "增长与重置",
+    "kind": "canonical",
+    "source_path": "content/player/antimatter-dimensions-decisions.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/download-and-version",
+    "target_title": "下载与版本",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/download-and-version/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/download-and-version/",
+    "target_title": "下载与版本",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/download-and-version/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/download-and-version/android",
+    "target_title": "Android：Release、安装与升级",
+    "kind": "canonical",
+    "source_path": "content/player/download-and-version/android.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/download-and-version/index",
+    "target_title": "下载与版本",
+    "kind": "canonical",
+    "source_path": "content/player/download-and-version/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/download-and-version/web",
+    "target_title": "Web：入口、缓存与版本识别",
+    "kind": "canonical",
+    "source_path": "content/player/download-and-version/web.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/faq",
+    "target_title": "玩家常见问题",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/faq/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/faq/",
+    "target_title": "玩家常见问题",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/faq/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/faq/automation-and-saves",
+    "target_title": "自动化",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/automation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/faq/automation-and-unlocks",
+    "target_title": "自动化",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/automation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/faq/index",
+    "target_title": "玩家常见问题",
+    "kind": "canonical",
+    "source_path": "content/player/faq/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/faq/platform-and-version",
+    "target_title": "玩家常见问题",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/faq/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/faq/progression",
+    "target_title": "阶段解锁",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/stage-gates.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/faq/saves-and-compatibility",
+    "target_title": "存档",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/saves.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay",
+    "target_title": "玩法机制",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/",
+    "target_title": "玩法机制",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/automation",
+    "target_title": "自动化",
+    "kind": "canonical",
+    "source_path": "content/player/gameplay/automation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/autosave",
+    "target_title": "存档",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/saves.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/celestial-realities",
+    "target_title": "特殊现实",
+    "kind": "canonical",
+    "source_path": "content/player/gameplay/celestial-realities.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/celestials",
+    "target_title": "天神",
+    "kind": "canonical",
+    "source_path": "content/player/gameplay/celestials.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/challenge-troubleshooting",
+    "target_title": "挑战",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/challenges.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/challenges",
+    "target_title": "挑战",
+    "kind": "canonical",
+    "source_path": "content/player/gameplay/challenges.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/eternity",
+    "target_title": "永恒",
+    "kind": "canonical",
+    "source_path": "content/player/gameplay/eternity.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/index",
+    "target_title": "玩法机制",
+    "kind": "canonical",
+    "source_path": "content/player/gameplay/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/infinity",
+    "target_title": "无限",
+    "kind": "canonical",
+    "source_path": "content/player/gameplay/infinity.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/mod-changes",
+    "target_title": "原版与 MOD",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/original-vs-mod.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/original-vs-mod",
+    "target_title": "原版与 MOD",
+    "kind": "canonical",
+    "source_path": "content/player/gameplay/original-vs-mod.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/platform-differences",
+    "target_title": "Android 与 Web：版本和行为差异",
+    "kind": "canonical",
+    "source_path": "content/player/gameplay/platform-differences.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/progression-infinity-eternity",
+    "target_title": "阶段进度：从新档到天神",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/stage-progression.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/reality",
+    "target_title": "现实",
+    "kind": "canonical",
+    "source_path": "content/player/gameplay/reality.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/reality-time-studies",
+    "target_title": "时间研究",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/time-studies.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/save-compatibility",
+    "target_title": "存档",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/gameplay/saves.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/saves",
+    "target_title": "存档",
+    "kind": "canonical",
+    "source_path": "content/player/gameplay/saves.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/stage-gates",
+    "target_title": "阶段解锁",
+    "kind": "canonical",
+    "source_path": "content/player/gameplay/stage-gates.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/stage-progression",
+    "target_title": "阶段进度：从新档到天神",
+    "kind": "canonical",
+    "source_path": "content/player/gameplay/stage-progression.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/gameplay/time-studies",
+    "target_title": "时间研究",
+    "kind": "canonical",
+    "source_path": "content/player/gameplay/time-studies.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/getting-started",
+    "target_title": "开始游玩",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/getting-started/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/getting-started/",
+    "target_title": "开始游玩",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/getting-started/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/getting-started/first-crunch",
+    "target_title": "首次无限",
+    "kind": "canonical",
+    "source_path": "content/player/getting-started/first-crunch.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/getting-started/first-session",
+    "target_title": "初始阶段",
+    "kind": "canonical",
+    "source_path": "content/player/getting-started/first-session.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/getting-started/index",
+    "target_title": "开始游玩",
+    "kind": "canonical",
+    "source_path": "content/player/getting-started/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/index",
+    "target_title": "玩家专区",
+    "kind": "canonical",
+    "source_path": "content/player/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/mods",
+    "target_title": "MOD 介绍",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/mods/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/mods/",
+    "target_title": "MOD 介绍",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/mods/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/mods/index",
+    "target_title": "MOD 介绍",
+    "kind": "canonical",
+    "source_path": "content/player/mods/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original",
+    "target_title": "原版译文",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/",
+    "target_title": "原版译文",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/original/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/index",
+    "target_title": "原版译文",
+    "kind": "canonical",
+    "source_path": "content/player/original/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-achievements",
+    "target_title": "原版:成就",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-achievements.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-achievements-secret-achievements",
+    "target_title": "原版:秘密成就",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-achievements-secret-achievements.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-ad-bonus",
+    "target_title": "原版:广告加成",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-ad-bonus.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-antimatter-dimensions",
+    "target_title": "原版:反物质维度（游戏机制）",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-antimatter-dimensions.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-antimatter-galaxies",
+    "target_title": "原版:反物质星系",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-antimatter-galaxies.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-automation",
+    "target_title": "原版:自动化",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-automation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-black-hole",
+    "target_title": "原版:黑洞",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-black-hole.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-break-infinity",
+    "target_title": "原版:打破无限",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-break-infinity.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-celestial-navigation",
+    "target_title": "原版:天神导航",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-celestial-navigation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-celestial-navigation-gallery",
+    "target_title": "原版:天神导航·图库",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-celestial-navigation-gallery.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-celestials",
+    "target_title": "原版:天神",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-celestials.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-challenges",
+    "target_title": "原版:挑战",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-challenges.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-charged-infinity-upgrades",
+    "target_title": "原版:充能无限升级",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-charged-infinity-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-dilation",
+    "target_title": "原版:时间膨胀",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-dilation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-dilation-upgrades",
+    "target_title": "原版:膨胀升级",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-dilation-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-dilation-upgrades-doomed",
+    "target_title": "原版:膨胀升级（被毁灭的现实）",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-dilation-upgrades-doomed.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-dimension-boosts",
+    "target_title": "原版:维度提升",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-dimension-boosts.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-dimensional-sacrifice",
+    "target_title": "原版:维度献祭",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-dimensional-sacrifice.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-dimensions",
+    "target_title": "原版:维度",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-dimensions.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-effarig",
+    "target_title": "原版:鹿颈长",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-effarig.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-effarig-quotes",
+    "target_title": "原版:鹿颈长·引语",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-effarig-quotes.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-eternity",
+    "target_title": "原版:永恒",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-eternity.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-eternity-challenges",
+    "target_title": "原版:永恒挑战",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-eternity-challenges.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-eternity-challenges-challenges",
+    "target_title": "原版:永恒挑战·挑战明细",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-eternity-challenges-challenges.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-eternity-challenges-challenges-pelle",
+    "target_title": "原版:永恒挑战明细",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-eternity-challenges-challenges-pelle.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-eternity-milestones",
+    "target_title": "原版:永恒里程碑",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-eternity-milestones.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-eternity-upgrades",
+    "target_title": "原版:永恒升级",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-eternity-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-glyph-alchemy",
+    "target_title": "原版:符文炼金",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-glyph-alchemy.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-imaginary-upgrades",
+    "target_title": "原版:虚幻升级",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-imaginary-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-infinity",
+    "target_title": "原版:无限",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-infinity.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-infinity-challenges",
+    "target_title": "原版:无限挑战",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-infinity-challenges.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-infinity-dimensions",
+    "target_title": "原版:无限维度",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-infinity-dimensions.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-infinity-upgrades",
+    "target_title": "原版:无限升级",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-infinity-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-infinity-upgrades-upgrades",
+    "target_title": "原版:无限升级（升级表）",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-infinity-upgrades-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-laitela",
+    "target_title": "原版:莱特拉",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-laitela.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-laitela-quotes",
+    "target_title": "原版:莱特拉·引语",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-laitela-quotes.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-mods",
+    "target_title": "原版:Mod 一览",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-mods.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-nameless-ones",
+    "target_title": "原版:无名氏",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-nameless-ones.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-nameless-ones-quotes",
+    "target_title": "原版:无名氏·引语",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-nameless-ones-quotes.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-normal-challenges",
+    "target_title": "原版:普通挑战",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-normal-challenges.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-notations",
+    "target_title": "原版:记数法",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-notations.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-pelle",
+    "target_title": "原版:佩勒",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-pelle.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-pelle-upgrades",
+    "target_title": "原版:佩勒升级",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-pelle-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-perks",
+    "target_title": "原版:复兴",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-perks.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-prestige",
+    "target_title": "原版:重置成长（威望）",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-prestige.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-ra",
+    "target_title": "原版:太阳神",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-ra.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-ra-quotes",
+    "target_title": "原版:太阳神·引语",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-ra-quotes.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-reality",
+    "target_title": "原版:现实",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-reality.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-reality-upgrades",
+    "target_title": "原版:现实升级",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-reality-upgrades.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-replicanti",
+    "target_title": "原版:复制器",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-replicanti.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-save-bank",
+    "target_title": "原版:存档库",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-save-bank.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-shortcuts",
+    "target_title": "原版:快捷键",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-shortcuts.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-teresa",
+    "target_title": "原版:特蕾莎",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-teresa.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-terminology",
+    "target_title": "原版:术语（佩勒用词）",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-terminology.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-tickspeed",
+    "target_title": "原版:计数频率",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-tickspeed.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-tickspeed-galaxy-breakdown-doomed",
+    "target_title": "原版:计数频率明细",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-tickspeed-galaxy-breakdown-doomed.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-time-dimensions",
+    "target_title": "原版:时间维度",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-time-dimensions.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-time-studies",
+    "target_title": "原版:时间研究",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-time-studies.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-v",
+    "target_title": "原版:薇",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-v.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/original/ow-v-quotes",
+    "target_title": "原版:薇·引语",
+    "kind": "canonical",
+    "source_path": "content/player/original/ow-v-quotes.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/player/terminology",
+    "target_title": "玩家术语表",
+    "kind": "canonical",
+    "source_path": "content/player/terminology.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/references",
+    "target_title": "参考资料",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/references/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/references/source-index",
+    "target_title": "源码索引",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/references/source-index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/references/terminology",
+    "target_title": "玩家术语表",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/player/terminology.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/reverse-engineering",
+    "target_title": "逆向与语义映射",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/reverse-engineering/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/reverse-engineering/decompilation",
+    "target_title": "反编译与源码恢复",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/reverse-engineering/decompilation.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/reverse-engineering/dex-abi",
+    "target_title": "DEX 与 ABI",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/reverse-engineering/dex-abi.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/troubleshooting",
+    "target_title": "故障排查",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/troubleshooting/index.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/troubleshooting/coroutine-abi",
+    "target_title": "协程 ABI 排查",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/troubleshooting/coroutine-abi.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/troubleshooting/save-compatibility",
+    "target_title": "存档兼容排查",
+    "kind": "legacy_alias_or_directory",
+    "source_path": "content/developer/troubleshooting/save-compatibility.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/wiki-not",
+    "target_title": "反物质维度 MOD：本站不是什么",
+    "kind": "canonical",
+    "source_path": "content/wiki-not.md"
+  },
+  {
+    "old_url": "https://wiki.oreki.net/wiki-rules",
+    "target_title": "反物质维度 MOD：知识库规则",
+    "kind": "canonical",
+    "source_path": "content/wiki-rules.md"
+  }
+]

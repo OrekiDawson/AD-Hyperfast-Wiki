@@ -1,0 +1,3942 @@
+{
+  "source_sha": "12b707fc1262a4404ffbefaf383989916a915f8a",
+  "old_origin": "https://wiki.oreki.net",
+  "pages": [
+    {
+      "path": "content/all-entries.md",
+      "slug": "all-entries",
+      "old_url": "https://wiki.oreki.net/all-entries",
+      "title": "全部条目",
+      "source_title": "全部条目",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "b9e2f9d23265231350a235ca5db811cfaf56895eb2fe54fbfe0041cdb2229bd6",
+      "tags": [
+        "导航",
+        "索引"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/all-entries.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/copyright.md",
+      "slug": "copyright",
+      "old_url": "https://wiki.oreki.net/copyright",
+      "title": "版权与许可",
+      "source_title": "版权与许可",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "d2ab369e46302920603c2d063a6c9ff2b5c6f7d7e42b4feee7dff888b378f5ba",
+      "tags": [
+        "版权",
+        "许可",
+        "站务"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/copyright.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/ai-summaries/index.md",
+      "slug": "developer/ai-summaries/index",
+      "old_url": "https://wiki.oreki.net/developer/ai-summaries/index",
+      "title": "AI Summary 索引",
+      "source_title": "AI Summary 索引",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "9969f05f616cc7e1d2e6fe909423f3a6c5e90862b5bc826a0de8f601be8bb807",
+      "tags": [
+        "AI摘要",
+        "开发者",
+        "导航"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/developer/ai-summaries",
+        "https://wiki.oreki.net/developer/ai-summaries/"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/ai-summaries/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/android-gui-sync.md",
+      "slug": "developer/architecture/android-gui-sync",
+      "old_url": "https://wiki.oreki.net/developer/architecture/android-gui-sync",
+      "title": "Android 界面同步",
+      "source_title": "Android 界面同步",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "dfd368e0f3b8637f2e523338febe0291174709151dfa49b519e8a43a05747a82",
+      "tags": [
+        "Android",
+        "GUI",
+        "架构",
+        "故障排查"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/android-gui-sync.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/android.md",
+      "slug": "developer/architecture/android",
+      "old_url": "https://wiki.oreki.net/developer/architecture/android",
+      "title": "Android 架构",
+      "source_title": "Android 架构",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "70282a024a0795deb0f778cff511e9d5cb6bc637e43578bd121e88f95e9d2cc2",
+      "tags": [
+        "开发者",
+        "Android",
+        "架构"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/architecture/android"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/android.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/automation-ownership.md",
+      "slug": "developer/architecture/automation-ownership",
+      "old_url": "https://wiki.oreki.net/developer/architecture/automation-ownership",
+      "title": "自动化所有权",
+      "source_title": "自动化所有权",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "d9148f236b8b1db5ebf33e997f0889bbf6a54cd108b17bbb1aa5bc517068cca6",
+      "tags": [
+        "架构",
+        "自动化",
+        "Android",
+        "排障"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/automation-ownership.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/celestial-implementation.md",
+      "slug": "developer/architecture/celestial-implementation",
+      "old_url": "https://wiki.oreki.net/developer/architecture/celestial-implementation",
+      "title": "天神判据与跨端编码",
+      "source_title": "天神判据与跨端编码",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "4101027c74a8f554602228965b6a13478dcade5acbd2cf5d37c8e40a2329fd26",
+      "tags": [
+        "天神",
+        "Android",
+        "Web",
+        "源码"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/celestial-implementation.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/derived-state-invalidation.md",
+      "slug": "developer/architecture/derived-state-invalidation",
+      "old_url": "https://wiki.oreki.net/developer/architecture/derived-state-invalidation",
+      "title": "派生状态",
+      "source_title": "派生状态",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "6b32a1cccd09e3ac18add924597b3794e71690074a3fc6cfc07d26c9a7a9b421",
+      "tags": [
+        "开发者",
+        "架构",
+        "Web",
+        "缓存"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/derived-state-invalidation.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/directory-migration.md",
+      "slug": "developer/architecture/directory-migration",
+      "old_url": "https://wiki.oreki.net/developer/architecture/directory-migration",
+      "title": "Android 工程为什么要回到根目录",
+      "source_title": "Android 工程为什么要回到根目录",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "6dc90b53770b8c84d653d12ba28926669ba1009fac67ef9c667c75b03b6980ca",
+      "tags": [
+        "Android",
+        "AGP",
+        "工程结构"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/architecture/directory-migration"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/directory-migration.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/effect-model.md",
+      "slug": "developer/architecture/effect-model",
+      "old_url": "https://wiki.oreki.net/developer/architecture/effect-model",
+      "title": "效果模型",
+      "source_title": "效果模型",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "8ca203d276e43b76667ed45c939ef23b7a09dcedf1dc37936eaa58cec4236d94",
+      "tags": [
+        "开发者",
+        "架构",
+        "Web",
+        "游戏机制"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/effect-model.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/gui-stage-gates.md",
+      "slug": "developer/architecture/gui-stage-gates",
+      "old_url": "https://wiki.oreki.net/developer/architecture/gui-stage-gates",
+      "title": "Android 阶段门禁与 GUI 判据",
+      "source_title": "Android 阶段门禁与 GUI 判据",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "4500e05496fe6d6003b23b1467316f4df8efdb0458ec99a80da7730d5512705e",
+      "tags": [
+        "Android",
+        "门禁",
+        "GUI",
+        "故障排查"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/gui-stage-gates.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/index.md",
+      "slug": "developer/architecture/index",
+      "old_url": "https://wiki.oreki.net/developer/architecture/index",
+      "title": "架构",
+      "source_title": "架构",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "fe194b5a470e5b7b25f9c00eb5eb6333152366a72171647bfcaea736ca608a7a",
+      "tags": [
+        "架构",
+        "导航"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/architecture",
+        "https://wiki.oreki.net/developer/architecture",
+        "https://wiki.oreki.net/developer/architecture/"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/kotlin-runtime.md",
+      "slug": "developer/architecture/kotlin-runtime",
+      "old_url": "https://wiki.oreki.net/developer/architecture/kotlin-runtime",
+      "title": "Kotlin 运行时",
+      "source_title": "Kotlin 运行时",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "f88da5df5b818c1439fc06b6ada3317b348d26173284669227bd827109c37bdc",
+      "tags": [
+        "开发者",
+        "Android",
+        "Kotlin",
+        "ABI"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/architecture/kotlin-runtime"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/kotlin-runtime.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/numeric-model.md",
+      "slug": "developer/architecture/numeric-model",
+      "old_url": "https://wiki.oreki.net/developer/architecture/numeric-model",
+      "title": "数值模型",
+      "source_title": "数值模型",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "ce0069f8cc7d910d0418f791a14a15c15d3b5d762eba3a211742e2b35239f0b6",
+      "tags": [
+        "架构",
+        "数值计算",
+        "Android",
+        "Web"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/numeric-model.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/parity.md",
+      "slug": "developer/architecture/parity",
+      "old_url": "https://wiki.oreki.net/developer/architecture/parity",
+      "title": "双端行为一致性",
+      "source_title": "双端行为一致性",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "78bd08a554fc383a3433e1e3ad888684c38f2e40b65f10b9d79eb195fbd2b2e8",
+      "tags": [
+        "Android",
+        "Web",
+        "一致性"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/architecture/parity"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/parity.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/save-progress-comparator.md",
+      "slug": "developer/architecture/save-progress-comparator",
+      "old_url": "https://wiki.oreki.net/developer/architecture/save-progress-comparator",
+      "title": "存档进度比较",
+      "source_title": "存档进度比较",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "131c637521678ae19af5fdb9f3127aefe3e95857e4478372434f50f76fb6554b",
+      "tags": [
+        "Web",
+        "存档",
+        "算法",
+        "数据一致性",
+        "故障排查"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/save-progress-comparator.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/scheduler-state-machine.md",
+      "slug": "developer/architecture/scheduler-state-machine",
+      "old_url": "https://wiki.oreki.net/developer/architecture/scheduler-state-machine",
+      "title": "调度器状态机",
+      "source_title": "调度器状态机",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "891f320cee6bc7b700320157cda9d82397068e06013556d8615ec876f0297635",
+      "tags": [
+        "架构",
+        "自动化",
+        "状态机",
+        "故障排查"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/current/known-issues",
+        "https://wiki.oreki.net/developer/current/known-issues"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/scheduler-state-machine.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/tutorial-content-pipeline.md",
+      "slug": "developer/architecture/tutorial-content-pipeline",
+      "old_url": "https://wiki.oreki.net/developer/architecture/tutorial-content-pipeline",
+      "title": "教程内容管线",
+      "source_title": "教程内容管线",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "a263172c80abd0317de3d76093c5b8bc9d69d397567cbe1506aa5f2ff05dded7",
+      "tags": [
+        "架构",
+        "Web",
+        "Android",
+        "内容管线",
+        "数据契约"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/tutorial-content-pipeline.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/web-offline-simulation.md",
+      "slug": "developer/architecture/web-offline-simulation",
+      "old_url": "https://wiki.oreki.net/developer/architecture/web-offline-simulation",
+      "title": "Web 离线进度",
+      "source_title": "Web 离线进度",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "a546eb7817bada4c29db9a4e9270505003f79a5a46a0c7b5cd2e7c47a31fdbad",
+      "tags": [
+        "Web",
+        "架构",
+        "离线进度",
+        "故障排查"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/web-offline-simulation.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/web-ui-reactivity.md",
+      "slug": "developer/architecture/web-ui-reactivity",
+      "old_url": "https://wiki.oreki.net/developer/architecture/web-ui-reactivity",
+      "title": "Web 界面响应",
+      "source_title": "Web 界面响应",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "357adc2f2f437e9aec86ac2b1c3fb2dff0368546beb086b9d642cfa7f27fcf0c",
+      "tags": [
+        "Web",
+        "架构",
+        "Vue",
+        "GUI",
+        "故障排查"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/web-ui-reactivity.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/architecture/web.md",
+      "slug": "developer/architecture/web",
+      "old_url": "https://wiki.oreki.net/developer/architecture/web",
+      "title": "Web 架构",
+      "source_title": "Web 架构",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "634e70cdbf7d4c7ce292dc33d139ebb8b94a98b6152467ca03d196437c355597",
+      "tags": [
+        "Web",
+        "架构"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/architecture/web"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/architecture/web.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/build/agp.md",
+      "slug": "developer/build/agp",
+      "old_url": "https://wiki.oreki.net/developer/build/agp",
+      "title": "AGP 构建管线：从源码到 APK",
+      "source_title": "AGP 构建管线：从源码到 APK",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "bb0343ce873c82ef49e57742faf4869cc06d1d12c5eef0d2c87591ba190bf5c9",
+      "tags": [
+        "开发者",
+        "Android",
+        "AGP",
+        "构建"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/build/agp"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/build/agp.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/build/apk-signing.md",
+      "slug": "developer/build/apk-signing",
+      "old_url": "https://wiki.oreki.net/developer/build/apk-signing",
+      "title": "APK 签名与升级兼容",
+      "source_title": "APK 签名与升级兼容",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "9f3ecc67ea624d759dee435adb3a4e5ff9b55d11fd5d3543d97a560ec3a99bf4",
+      "tags": [
+        "构建",
+        "签名",
+        "发布"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/build/apk-signing"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/build/apk-signing.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/build/artifact-provenance.md",
+      "slug": "developer/build/artifact-provenance",
+      "old_url": "https://wiki.oreki.net/developer/build/artifact-provenance",
+      "title": "构建溯源",
+      "source_title": "构建溯源",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "73b194f6b776376546e085252fb37cefd99f638dfec995e4622abf799415c3eb",
+      "tags": [
+        "构建",
+        "发布",
+        "排查"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/build/artifact-provenance"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/build/artifact-provenance.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/build/build-mod-retirement.md",
+      "slug": "developer/build/build-mod-retirement",
+      "old_url": "https://wiki.oreki.net/developer/build/build-mod-retirement",
+      "title": "构建脚本退役",
+      "source_title": "构建脚本退役",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "d9cfa69bf6f7ba078d1410f39f14435cb456729bff4692b55a6e6c2604cf4610",
+      "tags": [
+        "构建",
+        "AGP",
+        "源码接管"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/build/build-mod-retirement"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/build/build-mod-retirement.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/build/ci-cd.md",
+      "slug": "developer/build/ci-cd",
+      "old_url": "https://wiki.oreki.net/developer/build/ci-cd",
+      "title": "持续集成与交付",
+      "source_title": "持续集成与交付",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "0f456f92c0f1272011960d0a97c2025dd1999e7400c68d9d186dfa7e0f02eb25",
+      "tags": [
+        "CI",
+        "发布",
+        "构建"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/build/ci-cd"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/build/ci-cd.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/build/index.md",
+      "slug": "developer/build/index",
+      "old_url": "https://wiki.oreki.net/developer/build/index",
+      "title": "构建与交付",
+      "source_title": "构建与交付",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "06655620a857edc06a5facb366ff2adad8631c8ae204c56bfcc3b8f308cf32f1",
+      "tags": [
+        "构建",
+        "导航"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/build",
+        "https://wiki.oreki.net/developer/build",
+        "https://wiki.oreki.net/developer/build/"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/build/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/build/r8.md",
+      "slug": "developer/build/r8",
+      "old_url": "https://wiki.oreki.net/developer/build/r8",
+      "title": "R8：压缩代码，更不能压缩边界",
+      "source_title": "R8：压缩代码，更不能压缩边界",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "76b1ea59c38ab340444bffbe9404e83107e2de62d2f411a5037d9a3eaa65120b",
+      "tags": [
+        "开发者",
+        "构建",
+        "R8",
+        "DEX"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/build/r8"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/build/r8.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/build/signature-backfill.md",
+      "slug": "developer/build/signature-backfill",
+      "old_url": "https://wiki.oreki.net/developer/build/signature-backfill",
+      "title": "DEX 签名回填",
+      "source_title": "DEX 签名回填",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "091e2466081e4386a7fd26d463468927164c77f6720c54c453b1a5570f335b15",
+      "tags": [
+        "DEX",
+        "Gson",
+        "存档",
+        "ABI"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/build/signature-backfill"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/build/signature-backfill.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/current/index.md",
+      "slug": "developer/current/index",
+      "old_url": "https://wiki.oreki.net/developer/current/index",
+      "title": "当前工程状态",
+      "source_title": "当前工程状态",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "2af1e4fdc9f1a2676302256b043627917d7dd982718419959870be49d10b5d8b",
+      "tags": [
+        "状态",
+        "参考",
+        "发布"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/current",
+        "https://wiki.oreki.net/developer/current",
+        "https://wiki.oreki.net/developer/current/"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/current/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/current/project-status.md",
+      "slug": "developer/current/project-status",
+      "old_url": "https://wiki.oreki.net/developer/current/project-status",
+      "title": "如何阅读双端项目状态",
+      "source_title": "如何阅读双端项目状态",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "cdd28431fb4e786dc411f27fa2aa7afb98224f8e4ebfafbbd9724b6821a24fcf",
+      "tags": [
+        "工程决策",
+        "状态判断",
+        "Android",
+        "Web"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/current/project-status"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/current/project-status.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/current/release-status.md",
+      "slug": "developer/current/release-status",
+      "old_url": "https://wiki.oreki.net/developer/current/release-status",
+      "title": "发布资格",
+      "source_title": "发布资格",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "cf40eacaab3ccba4f1a130b6924640abc420be02180f49cae00b260a1e0b19da",
+      "tags": [
+        "发布",
+        "Android",
+        "版本管理"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/current/release-status"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/current/release-status.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/editorial-guidelines.md",
+      "slug": "developer/editorial-guidelines",
+      "old_url": "https://wiki.oreki.net/developer/editorial-guidelines",
+      "title": "开发者文档怎么读、怎么写",
+      "source_title": "开发者文档怎么读、怎么写",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "1611d8bbf1f203abfeed1a29ec9e0532901fe7638456cd6901347aba2c55db9d",
+      "tags": [
+        "开发者",
+        "编写规范",
+        "方法"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/getting-started/editorial-guidelines"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/editorial-guidelines.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/evidence/index.md",
+      "slug": "developer/evidence/index",
+      "old_url": "https://wiki.oreki.net/developer/evidence/index",
+      "title": "运行证据索引",
+      "source_title": "运行证据索引",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "76e19dd8b1d1c8a3d8ac8afc4b635bdc7e51a82d9aa60b47517bc8aee658e04a",
+      "tags": [
+        "证据",
+        "验收",
+        "排障",
+        "开发者"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/developer/evidence",
+        "https://wiki.oreki.net/developer/evidence/"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/evidence/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/first-contribution.md",
+      "slug": "developer/first-contribution",
+      "old_url": "https://wiki.oreki.net/developer/first-contribution",
+      "title": "第一次参与 Android 开发",
+      "source_title": "第一次参与 Android 开发",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "b9b2c789e4a2063c3757bedc74adbf352c47477e92ba87bb6157592d30e60c20",
+      "tags": [
+        "开发入门",
+        "Android",
+        "AGP",
+        "Git"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/first-contribution.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/index.md",
+      "slug": "developer/index",
+      "old_url": "https://wiki.oreki.net/developer/index",
+      "title": "开发者专区",
+      "source_title": "开发者专区",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "6e5b5d336097ba2468de90180ea0a651dc9f9cf6aef066113aaaa7a12a0a7e95",
+      "tags": [
+        "开发者",
+        "导航"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/developer",
+        "https://wiki.oreki.net/developer/",
+        "https://wiki.oreki.net/developer/history",
+        "https://wiki.oreki.net/developer/history/index",
+        "https://wiki.oreki.net/history"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/project-overview.md",
+      "slug": "developer/project-overview",
+      "old_url": "https://wiki.oreki.net/developer/project-overview",
+      "title": "MOD 项目地图",
+      "source_title": "MOD 项目地图",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "0f45a7472c13be5ed989f953e5f1316a678e57a4855ed224106887dc7e215d83",
+      "tags": [
+        "开发入门",
+        "Android",
+        "Web",
+        "架构"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/getting-started/project-overview"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/project-overview.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/references/index.md",
+      "slug": "developer/references/index",
+      "old_url": "https://wiki.oreki.net/developer/references/index",
+      "title": "参考资料",
+      "source_title": "参考资料",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "54f359913d21cc42f5de02d3b88a44bf661efcac889b42000b44a17f48d461e0",
+      "tags": [
+        "开发者",
+        "参考",
+        "导航"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/developer/references",
+        "https://wiki.oreki.net/developer/references/",
+        "https://wiki.oreki.net/references"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/references/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/references/source-index.md",
+      "slug": "developer/references/source-index",
+      "old_url": "https://wiki.oreki.net/developer/references/source-index",
+      "title": "源码索引",
+      "source_title": "源码索引",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "78dbdfa796dbbbf37b7248fb8222591e246129f4fae91051ad9f4922956e925d",
+      "tags": [
+        "开发者",
+        "参考",
+        "源码"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/references/source-index"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/references/source-index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/reverse-engineering/decompilation.md",
+      "slug": "developer/reverse-engineering/decompilation",
+      "old_url": "https://wiki.oreki.net/developer/reverse-engineering/decompilation",
+      "title": "反编译与源码恢复",
+      "source_title": "反编译与源码恢复",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "d78503e6796027be42933c088c6dfabf7f7ce9f6072a2ef3d3091dd05a824409",
+      "tags": [
+        "开发者",
+        "逆向",
+        "DEX",
+        "Smali",
+        "Kotlin"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/reverse-engineering/decompilation"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/reverse-engineering/decompilation.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/reverse-engineering/dex-abi.md",
+      "slug": "developer/reverse-engineering/dex-abi",
+      "old_url": "https://wiki.oreki.net/developer/reverse-engineering/dex-abi",
+      "title": "DEX 与 ABI",
+      "source_title": "DEX 与 ABI",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "801ba2d315155a679c8824d004ee20b4a1f0a2820c037b94739e83cd3c0b62c6",
+      "tags": [
+        "逆向",
+        "DEX",
+        "Smali",
+        "ABI",
+        "Kotlin"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/reverse-engineering/dex-abi"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/reverse-engineering/dex-abi.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/reverse-engineering/index.md",
+      "slug": "developer/reverse-engineering/index",
+      "old_url": "https://wiki.oreki.net/developer/reverse-engineering/index",
+      "title": "逆向与语义映射",
+      "source_title": "逆向与语义映射",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "a4038c6470daea8bfc86f639d69bcd4b9d8f3219fb532bc36389d81be4465330",
+      "tags": [
+        "开发者",
+        "逆向",
+        "DEX",
+        "ABI"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/developer/reverse-engineering",
+        "https://wiki.oreki.net/developer/reverse-engineering/",
+        "https://wiki.oreki.net/reverse-engineering"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/reverse-engineering/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/reverse-engineering/smali-recovery.md",
+      "slug": "developer/reverse-engineering/smali-recovery",
+      "old_url": "https://wiki.oreki.net/developer/reverse-engineering/smali-recovery",
+      "title": "从 Smali 调用点恢复可用 API",
+      "source_title": "从 Smali 调用点恢复可用 API",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "9d5cf157206d603b06eb26c6d2325539785964fd6766054ecd745a99feb604eb",
+      "tags": [
+        "逆向",
+        "Smali",
+        "DEX",
+        "ABI"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/reverse-engineering/smali-recovery.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/troubleshooting/coroutine-abi.md",
+      "slug": "developer/troubleshooting/coroutine-abi",
+      "old_url": "https://wiki.oreki.net/developer/troubleshooting/coroutine-abi",
+      "title": "协程 ABI 排查",
+      "source_title": "协程 ABI 排查",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "1fe6323a303b18a0f71624361a188980e7b66c6bb51c7c53ff27802d83186a5f",
+      "tags": [
+        "排查",
+        "Kotlin",
+        "ABI",
+        "Smali"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/troubleshooting/coroutine-abi"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/troubleshooting/coroutine-abi.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/troubleshooting/index.md",
+      "slug": "developer/troubleshooting/index",
+      "old_url": "https://wiki.oreki.net/developer/troubleshooting/index",
+      "title": "故障排查",
+      "source_title": "故障排查",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "1dc35b336e88d55192cf5bbb318a7d354a4a7845d9b2055f8e2ec24372f62458",
+      "tags": [
+        "排查",
+        "Android",
+        "Web"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/developer/troubleshooting",
+        "https://wiki.oreki.net/developer/troubleshooting/",
+        "https://wiki.oreki.net/troubleshooting"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/troubleshooting/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/troubleshooting/save-compatibility.md",
+      "slug": "developer/troubleshooting/save-compatibility",
+      "old_url": "https://wiki.oreki.net/developer/troubleshooting/save-compatibility",
+      "title": "存档兼容排查",
+      "source_title": "存档兼容排查",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "2f973b5bca2bdbba90ef64a4ba064187737ae74138b0001a6945089156d84a23",
+      "tags": [
+        "排查",
+        "存档",
+        "Web",
+        "Android"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/troubleshooting/save-compatibility"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/troubleshooting/save-compatibility.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/troubleshooting/web-module-startup.md",
+      "slug": "developer/troubleshooting/web-module-startup",
+      "old_url": "https://wiki.oreki.net/developer/troubleshooting/web-module-startup",
+      "title": "Web 启动链",
+      "source_title": "Web 启动链",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "114a2286ec55492d24e1c2600dd6951de4911512ff5066354eb04f088ee8ae1e",
+      "tags": [
+        "开发者",
+        "故障排查",
+        "Web",
+        "启动链"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/troubleshooting/web-module-startup.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/developer/troubleshooting/web-pages-artifact-integrity.md",
+      "slug": "developer/troubleshooting/web-pages-artifact-integrity",
+      "old_url": "https://wiki.oreki.net/developer/troubleshooting/web-pages-artifact-integrity",
+      "title": "Pages 产物校验",
+      "source_title": "Pages 产物校验",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "ceb821d76456f5d093464b52b46188a43d1f1080a5ee95677c4c2d0d9d6e139a",
+      "tags": [
+        "开发者",
+        "故障排查",
+        "Web",
+        "Pages"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/developer/troubleshooting/web-pages-artifact-integrity.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/how-to-use.md",
+      "slug": "how-to-use",
+      "old_url": "https://wiki.oreki.net/how-to-use",
+      "title": "如何使用本知识库",
+      "source_title": "如何使用本知识库",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "4756bae0d0c1b63e36d11603f8f7c62adb11ed1192509d4cee1bd617f7976157",
+      "tags": [
+        "指南"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/getting-started/how-to-use"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/how-to-use.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/index.md",
+      "slug": "index",
+      "old_url": "https://wiki.oreki.net/",
+      "title": "首页",
+      "source_title": "反物质维度 MOD Wiki",
+      "kind": "homepage",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "8b594e98097cdc664556855bcdc172d39641935e350204116fb91d6d39f2997c",
+      "tags": [
+        "首页",
+        "导航"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/index"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/antimatter-dimensions-core-loop.md",
+      "slug": "player/antimatter-dimensions-core-loop",
+      "old_url": "https://wiki.oreki.net/player/antimatter-dimensions-core-loop",
+      "title": "反物质维度机制",
+      "source_title": "反物质维度机制",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "88fb870775f5bc2d5ecb94b7cf76b3b3edc8bd67ad934bdb5eb8ff5bdbf71a58",
+      "tags": [
+        "玩法",
+        "反物质维度",
+        "重置"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/antimatter-dimensions-core-loop"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/antimatter-dimensions-core-loop.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/antimatter-dimensions-decisions.md",
+      "slug": "player/antimatter-dimensions-decisions",
+      "old_url": "https://wiki.oreki.net/player/antimatter-dimensions-decisions",
+      "title": "增长与重置",
+      "source_title": "增长与重置",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "e53476888fe3a6f0b08c5d5245541ea60b1cf031b36ec5864b6ac228c49d86fe",
+      "tags": [
+        "玩法",
+        "反物质维度",
+        "攻略思路"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/antimatter-dimensions-decisions"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/antimatter-dimensions-decisions.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/antimatter-dimensions.md",
+      "slug": "player/antimatter-dimensions",
+      "old_url": "https://wiki.oreki.net/player/antimatter-dimensions",
+      "title": "反物质维度",
+      "source_title": "反物质维度",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "ea207a473f8f5d3f7a5c450e105fdc2c2fb55bdd7acf1ace892866364ad6e2a4",
+      "tags": [
+        "游戏介绍",
+        "反物质维度",
+        "玩法"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/antimatter-dimensions"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/antimatter-dimensions.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/download-and-version/android.md",
+      "slug": "player/download-and-version/android",
+      "old_url": "https://wiki.oreki.net/player/download-and-version/android",
+      "title": "Android：Release、安装与升级",
+      "source_title": "Android：Release、安装与升级",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "375732aa8f39714deca45c1492e95b7865ff4632884472f1ad86300aea611b3d",
+      "tags": [
+        "玩家",
+        "Android",
+        "下载",
+        "版本"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/download-and-version/android"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/download-and-version/android.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/download-and-version/index.md",
+      "slug": "player/download-and-version/index",
+      "old_url": "https://wiki.oreki.net/player/download-and-version/index",
+      "title": "下载与版本",
+      "source_title": "下载与版本",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "98927b3bf0bd4705a61b368df59a1024cd6344b4c8e41af79c5a553175b13bf3",
+      "tags": [
+        "玩家",
+        "下载",
+        "版本"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/download-and-version",
+        "https://wiki.oreki.net/player/download-and-version",
+        "https://wiki.oreki.net/player/download-and-version/"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/download-and-version/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/download-and-version/web.md",
+      "slug": "player/download-and-version/web",
+      "old_url": "https://wiki.oreki.net/player/download-and-version/web",
+      "title": "Web：入口、缓存与版本识别",
+      "source_title": "Web：入口、缓存与版本识别",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "92e14e94ca0f84f3ce7737b0472ae4d2fcbb20ccb44efed7cfa5ea1a8187807c",
+      "tags": [
+        "玩家",
+        "Web",
+        "下载",
+        "版本"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/download-and-version/web"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/download-and-version/web.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/faq/index.md",
+      "slug": "player/faq/index",
+      "old_url": "https://wiki.oreki.net/player/faq/index",
+      "title": "玩家常见问题",
+      "source_title": "玩家常见问题",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "a0041bb04fe70bd9bb6f6ad36db2b838fad909f7bbea0d96f75764be41aadb21",
+      "tags": [
+        "FAQ",
+        "玩家"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/faq/platform",
+        "https://wiki.oreki.net/player/faq",
+        "https://wiki.oreki.net/player/faq/",
+        "https://wiki.oreki.net/player/faq/platform-and-version"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/faq/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/gameplay/automation.md",
+      "slug": "player/gameplay/automation",
+      "old_url": "https://wiki.oreki.net/player/gameplay/automation",
+      "title": "自动化",
+      "source_title": "自动化",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "35c8e4f3ea92f902e803d06f85aee63b16489fe144bd8e4cd2d7e3ec72f93e08",
+      "tags": [
+        "玩法",
+        "自动化"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/faq/automation-and-saves",
+        "https://wiki.oreki.net/gameplay/automation",
+        "https://wiki.oreki.net/player/faq/automation-and-saves",
+        "https://wiki.oreki.net/player/faq/automation-and-unlocks"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/gameplay/automation.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/gameplay/celestial-realities.md",
+      "slug": "player/gameplay/celestial-realities",
+      "old_url": "https://wiki.oreki.net/player/gameplay/celestial-realities",
+      "title": "特殊现实",
+      "source_title": "特殊现实",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "4e33bb81e78feb03714b9d1b7bd343a6e7cd2b3737e5759eef5185cfe5965090",
+      "tags": [
+        "玩法",
+        "天神",
+        "排障"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/gameplay/celestial-realities"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/gameplay/celestial-realities.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/gameplay/celestials.md",
+      "slug": "player/gameplay/celestials",
+      "old_url": "https://wiki.oreki.net/player/gameplay/celestials",
+      "title": "天神",
+      "source_title": "天神",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "ea794489ad4f5b83aed4d77ef9c7c5f6ff25c1c0e2a685f7d2db698c1710ecc8",
+      "tags": [
+        "玩法",
+        "天神",
+        "后期"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/gameplay/celestials"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/gameplay/celestials.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/gameplay/challenges.md",
+      "slug": "player/gameplay/challenges",
+      "old_url": "https://wiki.oreki.net/player/gameplay/challenges",
+      "title": "挑战",
+      "source_title": "挑战",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "569d70cf027a558fe40eb3589e7361753322da92ce11733fcc626b9b8eaeaf24",
+      "tags": [
+        "玩法",
+        "挑战"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/gameplay/challenge-troubleshooting",
+        "https://wiki.oreki.net/gameplay/challenges",
+        "https://wiki.oreki.net/player/gameplay/challenge-troubleshooting"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/gameplay/challenges.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/gameplay/eternity.md",
+      "slug": "player/gameplay/eternity",
+      "old_url": "https://wiki.oreki.net/player/gameplay/eternity",
+      "title": "永恒",
+      "source_title": "永恒",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "9a2dc6701579a341c1c8d2c75f056e090539e7e3c626c676ed2363fe2f62af42",
+      "tags": [
+        "玩法",
+        "永恒",
+        "时间研究"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/gameplay/eternity"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/gameplay/eternity.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/gameplay/index.md",
+      "slug": "player/gameplay/index",
+      "old_url": "https://wiki.oreki.net/player/gameplay/index",
+      "title": "玩法机制",
+      "source_title": "玩法机制",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "d073baf5cef8046fe7150bdda78d8488b6de4a247b9466991ea63b849904edf3",
+      "tags": [
+        "玩法",
+        "导航"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/gameplay",
+        "https://wiki.oreki.net/player/gameplay",
+        "https://wiki.oreki.net/player/gameplay/"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/gameplay/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/gameplay/infinity.md",
+      "slug": "player/gameplay/infinity",
+      "old_url": "https://wiki.oreki.net/player/gameplay/infinity",
+      "title": "无限",
+      "source_title": "无限",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "95e229c635003e04bd3f223738ae032553548fc99a17a6b06a5e043ac3f155de",
+      "tags": [
+        "玩法",
+        "无限"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/gameplay/infinity"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/gameplay/infinity.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/gameplay/original-vs-mod.md",
+      "slug": "player/gameplay/original-vs-mod",
+      "old_url": "https://wiki.oreki.net/player/gameplay/original-vs-mod",
+      "title": "原版与 MOD",
+      "source_title": "原版与 MOD",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "98a7ffff917780d128bd77b779f4ca8c6c4f82e62f37477c1bcff418406aa1a5",
+      "tags": [
+        "玩法",
+        "原版",
+        "MOD"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/gameplay/mod-changes",
+        "https://wiki.oreki.net/gameplay/original-vs-mod",
+        "https://wiki.oreki.net/player/gameplay/mod-changes"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/gameplay/original-vs-mod.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/gameplay/platform-differences.md",
+      "slug": "player/gameplay/platform-differences",
+      "old_url": "https://wiki.oreki.net/player/gameplay/platform-differences",
+      "title": "Android 与 Web：版本和行为差异",
+      "source_title": "Android 与 Web：版本和行为差异",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "ca4ca902e3da9afbe70000c50c1843080483a9cb54a578ae3072c113991c7442",
+      "tags": [
+        "玩法",
+        "Android",
+        "Web",
+        "版本"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/gameplay/platform-differences"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/gameplay/platform-differences.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/gameplay/reality.md",
+      "slug": "player/gameplay/reality",
+      "old_url": "https://wiki.oreki.net/player/gameplay/reality",
+      "title": "现实",
+      "source_title": "现实",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "dc0a685b4b57c9cdde2a11211d4f3ee1c4c02ca8d0f2d7aff2ce69a68234fdcf",
+      "tags": [
+        "玩法",
+        "现实",
+        "重置"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/gameplay/reality"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/gameplay/reality.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/gameplay/saves.md",
+      "slug": "player/gameplay/saves",
+      "old_url": "https://wiki.oreki.net/player/gameplay/saves",
+      "title": "存档",
+      "source_title": "存档",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "3847b159934fbc73bcb440d3b26415d4ec727a1ec023e6f8c77cdea3a9b4422f",
+      "tags": [
+        "玩法",
+        "存档"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/faq/saves-and-compatibility",
+        "https://wiki.oreki.net/gameplay/autosave",
+        "https://wiki.oreki.net/gameplay/save-compatibility",
+        "https://wiki.oreki.net/gameplay/saves",
+        "https://wiki.oreki.net/player/faq/saves-and-compatibility",
+        "https://wiki.oreki.net/player/gameplay/autosave",
+        "https://wiki.oreki.net/player/gameplay/save-compatibility"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/gameplay/saves.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/gameplay/stage-gates.md",
+      "slug": "player/gameplay/stage-gates",
+      "old_url": "https://wiki.oreki.net/player/gameplay/stage-gates",
+      "title": "阶段解锁",
+      "source_title": "阶段解锁",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "e6cdf5caf1186520cf3ced5c6f12fcf1f77abc6040857fd7543f8735a3cb2e39",
+      "tags": [
+        "玩法",
+        "阶段"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/faq/progression",
+        "https://wiki.oreki.net/gameplay/stage-gate-troubleshooting",
+        "https://wiki.oreki.net/gameplay/stage-gates",
+        "https://wiki.oreki.net/player/faq/progression"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/gameplay/stage-gates.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/gameplay/stage-progression.md",
+      "slug": "player/gameplay/stage-progression",
+      "old_url": "https://wiki.oreki.net/player/gameplay/stage-progression",
+      "title": "阶段进度：从新档到天神",
+      "source_title": "阶段进度：从新档到天神",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "7cb63a2d1a66852840d6e0f089f1d7f5b523de778775ea72c2c6ffa0bd22d24c",
+      "tags": [
+        "玩法",
+        "阶段",
+        "重置"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/gameplay/progression-infinity-eternity",
+        "https://wiki.oreki.net/gameplay/stage-progression",
+        "https://wiki.oreki.net/player/gameplay/progression-infinity-eternity"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/gameplay/stage-progression.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/gameplay/time-studies.md",
+      "slug": "player/gameplay/time-studies",
+      "old_url": "https://wiki.oreki.net/player/gameplay/time-studies",
+      "title": "时间研究",
+      "source_title": "时间研究",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "a14eba7e9ad78dcf576088ecb7b6d03b099cf9a045902aa44d2cf7bd20f6784c",
+      "tags": [
+        "玩法",
+        "时间研究",
+        "永恒"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/gameplay/reality-time-studies",
+        "https://wiki.oreki.net/gameplay/time-studies",
+        "https://wiki.oreki.net/player/gameplay/reality-time-studies"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/gameplay/time-studies.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/getting-started/first-crunch.md",
+      "slug": "player/getting-started/first-crunch",
+      "old_url": "https://wiki.oreki.net/player/getting-started/first-crunch",
+      "title": "首次无限",
+      "source_title": "首次无限",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "9f9ba6458f6e4fa309c97f8cf79c30da4beafe705e0ee377f397b871c07242f2",
+      "tags": [
+        "入门",
+        "教程",
+        "无限"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/getting-started/first-crunch"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/getting-started/first-crunch.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/getting-started/first-session.md",
+      "slug": "player/getting-started/first-session",
+      "old_url": "https://wiki.oreki.net/player/getting-started/first-session",
+      "title": "初始阶段",
+      "source_title": "初始阶段",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "c39f8fd9f2dca7931bead67fb2e5dbbcb4fcf5baae7fc9393dff5054bf5ac2eb",
+      "tags": [
+        "入门",
+        "教程",
+        "玩家"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/getting-started/first-session"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/getting-started/first-session.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/getting-started/index.md",
+      "slug": "player/getting-started/index",
+      "old_url": "https://wiki.oreki.net/player/getting-started/index",
+      "title": "开始游玩",
+      "source_title": "开始游玩",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "80bfd2353f4322c0f4e5808acd7a7063afcd62ee7b4f126ba2e04c33cadaefdb",
+      "tags": [
+        "入门",
+        "教程",
+        "玩家"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/getting-started",
+        "https://wiki.oreki.net/player/getting-started",
+        "https://wiki.oreki.net/player/getting-started/"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/getting-started/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/index.md",
+      "slug": "player/index",
+      "old_url": "https://wiki.oreki.net/player/index",
+      "title": "玩家专区",
+      "source_title": "玩家专区",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "a76dc587b74ca20f72d9d1807675d4da091e7dc9243153c21cc8355bb99ff61c",
+      "tags": [
+        "玩家",
+        "导航"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/player",
+        "https://wiki.oreki.net/player/"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/mods/index.md",
+      "slug": "player/mods/index",
+      "old_url": "https://wiki.oreki.net/player/mods/index",
+      "title": "MOD 介绍",
+      "source_title": "MOD 介绍",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "4f3d1e92bafa835a39e61e1a8ed628d9225013ecea7ab2af3385635cecd3357c",
+      "tags": [
+        "MOD",
+        "介绍",
+        "玩家"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/mods",
+        "https://wiki.oreki.net/player/mods",
+        "https://wiki.oreki.net/player/mods/"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/mods/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/index.md",
+      "slug": "player/original/index",
+      "old_url": "https://wiki.oreki.net/player/original/index",
+      "title": "原版译文",
+      "source_title": "原版译文",
+      "kind": "section",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "a2c97ed7eec1cd0d0daa48da23a8390999870c9b495530b7552def9cc505584b",
+      "tags": [
+        "原版Wiki翻译",
+        "导航"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original",
+        "https://wiki.oreki.net/player/original",
+        "https://wiki.oreki.net/player/original/"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/index.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-achievements-secret-achievements.md",
+      "slug": "player/original/ow-achievements-secret-achievements",
+      "old_url": "https://wiki.oreki.net/player/original/ow-achievements-secret-achievements",
+      "title": "原版:秘密成就",
+      "source_title": "原版:秘密成就",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "77c751179bfe9a21c0370508aa93e8f17c2d1c90d5d7cd23bcc4ae11c732362e",
+      "tags": [
+        "原版Wiki翻译",
+        "成就"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-achievements-secret-achievements"
+      ],
+      "original_title": "Achievements/Secret Achievements",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Achievements/Secret_Achievements",
+      "original_revid": 3364,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-achievements-secret-achievements.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-achievements.md",
+      "slug": "player/original/ow-achievements",
+      "old_url": "https://wiki.oreki.net/player/original/ow-achievements",
+      "title": "原版:成就",
+      "source_title": "原版:成就",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "9d2125295082ed0884e9c27c905b76d656db14c59a6413a6df0f7628cd93778c",
+      "tags": [
+        "原版Wiki翻译",
+        "成就"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-achievements"
+      ],
+      "original_title": "Achievements",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Achievements",
+      "original_revid": 3363,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-achievements.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-ad-bonus.md",
+      "slug": "player/original/ow-ad-bonus",
+      "old_url": "https://wiki.oreki.net/player/original/ow-ad-bonus",
+      "title": "原版:广告加成",
+      "source_title": "原版:广告加成",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "6755f5ab7e0311a70a080a18f5952df8864621b14eb174c9f1a8e8f12c5c320e",
+      "tags": [
+        "原版Wiki翻译",
+        "移动端"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-ad-bonus"
+      ],
+      "original_title": "Ad Bonus",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Ad_Bonus",
+      "original_revid": 3443,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-ad-bonus.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-antimatter-dimensions.md",
+      "slug": "player/original/ow-antimatter-dimensions",
+      "old_url": "https://wiki.oreki.net/player/original/ow-antimatter-dimensions",
+      "title": "原版:反物质维度（游戏机制）",
+      "source_title": "原版:反物质维度（游戏机制）",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "fb754dff5716e28953fd4a2145499f816a55218642f8a6ca751f847e5a33bf5d",
+      "tags": [
+        "原版Wiki翻译",
+        "维度"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-antimatter-dimensions"
+      ],
+      "original_title": "Antimatter Dimensions",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Antimatter_Dimensions",
+      "original_revid": 3325,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-antimatter-dimensions.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-antimatter-galaxies.md",
+      "slug": "player/original/ow-antimatter-galaxies",
+      "old_url": "https://wiki.oreki.net/player/original/ow-antimatter-galaxies",
+      "title": "原版:反物质星系",
+      "source_title": "原版:反物质星系",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "95732d21def3b32a91543e8cee336250bff2fbed41e911ca491ace7f57ee1f6c",
+      "tags": [
+        "原版Wiki翻译",
+        "维度"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-antimatter-galaxies"
+      ],
+      "original_title": "Antimatter Galaxies",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Antimatter_Galaxies",
+      "original_revid": 3335,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-antimatter-galaxies.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-automation.md",
+      "slug": "player/original/ow-automation",
+      "old_url": "https://wiki.oreki.net/player/original/ow-automation",
+      "title": "原版:自动化",
+      "source_title": "原版:自动化",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "2ae4bcb0af5dc4424622815cb3eda8f3e655ca07d239e8378071ce67e1992318",
+      "tags": [
+        "原版Wiki翻译",
+        "自动化"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-automation"
+      ],
+      "original_title": "Automation",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Automation",
+      "original_revid": 3396,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-automation.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-black-hole.md",
+      "slug": "player/original/ow-black-hole",
+      "old_url": "https://wiki.oreki.net/player/original/ow-black-hole",
+      "title": "原版:黑洞",
+      "source_title": "原版:黑洞",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "c673ffb4cade1b8a6cfda557b036b2b1171cc1f788cea35b05c7c6ea484f22e9",
+      "tags": [
+        "原版Wiki翻译",
+        "现实"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-black-hole"
+      ],
+      "original_title": "Black Hole",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Black_Hole",
+      "original_revid": 3360,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-black-hole.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-break-infinity.md",
+      "slug": "player/original/ow-break-infinity",
+      "old_url": "https://wiki.oreki.net/player/original/ow-break-infinity",
+      "title": "原版:打破无限",
+      "source_title": "原版:打破无限",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "74a79fe5d362f4f9b215a599755a2f7b4402f984208548812e829f8506d723ff",
+      "tags": [
+        "原版Wiki翻译",
+        "无限"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-break-infinity"
+      ],
+      "original_title": "Break Infinity",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Break_Infinity",
+      "original_revid": 3349,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-break-infinity.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-celestial-navigation-gallery.md",
+      "slug": "player/original/ow-celestial-navigation-gallery",
+      "old_url": "https://wiki.oreki.net/player/original/ow-celestial-navigation-gallery",
+      "title": "原版:天神导航·图库",
+      "source_title": "原版:天神导航·图库",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "c740cca33a704d1a0813f3ec10461b15f5c1c7d29a1b8ddcf7ac258032f32710",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-celestial-navigation-gallery"
+      ],
+      "original_title": "Celestial Navigation/Gallery",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Celestial_Navigation/Gallery",
+      "original_revid": 2816,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-celestial-navigation-gallery.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-celestial-navigation.md",
+      "slug": "player/original/ow-celestial-navigation",
+      "old_url": "https://wiki.oreki.net/player/original/ow-celestial-navigation",
+      "title": "原版:天神导航",
+      "source_title": "原版:天神导航",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "fd98cb3a9f198ec9807f1432587f2ab640f4ee7efcb9b1f25fc76ea4c278e6b9",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-celestial-navigation"
+      ],
+      "original_title": "Celestial Navigation",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Celestial_Navigation",
+      "original_revid": 3361,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-celestial-navigation.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-celestials.md",
+      "slug": "player/original/ow-celestials",
+      "old_url": "https://wiki.oreki.net/player/original/ow-celestials",
+      "title": "原版:天神",
+      "source_title": "原版:天神",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "8275cbbf502091a64d19477a8c6bd1953e0cd4af9e0b37cf51889622802202b6",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-celestials"
+      ],
+      "original_title": "Celestials",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Celestials",
+      "original_revid": 3187,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-celestials.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-challenges.md",
+      "slug": "player/original/ow-challenges",
+      "old_url": "https://wiki.oreki.net/player/original/ow-challenges",
+      "title": "原版:挑战",
+      "source_title": "原版:挑战",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "23c7c8c3daba67602d388d202501732bf36d6b5e8468b0c7c44d110c9c001955",
+      "tags": [
+        "原版Wiki翻译",
+        "挑战"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-challenges"
+      ],
+      "original_title": "Challenges",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Challenges",
+      "original_revid": 3106,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-challenges.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-charged-infinity-upgrades.md",
+      "slug": "player/original/ow-charged-infinity-upgrades",
+      "old_url": "https://wiki.oreki.net/player/original/ow-charged-infinity-upgrades",
+      "title": "原版:充能无限升级",
+      "source_title": "原版:充能无限升级",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "25a1716fada8bc8982833455957a375c55ef7e4a1e37d6ed8deb91536ef0e020",
+      "tags": [
+        "原版Wiki翻译",
+        "现实"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-charged-infinity-upgrades"
+      ],
+      "original_title": "Infinity Upgrades/Upgrades (Charged)",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Infinity_Upgrades/Upgrades_(Charged)",
+      "original_revid": 3386,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-charged-infinity-upgrades.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-dilation-upgrades-doomed.md",
+      "slug": "player/original/ow-dilation-upgrades-doomed",
+      "old_url": "https://wiki.oreki.net/player/original/ow-dilation-upgrades-doomed",
+      "title": "原版:膨胀升级（被毁灭的现实）",
+      "source_title": "原版:膨胀升级（被毁灭的现实）",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "c8fdc12c48f4007f98f7cd3577c457ad9edbde4c5425b806b69812be3eedaffe",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-dilation-upgrades-doomed"
+      ],
+      "original_title": "Dilation/Upgrades (Doomed)",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Dilation/Upgrades_(Doomed)",
+      "original_revid": 3428,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-dilation-upgrades-doomed.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-dilation-upgrades.md",
+      "slug": "player/original/ow-dilation-upgrades",
+      "old_url": "https://wiki.oreki.net/player/original/ow-dilation-upgrades",
+      "title": "原版:膨胀升级",
+      "source_title": "原版:膨胀升级",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "edccf3e920ea7295dd5007adccf5e13fd12df5acc21719875851a3a8697886bc",
+      "tags": [
+        "原版Wiki翻译",
+        "永恒"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-dilation-upgrades"
+      ],
+      "original_title": "Dilation/Upgrades",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Dilation/Upgrades",
+      "original_revid": 3427,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-dilation-upgrades.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-dilation.md",
+      "slug": "player/original/ow-dilation",
+      "old_url": "https://wiki.oreki.net/player/original/ow-dilation",
+      "title": "原版:时间膨胀",
+      "source_title": "原版:时间膨胀",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "3fbc77d33f2449a6c76978ad0cde6ec26a27c3c7cdad936506f5a6edb93a401e",
+      "tags": [
+        "原版Wiki翻译",
+        "永恒"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-dilation"
+      ],
+      "original_title": "Dilation",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Dilation",
+      "original_revid": 3323,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-dilation.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-dimension-boosts.md",
+      "slug": "player/original/ow-dimension-boosts",
+      "old_url": "https://wiki.oreki.net/player/original/ow-dimension-boosts",
+      "title": "原版:维度提升",
+      "source_title": "原版:维度提升",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "d9cde7e48b3ea54dc4969dba8c89e174b6f145ad6f4a048028804f67f70bbb23",
+      "tags": [
+        "原版Wiki翻译",
+        "维度"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-dimension-boosts"
+      ],
+      "original_title": "Dimension Boosts",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Dimension_Boosts",
+      "original_revid": 3333,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-dimension-boosts.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-dimensional-sacrifice.md",
+      "slug": "player/original/ow-dimensional-sacrifice",
+      "old_url": "https://wiki.oreki.net/player/original/ow-dimensional-sacrifice",
+      "title": "原版:维度献祭",
+      "source_title": "原版:维度献祭",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "b491884580529b84f42abdf772447380c267efd48c314385e3770da9b8aa525a",
+      "tags": [
+        "原版Wiki翻译",
+        "维度"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-dimensional-sacrifice"
+      ],
+      "original_title": "Dimensional Sacrifice",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Dimensional_Sacrifice",
+      "original_revid": 3397,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-dimensional-sacrifice.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-dimensions.md",
+      "slug": "player/original/ow-dimensions",
+      "old_url": "https://wiki.oreki.net/player/original/ow-dimensions",
+      "title": "原版:维度",
+      "source_title": "原版:维度",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "13d86dcd2d92a8990d7bfc5eac42096b7b28f77809b9f42923ff1f39b091d877",
+      "tags": [
+        "原版Wiki翻译",
+        "维度"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-dimensions"
+      ],
+      "original_title": "Dimensions",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Dimensions",
+      "original_revid": 3102,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-dimensions.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-effarig-quotes.md",
+      "slug": "player/original/ow-effarig-quotes",
+      "old_url": "https://wiki.oreki.net/player/original/ow-effarig-quotes",
+      "title": "原版:鹿颈长·引语",
+      "source_title": "原版:鹿颈长·引语",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "06ed6a43b9ff44da627e42f54eb564c63e6e3037980fa715899f81706b5b63da",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-effarig-quotes"
+      ],
+      "original_title": "Effarig/Quotes",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Effarig/Quotes",
+      "original_revid": 2775,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-effarig-quotes.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-effarig.md",
+      "slug": "player/original/ow-effarig",
+      "old_url": "https://wiki.oreki.net/player/original/ow-effarig",
+      "title": "原版:鹿颈长",
+      "source_title": "原版:鹿颈长",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "d68ba3d9579a07f0cc1986a78bd84742be24413ad7f838a294e129dac7564a71",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-effarig"
+      ],
+      "original_title": "Effarig",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Effarig",
+      "original_revid": 3371,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-effarig.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-eternity-challenges-challenges-pelle.md",
+      "slug": "player/original/ow-eternity-challenges-challenges-pelle",
+      "old_url": "https://wiki.oreki.net/player/original/ow-eternity-challenges-challenges-pelle",
+      "title": "原版:永恒挑战明细",
+      "source_title": "原版:永恒挑战明细",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "6a39929c59b9a96de12c47aa59af4749a57bd97dbdf7e5bc742a7e9345719f53",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-eternity-challenges-challenges-pelle"
+      ],
+      "original_title": "Eternity Challenges/Challenges (Pelle)",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Eternity_Challenges/Challenges_(Pelle)",
+      "original_revid": 3156,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-eternity-challenges-challenges-pelle.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-eternity-challenges-challenges.md",
+      "slug": "player/original/ow-eternity-challenges-challenges",
+      "old_url": "https://wiki.oreki.net/player/original/ow-eternity-challenges-challenges",
+      "title": "原版:永恒挑战·挑战明细",
+      "source_title": "原版:永恒挑战·挑战明细",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "66f885d8552db23ba960973925a4e909d2472aa35866cb836f5c3081f2bb9cc6",
+      "tags": [
+        "原版Wiki翻译",
+        "永恒"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-eternity-challenges-challenges"
+      ],
+      "original_title": "Eternity Challenges/Challenges",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Eternity_Challenges/Challenges",
+      "original_revid": 3157,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-eternity-challenges-challenges.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-eternity-challenges.md",
+      "slug": "player/original/ow-eternity-challenges",
+      "old_url": "https://wiki.oreki.net/player/original/ow-eternity-challenges",
+      "title": "原版:永恒挑战",
+      "source_title": "原版:永恒挑战",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "31641a7a6347518f50f92e108e244cc9ab4e6ddb786f54170f3db7dab4de2278",
+      "tags": [
+        "原版Wiki翻译",
+        "挑战"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-eternity-challenges"
+      ],
+      "original_title": "Eternity Challenges",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Eternity_Challenges",
+      "original_revid": 3347,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-eternity-challenges.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-eternity-milestones.md",
+      "slug": "player/original/ow-eternity-milestones",
+      "old_url": "https://wiki.oreki.net/player/original/ow-eternity-milestones",
+      "title": "原版:永恒里程碑",
+      "source_title": "原版:永恒里程碑",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "a3cb82fe407dea0ec5484cf3a86e290ed7389d24cf058cb2daa3c3fd449bf7a0",
+      "tags": [
+        "原版Wiki翻译",
+        "永恒"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-eternity-milestones"
+      ],
+      "original_title": "Eternity Milestones",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Eternity_Milestones",
+      "original_revid": 3321,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-eternity-milestones.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-eternity-upgrades.md",
+      "slug": "player/original/ow-eternity-upgrades",
+      "old_url": "https://wiki.oreki.net/player/original/ow-eternity-upgrades",
+      "title": "原版:永恒升级",
+      "source_title": "原版:永恒升级",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "b836da1796970363968f2db80fc5d5a2a50aa144e8e18452bf4aa79a78499f3f",
+      "tags": [
+        "原版Wiki翻译",
+        "永恒"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-eternity-upgrades"
+      ],
+      "original_title": "Eternity Upgrades",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Eternity_Upgrades",
+      "original_revid": 3461,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-eternity-upgrades.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-eternity.md",
+      "slug": "player/original/ow-eternity",
+      "old_url": "https://wiki.oreki.net/player/original/ow-eternity",
+      "title": "原版:永恒",
+      "source_title": "原版:永恒",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "3d40e413144f0b3dc9e0e6c8e17daa51306735847f19e10b4f3f860f79d73488",
+      "tags": [
+        "原版Wiki翻译",
+        "永恒"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-eternity"
+      ],
+      "original_title": "Eternity",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Eternity",
+      "original_revid": 3118,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-eternity.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-glyph-alchemy.md",
+      "slug": "player/original/ow-glyph-alchemy",
+      "old_url": "https://wiki.oreki.net/player/original/ow-glyph-alchemy",
+      "title": "原版:符文炼金",
+      "source_title": "原版:符文炼金",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "06771bdf568c57a2771d3e64bcff05478a6325b597adc92298ceffdbc23e5042",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-glyph-alchemy"
+      ],
+      "original_title": "Glyph Alchemy",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Glyph_Alchemy",
+      "original_revid": 3388,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-glyph-alchemy.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-imaginary-upgrades.md",
+      "slug": "player/original/ow-imaginary-upgrades",
+      "old_url": "https://wiki.oreki.net/player/original/ow-imaginary-upgrades",
+      "title": "原版:虚幻升级",
+      "source_title": "原版:虚幻升级",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "d2afcd0ac1991442768ef197e04dc7753d2a4c5df27b8e14bccdd1f5d8b9afac",
+      "tags": [
+        "原版Wiki翻译",
+        "现实"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-imaginary-upgrades"
+      ],
+      "original_title": "Imaginary Upgrades",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Imaginary_Upgrades",
+      "original_revid": 3358,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-imaginary-upgrades.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-infinity-challenges.md",
+      "slug": "player/original/ow-infinity-challenges",
+      "old_url": "https://wiki.oreki.net/player/original/ow-infinity-challenges",
+      "title": "原版:无限挑战",
+      "source_title": "原版:无限挑战",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "e3bf8156771fa92d737bd934449ea8f97ed4ff5629b7e0a09ca3bc67fe833106",
+      "tags": [
+        "原版Wiki翻译",
+        "挑战"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-infinity-challenges"
+      ],
+      "original_title": "Infinity Challenges",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Infinity_Challenges",
+      "original_revid": 3359,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-infinity-challenges.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-infinity-dimensions.md",
+      "slug": "player/original/ow-infinity-dimensions",
+      "old_url": "https://wiki.oreki.net/player/original/ow-infinity-dimensions",
+      "title": "原版:无限维度",
+      "source_title": "原版:无限维度",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "22880ca99c4cdb2752ea18dea7f44321a5f6e6e6a75cdb7f988fe7fc2c90c85b",
+      "tags": [
+        "原版Wiki翻译",
+        "维度"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-infinity-dimensions"
+      ],
+      "original_title": "Infinity Dimensions",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Infinity_Dimensions",
+      "original_revid": 3344,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-infinity-dimensions.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-infinity-upgrades-upgrades.md",
+      "slug": "player/original/ow-infinity-upgrades-upgrades",
+      "old_url": "https://wiki.oreki.net/player/original/ow-infinity-upgrades-upgrades",
+      "title": "原版:无限升级（升级表）",
+      "source_title": "原版:无限升级（升级表）",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "47ea5b87d268f2b036dca0c28290fd40dcd0414ca335941ac712d8112c13f5d2",
+      "tags": [
+        "原版Wiki翻译",
+        "无限"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-infinity-upgrades-upgrades"
+      ],
+      "original_title": "Infinity Upgrades/Upgrades",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Infinity_Upgrades/Upgrades",
+      "original_revid": 2909,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-infinity-upgrades-upgrades.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-infinity-upgrades.md",
+      "slug": "player/original/ow-infinity-upgrades",
+      "old_url": "https://wiki.oreki.net/player/original/ow-infinity-upgrades",
+      "title": "原版:无限升级",
+      "source_title": "原版:无限升级",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "2481be2b5c49a387250506fd58da55c0177ecbe6fc268a9908ba7a32db7f160f",
+      "tags": [
+        "原版Wiki翻译",
+        "无限"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-infinity-upgrades"
+      ],
+      "original_title": "Infinity Upgrades",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Infinity_Upgrades",
+      "original_revid": 3348,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-infinity-upgrades.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-infinity.md",
+      "slug": "player/original/ow-infinity",
+      "old_url": "https://wiki.oreki.net/player/original/ow-infinity",
+      "title": "原版:无限",
+      "source_title": "原版:无限",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "3a160dba473326bdacc67366ed017361fba6f4c3fb6678ef1df00668037bdf3c",
+      "tags": [
+        "原版Wiki翻译",
+        "无限"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-infinity"
+      ],
+      "original_title": "Infinity",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Infinity",
+      "original_revid": 3113,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-infinity.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-laitela-quotes.md",
+      "slug": "player/original/ow-laitela-quotes",
+      "old_url": "https://wiki.oreki.net/player/original/ow-laitela-quotes",
+      "title": "原版:莱特拉·引语",
+      "source_title": "原版:莱特拉·引语",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "ccb2db626e8cc876c8349d7a85ccbaf32b10fe2b0b821505f5ef737c848be2c9",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-laitela-quotes"
+      ],
+      "original_title": "Laitela/Quotes",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Laitela/Quotes",
+      "original_revid": 2773,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-laitela-quotes.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-laitela.md",
+      "slug": "player/original/ow-laitela",
+      "old_url": "https://wiki.oreki.net/player/original/ow-laitela",
+      "title": "原版:莱特拉",
+      "source_title": "原版:莱特拉",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "b04de6c5a15c872029f388455de138f015c99299ef2125767a81f7e8387f1882",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-laitela"
+      ],
+      "original_title": "Laitela",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Laitela",
+      "original_revid": 3432,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-laitela.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-mods.md",
+      "slug": "player/original/ow-mods",
+      "old_url": "https://wiki.oreki.net/player/original/ow-mods",
+      "title": "原版:Mod 一览",
+      "source_title": "原版:Mod 一览",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "d6adf260df5468c5f791e7ee4edbc9696af10b761843f713e4e90216d00351dd",
+      "tags": [
+        "原版Wiki翻译",
+        "社区"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-mods"
+      ],
+      "original_title": "Mods",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Mods",
+      "original_revid": 3129,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-mods.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-nameless-ones-quotes.md",
+      "slug": "player/original/ow-nameless-ones-quotes",
+      "old_url": "https://wiki.oreki.net/player/original/ow-nameless-ones-quotes",
+      "title": "原版:无名氏·引语",
+      "source_title": "原版:无名氏·引语",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "8dd40ae7f0ddaa77ac9f7b43a6ef48072e0ec1e67ba8516ee90a1be2e0109dd4",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-nameless-ones-quotes"
+      ],
+      "original_title": "The Nameless Ones/Quotes",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/The_Nameless_Ones/Quotes",
+      "original_revid": 2790,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-nameless-ones-quotes.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-nameless-ones.md",
+      "slug": "player/original/ow-nameless-ones",
+      "old_url": "https://wiki.oreki.net/player/original/ow-nameless-ones",
+      "title": "原版:无名氏",
+      "source_title": "原版:无名氏",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "e1c26a01714025773ed7a1c5fca55772066858947d1b79879b971c48ce356aaa",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-nameless-ones"
+      ],
+      "original_title": "The Nameless Ones",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/The_Nameless_Ones",
+      "original_revid": 3372,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-nameless-ones.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-normal-challenges.md",
+      "slug": "player/original/ow-normal-challenges",
+      "old_url": "https://wiki.oreki.net/player/original/ow-normal-challenges",
+      "title": "原版:普通挑战",
+      "source_title": "原版:普通挑战",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "276c2dc6eb7cc1b493184a511db94630613b058f012e77f0491655e7acfc6066",
+      "tags": [
+        "原版Wiki翻译",
+        "挑战"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-normal-challenges"
+      ],
+      "original_title": "Normal Challenges",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Normal_Challenges",
+      "original_revid": 3341,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-normal-challenges.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-notations.md",
+      "slug": "player/original/ow-notations",
+      "old_url": "https://wiki.oreki.net/player/original/ow-notations",
+      "title": "原版:记数法",
+      "source_title": "原版:记数法",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "07ccdae6f33ed61939a636f4b809d906c7c5a2017e5f9c71852a38422b75e1fe",
+      "tags": [
+        "原版Wiki翻译",
+        "记数法"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-notations"
+      ],
+      "original_title": "Notations",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Notations",
+      "original_revid": 3133,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-notations.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-pelle-upgrades.md",
+      "slug": "player/original/ow-pelle-upgrades",
+      "old_url": "https://wiki.oreki.net/player/original/ow-pelle-upgrades",
+      "title": "原版:佩勒升级",
+      "source_title": "原版:佩勒升级",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "d2f8f7472a684cf611a6cf11c151d74455a0b734aff37d95e8ce23b34e3d436d",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-pelle-upgrades"
+      ],
+      "original_title": "Pelle/Upgrades",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Pelle/Upgrades",
+      "original_revid": 2707,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-pelle-upgrades.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-pelle.md",
+      "slug": "player/original/ow-pelle",
+      "old_url": "https://wiki.oreki.net/player/original/ow-pelle",
+      "title": "原版:佩勒",
+      "source_title": "原版:佩勒",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "4093eda45ff121fd3291231e8fedce8b3d1d80d173cdf5d38da37f08ec524171",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-pelle"
+      ],
+      "original_title": "Pelle",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Pelle",
+      "original_revid": 3433,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-pelle.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-perks.md",
+      "slug": "player/original/ow-perks",
+      "old_url": "https://wiki.oreki.net/player/original/ow-perks",
+      "title": "原版:复兴",
+      "source_title": "原版:复兴",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "9df2694cf16c6dce8fb2a9ba85eb52f38eeccd4bd7f622f2b7c6b03c0514e0ad",
+      "tags": [
+        "原版Wiki翻译",
+        "现实"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-perks"
+      ],
+      "original_title": "Perks",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Perks",
+      "original_revid": 3354,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-perks.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-prestige.md",
+      "slug": "player/original/ow-prestige",
+      "old_url": "https://wiki.oreki.net/player/original/ow-prestige",
+      "title": "原版:重置成长（威望）",
+      "source_title": "原版:重置成长（威望）",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "32e4b43c591d1af8b806c49fac9b2ef1ccc4833636ea0a1a178ab877f240c2ac",
+      "tags": [
+        "原版Wiki翻译",
+        "机制"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-prestige"
+      ],
+      "original_title": "Prestige",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Prestige",
+      "original_revid": 3398,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-prestige.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-ra-quotes.md",
+      "slug": "player/original/ow-ra-quotes",
+      "old_url": "https://wiki.oreki.net/player/original/ow-ra-quotes",
+      "title": "原版:太阳神·引语",
+      "source_title": "原版:太阳神·引语",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "5e74539a933243b093268ef0204b24b1479e0662a590c94bfbadf2bf9a16e206",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-ra-quotes"
+      ],
+      "original_title": "Ra/Quotes",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Ra/Quotes",
+      "original_revid": 2782,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-ra-quotes.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-ra.md",
+      "slug": "player/original/ow-ra",
+      "old_url": "https://wiki.oreki.net/player/original/ow-ra",
+      "title": "原版:太阳神",
+      "source_title": "原版:太阳神",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "5fe57999fa1a1166037a11be500300a8cad71cd2fb768d652fbad15b0b76b606",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-ra"
+      ],
+      "original_title": "Ra",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Ra",
+      "original_revid": 3387,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-ra.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-reality-upgrades.md",
+      "slug": "player/original/ow-reality-upgrades",
+      "old_url": "https://wiki.oreki.net/player/original/ow-reality-upgrades",
+      "title": "原版:现实升级",
+      "source_title": "原版:现实升级",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "435098fe92c1c8ae4dc5576b28a09fc502b78140bd54150630c709a0364206aa",
+      "tags": [
+        "原版Wiki翻译",
+        "现实"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-reality-upgrades"
+      ],
+      "original_title": "Reality Upgrades",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Reality_Upgrades",
+      "original_revid": 3357,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-reality-upgrades.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-reality.md",
+      "slug": "player/original/ow-reality",
+      "old_url": "https://wiki.oreki.net/player/original/ow-reality",
+      "title": "原版:现实",
+      "source_title": "原版:现实",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "7ff70f3e630b641b4d11a282678c3b7f1651f792e5f401283da93654b332a0b9",
+      "tags": [
+        "原版Wiki翻译",
+        "现实"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-reality"
+      ],
+      "original_title": "Reality",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Reality",
+      "original_revid": 3235,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-reality.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-replicanti.md",
+      "slug": "player/original/ow-replicanti",
+      "old_url": "https://wiki.oreki.net/player/original/ow-replicanti",
+      "title": "原版:复制器",
+      "source_title": "原版:复制器",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "c0ef981150632b51f781b16bbe87ffb9fd37d9f9277b2c88ca1039633cd3d0be",
+      "tags": [
+        "原版Wiki翻译",
+        "无限"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-replicanti"
+      ],
+      "original_title": "Replicanti",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Replicanti",
+      "original_revid": 3350,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-replicanti.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-save-bank.md",
+      "slug": "player/original/ow-save-bank",
+      "old_url": "https://wiki.oreki.net/player/original/ow-save-bank",
+      "title": "原版:存档库",
+      "source_title": "原版:存档库",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "5e7b3c7b7f02d52737b9d5db7faacf97d329a874cb9626ef939e0226ef2fed93",
+      "tags": [
+        "原版Wiki翻译",
+        "社区"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-save-bank"
+      ],
+      "original_title": "Save Bank",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Save_Bank",
+      "original_revid": 3131,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-save-bank.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-shortcuts.md",
+      "slug": "player/original/ow-shortcuts",
+      "old_url": "https://wiki.oreki.net/player/original/ow-shortcuts",
+      "title": "原版:快捷键",
+      "source_title": "原版:快捷键",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "27a36832a987e23b76b66b74c236622834f82f2ef98401caf52ed741fc56368b",
+      "tags": [
+        "原版Wiki翻译",
+        "自动化"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-shortcuts"
+      ],
+      "original_title": "Shortcuts",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Shortcuts",
+      "original_revid": 3108,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-shortcuts.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-teresa.md",
+      "slug": "player/original/ow-teresa",
+      "old_url": "https://wiki.oreki.net/player/original/ow-teresa",
+      "title": "原版:特蕾莎",
+      "source_title": "原版:特蕾莎",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "7d2599d532ca227dc1767cd653ad549508eebbbf24ea2a3938654de1bc9e64e1",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-teresa"
+      ],
+      "original_title": "Teresa",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Teresa",
+      "original_revid": 3370,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-teresa.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-terminology.md",
+      "slug": "player/original/ow-terminology",
+      "old_url": "https://wiki.oreki.net/player/original/ow-terminology",
+      "title": "原版:术语（佩勒用词）",
+      "source_title": "原版:术语（佩勒用词）",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "5aa676f2fa11c813664c7b44e2f976c5fe06049e1025024acb5ef426a014b74f",
+      "tags": [
+        "原版Wiki翻译",
+        "天神",
+        "术语"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-terminology"
+      ],
+      "original_title": "Terminology",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Terminology",
+      "original_revid": 3098,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-terminology.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-tickspeed-galaxy-breakdown-doomed.md",
+      "slug": "player/original/ow-tickspeed-galaxy-breakdown-doomed",
+      "old_url": "https://wiki.oreki.net/player/original/ow-tickspeed-galaxy-breakdown-doomed",
+      "title": "原版:计数频率明细",
+      "source_title": "原版:计数频率明细",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "3f5daa3950c791a7b196c4ead28aa34790177343ce712140c60a1a91af19e3d8",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-tickspeed-galaxy-breakdown-doomed"
+      ],
+      "original_title": "Tickspeed/Galaxy count breakdown (Doomed)",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Tickspeed/Galaxy_count_breakdown_(Doomed)",
+      "original_revid": 3059,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-tickspeed-galaxy-breakdown-doomed.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-tickspeed.md",
+      "slug": "player/original/ow-tickspeed",
+      "old_url": "https://wiki.oreki.net/player/original/ow-tickspeed",
+      "title": "原版:计数频率",
+      "source_title": "原版:计数频率",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "119d41a77e7c03885b5105de101746afadcef6f86ba60bb7202d74a9a60c7143",
+      "tags": [
+        "原版Wiki翻译",
+        "无限"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-tickspeed"
+      ],
+      "original_title": "Tickspeed",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Tickspeed",
+      "original_revid": 3334,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-tickspeed.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-time-dimensions.md",
+      "slug": "player/original/ow-time-dimensions",
+      "old_url": "https://wiki.oreki.net/player/original/ow-time-dimensions",
+      "title": "原版:时间维度",
+      "source_title": "原版:时间维度",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "f421636b26b815da554e8c1ed66e3aa7268b44e3ddfb1cad35eb8677f6c61f35",
+      "tags": [
+        "原版Wiki翻译",
+        "永恒"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-time-dimensions"
+      ],
+      "original_title": "Time Dimensions",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Time_Dimensions",
+      "original_revid": 3345,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-time-dimensions.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-time-studies.md",
+      "slug": "player/original/ow-time-studies",
+      "old_url": "https://wiki.oreki.net/player/original/ow-time-studies",
+      "title": "原版:时间研究",
+      "source_title": "原版:时间研究",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "557fc0633b96f00af47f05900ef502979fbfbd6fe8de006a25ace95edc2a6978",
+      "tags": [
+        "原版Wiki翻译",
+        "永恒"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-time-studies"
+      ],
+      "original_title": "Time Studies",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/Time_Studies",
+      "original_revid": 3343,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-time-studies.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-v-quotes.md",
+      "slug": "player/original/ow-v-quotes",
+      "old_url": "https://wiki.oreki.net/player/original/ow-v-quotes",
+      "title": "原版:薇·引语",
+      "source_title": "原版:薇·引语",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "54791a968956feec670ba7419356faa602691ad252a6364c96b069cd5c2398cb",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-v-quotes"
+      ],
+      "original_title": "V/Quotes",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/V/Quotes",
+      "original_revid": 2784,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "STRUCTURE CHECKED",
+      "review_status": "STRUCTURE CHECKED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-v-quotes.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/original/ow-v.md",
+      "slug": "player/original/ow-v",
+      "old_url": "https://wiki.oreki.net/player/original/ow-v",
+      "title": "原版:薇",
+      "source_title": "原版:薇",
+      "kind": "original_translation",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "20139458d804ab48e2c0eadbe35f1aedea70ee99e971a683038c1d96dfeeaa4e",
+      "tags": [
+        "原版Wiki翻译",
+        "天神"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/original/ow-v"
+      ],
+      "original_title": "V",
+      "original_url": "https://antimatterdimensions.wiki.gg/wiki/V",
+      "original_revid": 3431,
+      "original_license": "CC BY-SA 4.0",
+      "original_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "translation_status": "REVIEWED",
+      "review_status": "REVIEWED",
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/original/ow-v.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/player/terminology.md",
+      "slug": "player/terminology",
+      "old_url": "https://wiki.oreki.net/player/terminology",
+      "title": "玩家术语表",
+      "source_title": "玩家术语表",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "12c88ba6c81479bc52847148df321fba332a2be3a487e1e8e2a4da2d6a4b9de9",
+      "tags": [
+        "玩家",
+        "参考"
+      ],
+      "legacy_urls": [
+        "https://wiki.oreki.net/references/terminology"
+      ],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/player/terminology.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/wiki-not.md",
+      "slug": "wiki-not",
+      "old_url": "https://wiki.oreki.net/wiki-not",
+      "title": "反物质维度 MOD：本站不是什么",
+      "source_title": "反物质维度 MOD：本站不是什么",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "8afe1d3b72e0d70aa0ec11178a8fe50bdfa9c9e20645eeaa77d9e41e5c53a549",
+      "tags": [
+        "知识库",
+        "方针",
+        "编写规范"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/wiki-not.md",
+      "seen_in_public_index": true
+    },
+    {
+      "path": "content/wiki-rules.md",
+      "slug": "wiki-rules",
+      "old_url": "https://wiki.oreki.net/wiki-rules",
+      "title": "反物质维度 MOD：知识库规则",
+      "source_title": "反物质维度 MOD：知识库规则",
+      "kind": "article",
+      "attribution": "反物质维度MOD 知识库贡献者",
+      "site_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_blob_sha256": "a5df3876fd939aa651496eb4a1335d179edbaec2c5cbdcd3d0a8731d01895f79",
+      "tags": [
+        "站务",
+        "编辑规范"
+      ],
+      "legacy_urls": [],
+      "source_attribution_history": "https://github.com/OrekiDawson/AD-Oreki-Wiki/commits/12b707fc1262a4404ffbefaf383989916a915f8a/content/wiki-rules.md",
+      "seen_in_public_index": true
+    }
+  ],
+  "assets": [
+    {
+      "path": "static/antimatter-dimensions-production-chain.svg",
+      "old_url": "https://wiki.oreki.net/static/antimatter-dimensions-production-chain.svg",
+      "title": "File:Antimatter-dimensions-production-chain.svg",
+      "sha256": "124a5380b43031d2f27d92f6fc71d105fda73204b09aeb60d8f9af7614d4ebe7",
+      "referenced_by": [
+        "content/player/antimatter-dimensions-core-loop.md"
+      ],
+      "status": "asset_rights_review_required",
+      "provenance": {}
+    },
+    {
+      "path": "static/icon.png",
+      "old_url": "https://wiki.oreki.net/static/icon.png",
+      "title": "File:Icon.png",
+      "sha256": "166f587736d82e38f262844da1f24063d6fe763474ef2518286f97b653be87c4",
+      "referenced_by": [],
+      "status": "asset_rights_review_required",
+      "provenance": {}
+    },
+    {
+      "path": "static/icon.svg",
+      "old_url": "https://wiki.oreki.net/static/icon.svg",
+      "title": "File:Icon.svg",
+      "sha256": "e4fe4167f8718bd3ddee3997fa776ec0d359b4a28490eee7704aec10e5800522",
+      "referenced_by": [
+        "content/index.md"
+      ],
+      "status": "asset_rights_review_required",
+      "provenance": {}
+    },
+    {
+      "path": "static/安卓应用构建流程.svg",
+      "old_url": "https://wiki.oreki.net/static/%E5%AE%89%E5%8D%93%E5%BA%94%E7%94%A8%E6%9E%84%E5%BB%BA%E6%B5%81%E7%A8%8B.svg",
+      "title": "File:安卓应用构建流程.svg",
+      "sha256": "03b3a4772f2349f95a62237bc3d13f9b1a36725258d721f431fbcc1fb00094e1",
+      "referenced_by": [
+        "content/developer/build/agp.md"
+      ],
+      "status": "asset_rights_review_required",
+      "provenance": {}
+    },
+    {
+      "path": "static/尾数与指数乘法归一化.svg",
+      "old_url": "https://wiki.oreki.net/static/%E5%B0%BE%E6%95%B0%E4%B8%8E%E6%8C%87%E6%95%B0%E4%B9%98%E6%B3%95%E5%BD%92%E4%B8%80%E5%8C%96.svg",
+      "title": "File:尾数与指数乘法归一化.svg",
+      "sha256": "687eb86cf2c20f5a98f724e07a93b36c0a5f257169d97813ea1062b262c94e67",
+      "referenced_by": [
+        "content/developer/architecture/numeric-model.md"
+      ],
+      "status": "asset_rights_review_required",
+      "provenance": {}
+    },
+    {
+      "path": "static/成长阶段与长期资源.svg",
+      "old_url": "https://wiki.oreki.net/static/%E6%88%90%E9%95%BF%E9%98%B6%E6%AE%B5%E4%B8%8E%E9%95%BF%E6%9C%9F%E8%B5%84%E6%BA%90.svg",
+      "title": "File:成长阶段与长期资源.svg",
+      "sha256": "87024efa1b761c95d788d80a7b9b7b813a6081651273eb1bb2f817c0ba1fa4a1",
+      "referenced_by": [
+        "content/player/gameplay/stage-progression.md"
+      ],
+      "status": "asset_rights_review_required",
+      "provenance": {}
+    },
+    {
+      "path": "static/时间研究收益交叉.svg",
+      "old_url": "https://wiki.oreki.net/static/%E6%97%B6%E9%97%B4%E7%A0%94%E7%A9%B6%E6%94%B6%E7%9B%8A%E4%BA%A4%E5%8F%89.svg",
+      "title": "File:时间研究收益交叉.svg",
+      "sha256": "d5b9833f0ec6f009b348fd59b5c1efeda52360899f034574330d0027a29b89f3",
+      "referenced_by": [
+        "content/player/gameplay/time-studies.md"
+      ],
+      "status": "asset_rights_review_required",
+      "provenance": {}
+    },
+    {
+      "path": "static/时间研究路线分叉.svg",
+      "old_url": "https://wiki.oreki.net/static/%E6%97%B6%E9%97%B4%E7%A0%94%E7%A9%B6%E8%B7%AF%E7%BA%BF%E5%88%86%E5%8F%89.svg",
+      "title": "File:时间研究路线分叉.svg",
+      "sha256": "43b0894b05da6c473ec61e44216142e82b42b13498532e9695683556b638991a",
+      "referenced_by": [
+        "content/player/gameplay/time-studies.md"
+      ],
+      "status": "asset_rights_review_required",
+      "provenance": {}
+    },
+    {
+      "path": "static/永恒资源循环.svg",
+      "old_url": "https://wiki.oreki.net/static/%E6%B0%B8%E6%81%92%E8%B5%84%E6%BA%90%E5%BE%AA%E7%8E%AF.svg",
+      "title": "File:永恒资源循环.svg",
+      "sha256": "3781afc8af00b3472c2752c423f069eddbf9ea98e73189e99ec5784f023b64d0",
+      "referenced_by": [
+        "content/player/gameplay/eternity.md"
+      ],
+      "status": "asset_rights_review_required",
+      "provenance": {}
+    },
+    {
+      "path": "static/生产链八次方增长.svg",
+      "old_url": "https://wiki.oreki.net/static/%E7%94%9F%E4%BA%A7%E9%93%BE%E5%85%AB%E6%AC%A1%E6%96%B9%E5%A2%9E%E9%95%BF.svg",
+      "title": "File:生产链八次方增长.svg",
+      "sha256": "30aa4c95c66f813abc5ec1948e177bf35009d732e34b8869544587aed03ad406",
+      "referenced_by": [
+        "content/player/antimatter-dimensions-core-loop.md"
+      ],
+      "status": "asset_rights_review_required",
+      "provenance": {}
+    },
+    {
+      "path": "static/首次现实收益曲线.svg",
+      "old_url": "https://wiki.oreki.net/static/%E9%A6%96%E6%AC%A1%E7%8E%B0%E5%AE%9E%E6%94%B6%E7%9B%8A%E6%9B%B2%E7%BA%BF.svg",
+      "title": "File:首次现实收益曲线.svg",
+      "sha256": "fe032ba187bbd7023733cbd94416cdb8daf7cf25755d554a0c0519170710741f",
+      "referenced_by": [
+        "content/player/gameplay/reality.md"
+      ],
+      "status": "asset_rights_review_required",
+      "provenance": {}
+    }
+  ],
+  "blocked_image_references": [],
+  "excluded": [
+    {
+      "path": "content/ai-drafts/2026-11-15-agents-md-59f1fc50.md",
+      "reason": "quartz-ignore"
+    },
+    {
+      "path": "content/ai-drafts/2026-11-16-agents-md-10ab9578.md",
+      "reason": "quartz-ignore"
+    },
+    {
+      "path": "content/ai-drafts/2026-11-16-docs-facts-md-05434664.md",
+      "reason": "quartz-ignore"
+    }
+  ],
+  "legacy_machine_routes": [
+    {
+      "old_url": "https://wiki.oreki.net/tags/abi",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:abi"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/agp",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:agp"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/ai%E6%91%98%E8%A6%81",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:ai摘要"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/android",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:android"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/ci",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:ci"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/dex",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:dex"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/faq",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:faq"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/git",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:git"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/gson",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:gson"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/gui",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:gui"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/index",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:index"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/kotlin",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:kotlin"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/mod",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:mod"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/pages",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:pages"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/r8",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:r8"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/smali",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:smali"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/vue",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:vue"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/web",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:web"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E4%B8%80%E8%87%B4%E6%80%A7",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:一致性"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E4%B8%8B%E8%BD%BD",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:下载"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E4%BB%8B%E7%BB%8D",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:介绍"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%85%A5%E9%97%A8",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:入门"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%86%85%E5%AE%B9%E7%AE%A1%E7%BA%BF",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:内容管线"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%8E%9F%E7%89%88",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:原版"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%8E%9F%E7%89%88wiki%E7%BF%BB%E8%AF%91",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:原版wiki翻译"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%8F%82%E8%80%83",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:参考"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%8F%8D%E7%89%A9%E8%B4%A8%E7%BB%B4%E5%BA%A6",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:反物质维度"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%8F%91%E5%B8%83",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:发布"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%90%8E%E6%9C%9F",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:后期"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%90%AF%E5%8A%A8%E9%93%BE",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:启动链"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%A4%A9%E7%A5%9E",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:天神"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%AD%98%E6%A1%A3",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:存档"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%AF%BC%E8%88%AA",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:导航"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%B7%A5%E7%A8%8B%E5%86%B3%E7%AD%96",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:工程决策"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%B7%A5%E7%A8%8B%E7%BB%93%E6%9E%84",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:工程结构"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:开发入门"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E5%BC%80%E5%8F%91%E8%80%85",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:开发者"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%88%90%E5%B0%B1",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:成就"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%8C%87%E5%8D%97",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:指南"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%8C%91%E6%88%98",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:挑战"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%8E%92%E6%9F%A5",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:排查"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%8E%92%E9%9A%9C",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:排障"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%94%BB%E7%95%A5%E6%80%9D%E8%B7%AF",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:攻略思路"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:故障排查"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%95%99%E7%A8%8B",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:教程"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:数值计算"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%95%B0%E6%8D%AE%E4%B8%80%E8%87%B4%E6%80%A7",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:数据一致性"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%95%B0%E6%8D%AE%E5%A5%91%E7%BA%A6",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:数据契约"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%96%B9%E6%B3%95",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:方法"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%96%B9%E9%92%88",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:方针"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%97%A0%E9%99%90",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:无限"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%97%B6%E9%97%B4%E7%A0%94%E7%A9%B6",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:时间研究"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%9C%AF%E8%AF%AD",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:术语"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%9C%BA%E5%88%B6",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:机制"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%9E%84%E5%BB%BA",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:构建"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%9E%B6%E6%9E%84",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:架构"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%B0%B8%E6%81%92",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:永恒"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%B8%B8%E6%88%8F%E4%BB%8B%E7%BB%8D",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:游戏介绍"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%B8%B8%E6%88%8F%E6%9C%BA%E5%88%B6",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:游戏机制"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%BA%90%E7%A0%81",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:源码"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E6%BA%90%E7%A0%81%E6%8E%A5%E7%AE%A1",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:源码接管"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%89%88%E6%9C%AC",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:版本"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:版本管理"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%89%88%E6%9D%83",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:版权"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%8A%B6%E6%80%81",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:状态"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%8A%B6%E6%80%81%E5%88%A4%E6%96%AD",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:状态判断"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%8A%B6%E6%80%81%E6%9C%BA",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:状态机"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%8E%A9%E5%AE%B6",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:玩家"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%8E%A9%E6%B3%95",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:玩法"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%8E%B0%E5%AE%9E",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:现实"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%9F%A5%E8%AF%86%E5%BA%93",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:知识库"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%A4%BE%E5%8C%BA",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:社区"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%A6%BB%E7%BA%BF%E8%BF%9B%E5%BA%A6",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:离线进度"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%A7%BB%E5%8A%A8%E7%AB%AF",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:移动端"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%AB%99%E5%8A%A1",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:站务"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%AD%BE%E5%90%8D",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:签名"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%AE%97%E6%B3%95",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:算法"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%B4%A2%E5%BC%95",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:索引"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%BB%B4%E5%BA%A6",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:维度"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%BC%93%E5%AD%98",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:缓存"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%BC%96%E5%86%99%E8%A7%84%E8%8C%83",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:编写规范"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E7%BC%96%E8%BE%91%E8%A7%84%E8%8C%83",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:编辑规范"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E8%87%AA%E5%8A%A8%E5%8C%96",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:自动化"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E8%AE%B0%E6%95%B0%E6%B3%95",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:记数法"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E8%AE%B8%E5%8F%AF",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:许可"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E8%AF%81%E6%8D%AE",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:证据"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E9%80%86%E5%90%91",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:逆向"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E9%87%8D%E7%BD%AE",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:重置"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E9%97%A8%E7%A6%81",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:门禁"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E9%98%B6%E6%AE%B5",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:阶段"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E9%A6%96%E9%A1%B5",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:首页"
+    },
+    {
+      "old_url": "https://wiki.oreki.net/tags/%E9%AA%8C%E6%94%B6",
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:验收"
+    }
+  ],
+  "public_index_check": {
+    "enabled": true,
+    "index_entry_count": 232,
+    "missing_source_pages": []
+  }
+}

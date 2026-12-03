@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { stagedRedirect } from './redirect-resolver.mjs';
+const load = file => JSON.parse(fs.readFileSync(new URL(file, import.meta.url), 'utf8'));
+const model = load('./redirect-staging.json');
+const list = load('./legacy-map.json');
+assert.equal(model.state, 'staging-not-deployed');
+assert.equal(Object.keys(model.paths).length, list.length);
+assert.equal(Object.keys(model.generated_pending).length, 92);
+for (const entry of list) {
+  const dest=stagedRedirect(entry.old_url, model);
+  assert.ok(dest && dest.startsWith('https://admod.cloudwiki.us/wiki/'), entry.old_url);
+  assert.equal(decodeURIComponent(new URL(dest).pathname.slice('/wiki/'.length)).replaceAll('_', ' '), entry.target_title);
+}
+for (const path of Object.keys(model.generated_pending)) assert.equal(stagedRedirect(path, model), null);
+for (const path of ['/player','/player/','/player/index']) assert.ok(stagedRedirect(path,model));
+assert.equal(stagedRedirect('/player',model),stagedRedirect('/player/index',model));
+assert.equal(stagedRedirect('/player/',model),stagedRedirect('/player/index',model));
+assert.equal(stagedRedirect('/does-not-exist',model),null);
+assert.equal(stagedRedirect('https://third-party.example/',model),null);
+assert.equal(stagedRedirect('//third-party.example/',model),null);
+assert.equal(stagedRedirect('https://name:password@wiki.oreki.net/',model),null);
+const old='/player/gameplay/infinity?utm_source=a%20b&title=X&action=edit&oldid=44&diff=9&foo=skip#%E6%B5%8B%E8%AF%95-anchor';
+const translated=new URL(stagedRedirect(old,model));
+assert.deepEqual(Array.from(translated.searchParams),[['utm_source','a b']]);
+assert.equal(translated.hash,'#%E6%B5%8B%E8%AF%95-anchor');
+const digest=()=>createHash('sha256').update(fs.readFileSync(new URL('./redirect-staging.json', import.meta.url))).digest('hex');
+const before=digest();
+const r=spawnSync('python3',[new URL('./generate-redirects.py',import.meta.url).pathname],{stdio:'inherit'});
+assert.equal(r.status,0);
+assert.equal(digest(),before);
+console.log('PASS: exact canonical and alias coverage, safe targets, fragments, safe query allowlist, untouched unknown/tag paths, deterministic manifest');

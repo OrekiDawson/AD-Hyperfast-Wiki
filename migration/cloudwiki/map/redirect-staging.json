@@ -1,0 +1,2360 @@
+{
+  "state": "staging-not-deployed",
+  "source_sha": "12b707fc1262a4404ffbefaf383989916a915f8a",
+  "source_origin": "https://wiki.oreki.net",
+  "destination_origin": "https://admod.cloudwiki.us",
+  "rules": {
+    "matching": "exact path only; no wildcard or catch-all",
+    "query": "carry only utm_* campaign metadata; drop all unknown query parameters and MediaWiki action, title, oldid and diff controls; never concatenate arbitrary parameters",
+    "fragment": "client-side only; preserve supplied fragment exactly as a fallback; Quartz vs MediaWiki anchors require individual live verification",
+    "activation": "No redirect until destination title/main namespace and old-to-new connectivity are verified. Unknown paths and unresolved categories stay on old site."
+  },
+  "paths": {
+    "/": {
+      "title": "首页",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%A6%96%E9%A1%B5",
+      "kind": "canonical",
+      "source_path": "content/index.md"
+    },
+    "/all-entries": {
+      "title": "全部条目",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%85%A8%E9%83%A8%E6%9D%A1%E7%9B%AE",
+      "kind": "canonical",
+      "source_path": "content/all-entries.md"
+    },
+    "/antimatter-dimensions": {
+      "title": "反物质维度",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%8D%E7%89%A9%E8%B4%A8%E7%BB%B4%E5%BA%A6",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/antimatter-dimensions.md"
+    },
+    "/antimatter-dimensions-core-loop": {
+      "title": "反物质维度机制",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%8D%E7%89%A9%E8%B4%A8%E7%BB%B4%E5%BA%A6%E6%9C%BA%E5%88%B6",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/antimatter-dimensions-core-loop.md"
+    },
+    "/antimatter-dimensions-decisions": {
+      "title": "增长与重置",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%A2%9E%E9%95%BF%E4%B8%8E%E9%87%8D%E7%BD%AE",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/antimatter-dimensions-decisions.md"
+    },
+    "/architecture": {
+      "title": "架构",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%9E%B6%E6%9E%84",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/architecture/index.md"
+    },
+    "/architecture/android": {
+      "title": "Android 架构",
+      "target_url": "https://admod.cloudwiki.us/wiki/Android_%E6%9E%B6%E6%9E%84",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/architecture/android.md"
+    },
+    "/architecture/directory-migration": {
+      "title": "Android 工程为什么要回到根目录",
+      "target_url": "https://admod.cloudwiki.us/wiki/Android_%E5%B7%A5%E7%A8%8B%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%9B%9E%E5%88%B0%E6%A0%B9%E7%9B%AE%E5%BD%95",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/architecture/directory-migration.md"
+    },
+    "/architecture/kotlin-runtime": {
+      "title": "Kotlin 运行时",
+      "target_url": "https://admod.cloudwiki.us/wiki/Kotlin_%E8%BF%90%E8%A1%8C%E6%97%B6",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/architecture/kotlin-runtime.md"
+    },
+    "/architecture/parity": {
+      "title": "双端行为一致性",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%8C%E7%AB%AF%E8%A1%8C%E4%B8%BA%E4%B8%80%E8%87%B4%E6%80%A7",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/architecture/parity.md"
+    },
+    "/architecture/web": {
+      "title": "Web 架构",
+      "target_url": "https://admod.cloudwiki.us/wiki/Web_%E6%9E%B6%E6%9E%84",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/architecture/web.md"
+    },
+    "/build": {
+      "title": "构建与交付",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%9E%84%E5%BB%BA%E4%B8%8E%E4%BA%A4%E4%BB%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/build/index.md"
+    },
+    "/build/agp": {
+      "title": "AGP 构建管线：从源码到 APK",
+      "target_url": "https://admod.cloudwiki.us/wiki/AGP_%E6%9E%84%E5%BB%BA%E7%AE%A1%E7%BA%BF%EF%BC%9A%E4%BB%8E%E6%BA%90%E7%A0%81%E5%88%B0_APK",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/build/agp.md"
+    },
+    "/build/apk-signing": {
+      "title": "APK 签名与升级兼容",
+      "target_url": "https://admod.cloudwiki.us/wiki/APK_%E7%AD%BE%E5%90%8D%E4%B8%8E%E5%8D%87%E7%BA%A7%E5%85%BC%E5%AE%B9",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/build/apk-signing.md"
+    },
+    "/build/artifact-provenance": {
+      "title": "构建溯源",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%9E%84%E5%BB%BA%E6%BA%AF%E6%BA%90",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/build/artifact-provenance.md"
+    },
+    "/build/build-mod-retirement": {
+      "title": "构建脚本退役",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%9E%84%E5%BB%BA%E8%84%9A%E6%9C%AC%E9%80%80%E5%BD%B9",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/build/build-mod-retirement.md"
+    },
+    "/build/ci-cd": {
+      "title": "持续集成与交付",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90%E4%B8%8E%E4%BA%A4%E4%BB%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/build/ci-cd.md"
+    },
+    "/build/r8": {
+      "title": "R8：压缩代码，更不能压缩边界",
+      "target_url": "https://admod.cloudwiki.us/wiki/R8%EF%BC%9A%E5%8E%8B%E7%BC%A9%E4%BB%A3%E7%A0%81%EF%BC%8C%E6%9B%B4%E4%B8%8D%E8%83%BD%E5%8E%8B%E7%BC%A9%E8%BE%B9%E7%95%8C",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/build/r8.md"
+    },
+    "/build/signature-backfill": {
+      "title": "DEX 签名回填",
+      "target_url": "https://admod.cloudwiki.us/wiki/DEX_%E7%AD%BE%E5%90%8D%E5%9B%9E%E5%A1%AB",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/build/signature-backfill.md"
+    },
+    "/copyright": {
+      "title": "版权与许可",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%89%88%E6%9D%83%E4%B8%8E%E8%AE%B8%E5%8F%AF",
+      "kind": "canonical",
+      "source_path": "content/copyright.md"
+    },
+    "/current": {
+      "title": "当前工程状态",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BD%93%E5%89%8D%E5%B7%A5%E7%A8%8B%E7%8A%B6%E6%80%81",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/current/index.md"
+    },
+    "/current/known-issues": {
+      "title": "调度器状态机",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E8%B0%83%E5%BA%A6%E5%99%A8%E7%8A%B6%E6%80%81%E6%9C%BA",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/architecture/scheduler-state-machine.md"
+    },
+    "/current/project-status": {
+      "title": "如何阅读双端项目状态",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%A6%82%E4%BD%95%E9%98%85%E8%AF%BB%E5%8F%8C%E7%AB%AF%E9%A1%B9%E7%9B%AE%E7%8A%B6%E6%80%81",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/current/project-status.md"
+    },
+    "/current/release-status": {
+      "title": "发布资格",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%91%E5%B8%83%E8%B5%84%E6%A0%BC",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/current/release-status.md"
+    },
+    "/developer": {
+      "title": "开发者专区",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BC%80%E5%8F%91%E8%80%85%E4%B8%93%E5%8C%BA",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/index.md"
+    },
+    "/developer/": {
+      "title": "开发者专区",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BC%80%E5%8F%91%E8%80%85%E4%B8%93%E5%8C%BA",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/index.md"
+    },
+    "/developer/ai-summaries": {
+      "title": "AI Summary 索引",
+      "target_url": "https://admod.cloudwiki.us/wiki/AI_Summary_%E7%B4%A2%E5%BC%95",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/ai-summaries/index.md"
+    },
+    "/developer/ai-summaries/": {
+      "title": "AI Summary 索引",
+      "target_url": "https://admod.cloudwiki.us/wiki/AI_Summary_%E7%B4%A2%E5%BC%95",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/ai-summaries/index.md"
+    },
+    "/developer/ai-summaries/index": {
+      "title": "AI Summary 索引",
+      "target_url": "https://admod.cloudwiki.us/wiki/AI_Summary_%E7%B4%A2%E5%BC%95",
+      "kind": "canonical",
+      "source_path": "content/developer/ai-summaries/index.md"
+    },
+    "/developer/architecture": {
+      "title": "架构",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%9E%B6%E6%9E%84",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/architecture/index.md"
+    },
+    "/developer/architecture/": {
+      "title": "架构",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%9E%B6%E6%9E%84",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/architecture/index.md"
+    },
+    "/developer/architecture/android": {
+      "title": "Android 架构",
+      "target_url": "https://admod.cloudwiki.us/wiki/Android_%E6%9E%B6%E6%9E%84",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/android.md"
+    },
+    "/developer/architecture/android-gui-sync": {
+      "title": "Android 界面同步",
+      "target_url": "https://admod.cloudwiki.us/wiki/Android_%E7%95%8C%E9%9D%A2%E5%90%8C%E6%AD%A5",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/android-gui-sync.md"
+    },
+    "/developer/architecture/automation-ownership": {
+      "title": "自动化所有权",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%89%80%E6%9C%89%E6%9D%83",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/automation-ownership.md"
+    },
+    "/developer/architecture/celestial-implementation": {
+      "title": "天神判据与跨端编码",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%A4%A9%E7%A5%9E%E5%88%A4%E6%8D%AE%E4%B8%8E%E8%B7%A8%E7%AB%AF%E7%BC%96%E7%A0%81",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/celestial-implementation.md"
+    },
+    "/developer/architecture/derived-state-invalidation": {
+      "title": "派生状态",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%B4%BE%E7%94%9F%E7%8A%B6%E6%80%81",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/derived-state-invalidation.md"
+    },
+    "/developer/architecture/directory-migration": {
+      "title": "Android 工程为什么要回到根目录",
+      "target_url": "https://admod.cloudwiki.us/wiki/Android_%E5%B7%A5%E7%A8%8B%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%9B%9E%E5%88%B0%E6%A0%B9%E7%9B%AE%E5%BD%95",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/directory-migration.md"
+    },
+    "/developer/architecture/effect-model": {
+      "title": "效果模型",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%95%88%E6%9E%9C%E6%A8%A1%E5%9E%8B",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/effect-model.md"
+    },
+    "/developer/architecture/gui-stage-gates": {
+      "title": "Android 阶段门禁与 GUI 判据",
+      "target_url": "https://admod.cloudwiki.us/wiki/Android_%E9%98%B6%E6%AE%B5%E9%97%A8%E7%A6%81%E4%B8%8E_GUI_%E5%88%A4%E6%8D%AE",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/gui-stage-gates.md"
+    },
+    "/developer/architecture/index": {
+      "title": "架构",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%9E%B6%E6%9E%84",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/index.md"
+    },
+    "/developer/architecture/kotlin-runtime": {
+      "title": "Kotlin 运行时",
+      "target_url": "https://admod.cloudwiki.us/wiki/Kotlin_%E8%BF%90%E8%A1%8C%E6%97%B6",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/kotlin-runtime.md"
+    },
+    "/developer/architecture/numeric-model": {
+      "title": "数值模型",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%95%B0%E5%80%BC%E6%A8%A1%E5%9E%8B",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/numeric-model.md"
+    },
+    "/developer/architecture/parity": {
+      "title": "双端行为一致性",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%8C%E7%AB%AF%E8%A1%8C%E4%B8%BA%E4%B8%80%E8%87%B4%E6%80%A7",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/parity.md"
+    },
+    "/developer/architecture/save-progress-comparator": {
+      "title": "存档进度比较",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%AD%98%E6%A1%A3%E8%BF%9B%E5%BA%A6%E6%AF%94%E8%BE%83",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/save-progress-comparator.md"
+    },
+    "/developer/architecture/scheduler-state-machine": {
+      "title": "调度器状态机",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E8%B0%83%E5%BA%A6%E5%99%A8%E7%8A%B6%E6%80%81%E6%9C%BA",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/scheduler-state-machine.md"
+    },
+    "/developer/architecture/tutorial-content-pipeline": {
+      "title": "教程内容管线",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%95%99%E7%A8%8B%E5%86%85%E5%AE%B9%E7%AE%A1%E7%BA%BF",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/tutorial-content-pipeline.md"
+    },
+    "/developer/architecture/web": {
+      "title": "Web 架构",
+      "target_url": "https://admod.cloudwiki.us/wiki/Web_%E6%9E%B6%E6%9E%84",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/web.md"
+    },
+    "/developer/architecture/web-offline-simulation": {
+      "title": "Web 离线进度",
+      "target_url": "https://admod.cloudwiki.us/wiki/Web_%E7%A6%BB%E7%BA%BF%E8%BF%9B%E5%BA%A6",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/web-offline-simulation.md"
+    },
+    "/developer/architecture/web-ui-reactivity": {
+      "title": "Web 界面响应",
+      "target_url": "https://admod.cloudwiki.us/wiki/Web_%E7%95%8C%E9%9D%A2%E5%93%8D%E5%BA%94",
+      "kind": "canonical",
+      "source_path": "content/developer/architecture/web-ui-reactivity.md"
+    },
+    "/developer/build": {
+      "title": "构建与交付",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%9E%84%E5%BB%BA%E4%B8%8E%E4%BA%A4%E4%BB%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/build/index.md"
+    },
+    "/developer/build/": {
+      "title": "构建与交付",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%9E%84%E5%BB%BA%E4%B8%8E%E4%BA%A4%E4%BB%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/build/index.md"
+    },
+    "/developer/build/agp": {
+      "title": "AGP 构建管线：从源码到 APK",
+      "target_url": "https://admod.cloudwiki.us/wiki/AGP_%E6%9E%84%E5%BB%BA%E7%AE%A1%E7%BA%BF%EF%BC%9A%E4%BB%8E%E6%BA%90%E7%A0%81%E5%88%B0_APK",
+      "kind": "canonical",
+      "source_path": "content/developer/build/agp.md"
+    },
+    "/developer/build/apk-signing": {
+      "title": "APK 签名与升级兼容",
+      "target_url": "https://admod.cloudwiki.us/wiki/APK_%E7%AD%BE%E5%90%8D%E4%B8%8E%E5%8D%87%E7%BA%A7%E5%85%BC%E5%AE%B9",
+      "kind": "canonical",
+      "source_path": "content/developer/build/apk-signing.md"
+    },
+    "/developer/build/artifact-provenance": {
+      "title": "构建溯源",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%9E%84%E5%BB%BA%E6%BA%AF%E6%BA%90",
+      "kind": "canonical",
+      "source_path": "content/developer/build/artifact-provenance.md"
+    },
+    "/developer/build/build-mod-retirement": {
+      "title": "构建脚本退役",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%9E%84%E5%BB%BA%E8%84%9A%E6%9C%AC%E9%80%80%E5%BD%B9",
+      "kind": "canonical",
+      "source_path": "content/developer/build/build-mod-retirement.md"
+    },
+    "/developer/build/ci-cd": {
+      "title": "持续集成与交付",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90%E4%B8%8E%E4%BA%A4%E4%BB%98",
+      "kind": "canonical",
+      "source_path": "content/developer/build/ci-cd.md"
+    },
+    "/developer/build/index": {
+      "title": "构建与交付",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%9E%84%E5%BB%BA%E4%B8%8E%E4%BA%A4%E4%BB%98",
+      "kind": "canonical",
+      "source_path": "content/developer/build/index.md"
+    },
+    "/developer/build/r8": {
+      "title": "R8：压缩代码，更不能压缩边界",
+      "target_url": "https://admod.cloudwiki.us/wiki/R8%EF%BC%9A%E5%8E%8B%E7%BC%A9%E4%BB%A3%E7%A0%81%EF%BC%8C%E6%9B%B4%E4%B8%8D%E8%83%BD%E5%8E%8B%E7%BC%A9%E8%BE%B9%E7%95%8C",
+      "kind": "canonical",
+      "source_path": "content/developer/build/r8.md"
+    },
+    "/developer/build/signature-backfill": {
+      "title": "DEX 签名回填",
+      "target_url": "https://admod.cloudwiki.us/wiki/DEX_%E7%AD%BE%E5%90%8D%E5%9B%9E%E5%A1%AB",
+      "kind": "canonical",
+      "source_path": "content/developer/build/signature-backfill.md"
+    },
+    "/developer/current": {
+      "title": "当前工程状态",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BD%93%E5%89%8D%E5%B7%A5%E7%A8%8B%E7%8A%B6%E6%80%81",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/current/index.md"
+    },
+    "/developer/current/": {
+      "title": "当前工程状态",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BD%93%E5%89%8D%E5%B7%A5%E7%A8%8B%E7%8A%B6%E6%80%81",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/current/index.md"
+    },
+    "/developer/current/index": {
+      "title": "当前工程状态",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BD%93%E5%89%8D%E5%B7%A5%E7%A8%8B%E7%8A%B6%E6%80%81",
+      "kind": "canonical",
+      "source_path": "content/developer/current/index.md"
+    },
+    "/developer/current/known-issues": {
+      "title": "调度器状态机",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E8%B0%83%E5%BA%A6%E5%99%A8%E7%8A%B6%E6%80%81%E6%9C%BA",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/architecture/scheduler-state-machine.md"
+    },
+    "/developer/current/project-status": {
+      "title": "如何阅读双端项目状态",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%A6%82%E4%BD%95%E9%98%85%E8%AF%BB%E5%8F%8C%E7%AB%AF%E9%A1%B9%E7%9B%AE%E7%8A%B6%E6%80%81",
+      "kind": "canonical",
+      "source_path": "content/developer/current/project-status.md"
+    },
+    "/developer/current/release-status": {
+      "title": "发布资格",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%91%E5%B8%83%E8%B5%84%E6%A0%BC",
+      "kind": "canonical",
+      "source_path": "content/developer/current/release-status.md"
+    },
+    "/developer/editorial-guidelines": {
+      "title": "开发者文档怎么读、怎么写",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BC%80%E5%8F%91%E8%80%85%E6%96%87%E6%A1%A3%E6%80%8E%E4%B9%88%E8%AF%BB%E3%80%81%E6%80%8E%E4%B9%88%E5%86%99",
+      "kind": "canonical",
+      "source_path": "content/developer/editorial-guidelines.md"
+    },
+    "/developer/evidence": {
+      "title": "运行证据索引",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E8%BF%90%E8%A1%8C%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/evidence/index.md"
+    },
+    "/developer/evidence/": {
+      "title": "运行证据索引",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E8%BF%90%E8%A1%8C%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/evidence/index.md"
+    },
+    "/developer/evidence/index": {
+      "title": "运行证据索引",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E8%BF%90%E8%A1%8C%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95",
+      "kind": "canonical",
+      "source_path": "content/developer/evidence/index.md"
+    },
+    "/developer/first-contribution": {
+      "title": "第一次参与 Android 开发",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%8F%82%E4%B8%8E_Android_%E5%BC%80%E5%8F%91",
+      "kind": "canonical",
+      "source_path": "content/developer/first-contribution.md"
+    },
+    "/developer/history": {
+      "title": "开发者专区",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BC%80%E5%8F%91%E8%80%85%E4%B8%93%E5%8C%BA",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/index.md"
+    },
+    "/developer/history/index": {
+      "title": "开发者专区",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BC%80%E5%8F%91%E8%80%85%E4%B8%93%E5%8C%BA",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/index.md"
+    },
+    "/developer/index": {
+      "title": "开发者专区",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BC%80%E5%8F%91%E8%80%85%E4%B8%93%E5%8C%BA",
+      "kind": "canonical",
+      "source_path": "content/developer/index.md"
+    },
+    "/developer/project-overview": {
+      "title": "MOD 项目地图",
+      "target_url": "https://admod.cloudwiki.us/wiki/MOD_%E9%A1%B9%E7%9B%AE%E5%9C%B0%E5%9B%BE",
+      "kind": "canonical",
+      "source_path": "content/developer/project-overview.md"
+    },
+    "/developer/references": {
+      "title": "参考资料",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/references/index.md"
+    },
+    "/developer/references/": {
+      "title": "参考资料",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/references/index.md"
+    },
+    "/developer/references/index": {
+      "title": "参考资料",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99",
+      "kind": "canonical",
+      "source_path": "content/developer/references/index.md"
+    },
+    "/developer/references/source-index": {
+      "title": "源码索引",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%BA%90%E7%A0%81%E7%B4%A2%E5%BC%95",
+      "kind": "canonical",
+      "source_path": "content/developer/references/source-index.md"
+    },
+    "/developer/reverse-engineering": {
+      "title": "逆向与语义映射",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%80%86%E5%90%91%E4%B8%8E%E8%AF%AD%E4%B9%89%E6%98%A0%E5%B0%84",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/reverse-engineering/index.md"
+    },
+    "/developer/reverse-engineering/": {
+      "title": "逆向与语义映射",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%80%86%E5%90%91%E4%B8%8E%E8%AF%AD%E4%B9%89%E6%98%A0%E5%B0%84",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/reverse-engineering/index.md"
+    },
+    "/developer/reverse-engineering/decompilation": {
+      "title": "反编译与源码恢复",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%8D%E7%BC%96%E8%AF%91%E4%B8%8E%E6%BA%90%E7%A0%81%E6%81%A2%E5%A4%8D",
+      "kind": "canonical",
+      "source_path": "content/developer/reverse-engineering/decompilation.md"
+    },
+    "/developer/reverse-engineering/dex-abi": {
+      "title": "DEX 与 ABI",
+      "target_url": "https://admod.cloudwiki.us/wiki/DEX_%E4%B8%8E_ABI",
+      "kind": "canonical",
+      "source_path": "content/developer/reverse-engineering/dex-abi.md"
+    },
+    "/developer/reverse-engineering/index": {
+      "title": "逆向与语义映射",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%80%86%E5%90%91%E4%B8%8E%E8%AF%AD%E4%B9%89%E6%98%A0%E5%B0%84",
+      "kind": "canonical",
+      "source_path": "content/developer/reverse-engineering/index.md"
+    },
+    "/developer/reverse-engineering/smali-recovery": {
+      "title": "从 Smali 调用点恢复可用 API",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E4%BB%8E_Smali_%E8%B0%83%E7%94%A8%E7%82%B9%E6%81%A2%E5%A4%8D%E5%8F%AF%E7%94%A8_API",
+      "kind": "canonical",
+      "source_path": "content/developer/reverse-engineering/smali-recovery.md"
+    },
+    "/developer/troubleshooting": {
+      "title": "故障排查",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/troubleshooting/index.md"
+    },
+    "/developer/troubleshooting/": {
+      "title": "故障排查",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/troubleshooting/index.md"
+    },
+    "/developer/troubleshooting/coroutine-abi": {
+      "title": "协程 ABI 排查",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8D%8F%E7%A8%8B_ABI_%E6%8E%92%E6%9F%A5",
+      "kind": "canonical",
+      "source_path": "content/developer/troubleshooting/coroutine-abi.md"
+    },
+    "/developer/troubleshooting/index": {
+      "title": "故障排查",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5",
+      "kind": "canonical",
+      "source_path": "content/developer/troubleshooting/index.md"
+    },
+    "/developer/troubleshooting/save-compatibility": {
+      "title": "存档兼容排查",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%AD%98%E6%A1%A3%E5%85%BC%E5%AE%B9%E6%8E%92%E6%9F%A5",
+      "kind": "canonical",
+      "source_path": "content/developer/troubleshooting/save-compatibility.md"
+    },
+    "/developer/troubleshooting/web-module-startup": {
+      "title": "Web 启动链",
+      "target_url": "https://admod.cloudwiki.us/wiki/Web_%E5%90%AF%E5%8A%A8%E9%93%BE",
+      "kind": "canonical",
+      "source_path": "content/developer/troubleshooting/web-module-startup.md"
+    },
+    "/developer/troubleshooting/web-pages-artifact-integrity": {
+      "title": "Pages 产物校验",
+      "target_url": "https://admod.cloudwiki.us/wiki/Pages_%E4%BA%A7%E7%89%A9%E6%A0%A1%E9%AA%8C",
+      "kind": "canonical",
+      "source_path": "content/developer/troubleshooting/web-pages-artifact-integrity.md"
+    },
+    "/download-and-version": {
+      "title": "下载与版本",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E4%B8%8B%E8%BD%BD%E4%B8%8E%E7%89%88%E6%9C%AC",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/download-and-version/index.md"
+    },
+    "/download-and-version/android": {
+      "title": "Android：Release、安装与升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/Android%EF%BC%9ARelease%E3%80%81%E5%AE%89%E8%A3%85%E4%B8%8E%E5%8D%87%E7%BA%A7",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/download-and-version/android.md"
+    },
+    "/download-and-version/web": {
+      "title": "Web：入口、缓存与版本识别",
+      "target_url": "https://admod.cloudwiki.us/wiki/Web%EF%BC%9A%E5%85%A5%E5%8F%A3%E3%80%81%E7%BC%93%E5%AD%98%E4%B8%8E%E7%89%88%E6%9C%AC%E8%AF%86%E5%88%AB",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/download-and-version/web.md"
+    },
+    "/faq/automation-and-saves": {
+      "title": "自动化",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E8%87%AA%E5%8A%A8%E5%8C%96",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/automation.md"
+    },
+    "/faq/platform": {
+      "title": "玩家常见问题",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%A9%E5%AE%B6%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/faq/index.md"
+    },
+    "/faq/progression": {
+      "title": "阶段解锁",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%98%B6%E6%AE%B5%E8%A7%A3%E9%94%81",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/stage-gates.md"
+    },
+    "/faq/saves-and-compatibility": {
+      "title": "存档",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%AD%98%E6%A1%A3",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/saves.md"
+    },
+    "/gameplay": {
+      "title": "玩法机制",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%A9%E6%B3%95%E6%9C%BA%E5%88%B6",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/index.md"
+    },
+    "/gameplay/automation": {
+      "title": "自动化",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E8%87%AA%E5%8A%A8%E5%8C%96",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/automation.md"
+    },
+    "/gameplay/autosave": {
+      "title": "存档",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%AD%98%E6%A1%A3",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/saves.md"
+    },
+    "/gameplay/celestial-realities": {
+      "title": "特殊现实",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%89%B9%E6%AE%8A%E7%8E%B0%E5%AE%9E",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/celestial-realities.md"
+    },
+    "/gameplay/celestials": {
+      "title": "天神",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%A4%A9%E7%A5%9E",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/celestials.md"
+    },
+    "/gameplay/challenge-troubleshooting": {
+      "title": "挑战",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%8C%91%E6%88%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/challenges.md"
+    },
+    "/gameplay/challenges": {
+      "title": "挑战",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%8C%91%E6%88%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/challenges.md"
+    },
+    "/gameplay/eternity": {
+      "title": "永恒",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%B0%B8%E6%81%92",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/eternity.md"
+    },
+    "/gameplay/infinity": {
+      "title": "无限",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%97%A0%E9%99%90",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/infinity.md"
+    },
+    "/gameplay/mod-changes": {
+      "title": "原版与 MOD",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88%E4%B8%8E_MOD",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/original-vs-mod.md"
+    },
+    "/gameplay/original-vs-mod": {
+      "title": "原版与 MOD",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88%E4%B8%8E_MOD",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/original-vs-mod.md"
+    },
+    "/gameplay/platform-differences": {
+      "title": "Android 与 Web：版本和行为差异",
+      "target_url": "https://admod.cloudwiki.us/wiki/Android_%E4%B8%8E_Web%EF%BC%9A%E7%89%88%E6%9C%AC%E5%92%8C%E8%A1%8C%E4%B8%BA%E5%B7%AE%E5%BC%82",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/platform-differences.md"
+    },
+    "/gameplay/progression-infinity-eternity": {
+      "title": "阶段进度：从新档到天神",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%98%B6%E6%AE%B5%E8%BF%9B%E5%BA%A6%EF%BC%9A%E4%BB%8E%E6%96%B0%E6%A1%A3%E5%88%B0%E5%A4%A9%E7%A5%9E",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/stage-progression.md"
+    },
+    "/gameplay/reality": {
+      "title": "现实",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%B0%E5%AE%9E",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/reality.md"
+    },
+    "/gameplay/reality-time-studies": {
+      "title": "时间研究",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%97%B6%E9%97%B4%E7%A0%94%E7%A9%B6",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/time-studies.md"
+    },
+    "/gameplay/save-compatibility": {
+      "title": "存档",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%AD%98%E6%A1%A3",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/saves.md"
+    },
+    "/gameplay/saves": {
+      "title": "存档",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%AD%98%E6%A1%A3",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/saves.md"
+    },
+    "/gameplay/stage-gate-troubleshooting": {
+      "title": "阶段解锁",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%98%B6%E6%AE%B5%E8%A7%A3%E9%94%81",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/stage-gates.md"
+    },
+    "/gameplay/stage-gates": {
+      "title": "阶段解锁",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%98%B6%E6%AE%B5%E8%A7%A3%E9%94%81",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/stage-gates.md"
+    },
+    "/gameplay/stage-progression": {
+      "title": "阶段进度：从新档到天神",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%98%B6%E6%AE%B5%E8%BF%9B%E5%BA%A6%EF%BC%9A%E4%BB%8E%E6%96%B0%E6%A1%A3%E5%88%B0%E5%A4%A9%E7%A5%9E",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/stage-progression.md"
+    },
+    "/gameplay/time-studies": {
+      "title": "时间研究",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%97%B6%E9%97%B4%E7%A0%94%E7%A9%B6",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/time-studies.md"
+    },
+    "/getting-started": {
+      "title": "开始游玩",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BC%80%E5%A7%8B%E6%B8%B8%E7%8E%A9",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/getting-started/index.md"
+    },
+    "/getting-started/editorial-guidelines": {
+      "title": "开发者文档怎么读、怎么写",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BC%80%E5%8F%91%E8%80%85%E6%96%87%E6%A1%A3%E6%80%8E%E4%B9%88%E8%AF%BB%E3%80%81%E6%80%8E%E4%B9%88%E5%86%99",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/editorial-guidelines.md"
+    },
+    "/getting-started/first-crunch": {
+      "title": "首次无限",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%A6%96%E6%AC%A1%E6%97%A0%E9%99%90",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/getting-started/first-crunch.md"
+    },
+    "/getting-started/first-session": {
+      "title": "初始阶段",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%88%9D%E5%A7%8B%E9%98%B6%E6%AE%B5",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/getting-started/first-session.md"
+    },
+    "/getting-started/how-to-use": {
+      "title": "如何使用本知识库",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E6%9C%AC%E7%9F%A5%E8%AF%86%E5%BA%93",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/how-to-use.md"
+    },
+    "/getting-started/project-overview": {
+      "title": "MOD 项目地图",
+      "target_url": "https://admod.cloudwiki.us/wiki/MOD_%E9%A1%B9%E7%9B%AE%E5%9C%B0%E5%9B%BE",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/project-overview.md"
+    },
+    "/history": {
+      "title": "开发者专区",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BC%80%E5%8F%91%E8%80%85%E4%B8%93%E5%8C%BA",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/index.md"
+    },
+    "/how-to-use": {
+      "title": "如何使用本知识库",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E6%9C%AC%E7%9F%A5%E8%AF%86%E5%BA%93",
+      "kind": "canonical",
+      "source_path": "content/how-to-use.md"
+    },
+    "/index": {
+      "title": "首页",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%A6%96%E9%A1%B5",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/index.md"
+    },
+    "/mods": {
+      "title": "MOD 介绍",
+      "target_url": "https://admod.cloudwiki.us/wiki/MOD_%E4%BB%8B%E7%BB%8D",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/mods/index.md"
+    },
+    "/original": {
+      "title": "原版译文",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88%E8%AF%91%E6%96%87",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/index.md"
+    },
+    "/original/ow-achievements": {
+      "title": "原版:成就",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%88%90%E5%B0%B1",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-achievements.md"
+    },
+    "/original/ow-achievements-secret-achievements": {
+      "title": "原版:秘密成就",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%A7%98%E5%AF%86%E6%88%90%E5%B0%B1",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-achievements-secret-achievements.md"
+    },
+    "/original/ow-ad-bonus": {
+      "title": "原版:广告加成",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%B9%BF%E5%91%8A%E5%8A%A0%E6%88%90",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-ad-bonus.md"
+    },
+    "/original/ow-antimatter-dimensions": {
+      "title": "原版:反物质维度（游戏机制）",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%8F%8D%E7%89%A9%E8%B4%A8%E7%BB%B4%E5%BA%A6%EF%BC%88%E6%B8%B8%E6%88%8F%E6%9C%BA%E5%88%B6%EF%BC%89",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-antimatter-dimensions.md"
+    },
+    "/original/ow-antimatter-galaxies": {
+      "title": "原版:反物质星系",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%8F%8D%E7%89%A9%E8%B4%A8%E6%98%9F%E7%B3%BB",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-antimatter-galaxies.md"
+    },
+    "/original/ow-automation": {
+      "title": "原版:自动化",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%87%AA%E5%8A%A8%E5%8C%96",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-automation.md"
+    },
+    "/original/ow-black-hole": {
+      "title": "原版:黑洞",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E9%BB%91%E6%B4%9E",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-black-hole.md"
+    },
+    "/original/ow-break-infinity": {
+      "title": "原版:打破无限",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%89%93%E7%A0%B4%E6%97%A0%E9%99%90",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-break-infinity.md"
+    },
+    "/original/ow-celestial-navigation": {
+      "title": "原版:天神导航",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%A4%A9%E7%A5%9E%E5%AF%BC%E8%88%AA",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-celestial-navigation.md"
+    },
+    "/original/ow-celestial-navigation-gallery": {
+      "title": "原版:天神导航·图库",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%A4%A9%E7%A5%9E%E5%AF%BC%E8%88%AA%C2%B7%E5%9B%BE%E5%BA%93",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-celestial-navigation-gallery.md"
+    },
+    "/original/ow-celestials": {
+      "title": "原版:天神",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%A4%A9%E7%A5%9E",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-celestials.md"
+    },
+    "/original/ow-challenges": {
+      "title": "原版:挑战",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%8C%91%E6%88%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-challenges.md"
+    },
+    "/original/ow-charged-infinity-upgrades": {
+      "title": "原版:充能无限升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%85%85%E8%83%BD%E6%97%A0%E9%99%90%E5%8D%87%E7%BA%A7",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-charged-infinity-upgrades.md"
+    },
+    "/original/ow-dilation": {
+      "title": "原版:时间膨胀",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%B6%E9%97%B4%E8%86%A8%E8%83%80",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-dilation.md"
+    },
+    "/original/ow-dilation-upgrades": {
+      "title": "原版:膨胀升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%86%A8%E8%83%80%E5%8D%87%E7%BA%A7",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-dilation-upgrades.md"
+    },
+    "/original/ow-dilation-upgrades-doomed": {
+      "title": "原版:膨胀升级（被毁灭的现实）",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%86%A8%E8%83%80%E5%8D%87%E7%BA%A7%EF%BC%88%E8%A2%AB%E6%AF%81%E7%81%AD%E7%9A%84%E7%8E%B0%E5%AE%9E%EF%BC%89",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-dilation-upgrades-doomed.md"
+    },
+    "/original/ow-dimension-boosts": {
+      "title": "原版:维度提升",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%BB%B4%E5%BA%A6%E6%8F%90%E5%8D%87",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-dimension-boosts.md"
+    },
+    "/original/ow-dimensional-sacrifice": {
+      "title": "原版:维度献祭",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%BB%B4%E5%BA%A6%E7%8C%AE%E7%A5%AD",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-dimensional-sacrifice.md"
+    },
+    "/original/ow-dimensions": {
+      "title": "原版:维度",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%BB%B4%E5%BA%A6",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-dimensions.md"
+    },
+    "/original/ow-effarig": {
+      "title": "原版:鹿颈长",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E9%B9%BF%E9%A2%88%E9%95%BF",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-effarig.md"
+    },
+    "/original/ow-effarig-quotes": {
+      "title": "原版:鹿颈长·引语",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E9%B9%BF%E9%A2%88%E9%95%BF%C2%B7%E5%BC%95%E8%AF%AD",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-effarig-quotes.md"
+    },
+    "/original/ow-eternity": {
+      "title": "原版:永恒",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%B0%B8%E6%81%92",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-eternity.md"
+    },
+    "/original/ow-eternity-challenges": {
+      "title": "原版:永恒挑战",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%B0%B8%E6%81%92%E6%8C%91%E6%88%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-eternity-challenges.md"
+    },
+    "/original/ow-eternity-challenges-challenges": {
+      "title": "原版:永恒挑战·挑战明细",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%B0%B8%E6%81%92%E6%8C%91%E6%88%98%C2%B7%E6%8C%91%E6%88%98%E6%98%8E%E7%BB%86",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-eternity-challenges-challenges.md"
+    },
+    "/original/ow-eternity-challenges-challenges-pelle": {
+      "title": "原版:永恒挑战明细",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%B0%B8%E6%81%92%E6%8C%91%E6%88%98%E6%98%8E%E7%BB%86",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-eternity-challenges-challenges-pelle.md"
+    },
+    "/original/ow-eternity-milestones": {
+      "title": "原版:永恒里程碑",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%B0%B8%E6%81%92%E9%87%8C%E7%A8%8B%E7%A2%91",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-eternity-milestones.md"
+    },
+    "/original/ow-eternity-upgrades": {
+      "title": "原版:永恒升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%B0%B8%E6%81%92%E5%8D%87%E7%BA%A7",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-eternity-upgrades.md"
+    },
+    "/original/ow-glyph-alchemy": {
+      "title": "原版:符文炼金",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%AC%A6%E6%96%87%E7%82%BC%E9%87%91",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-glyph-alchemy.md"
+    },
+    "/original/ow-imaginary-upgrades": {
+      "title": "原版:虚幻升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%99%9A%E5%B9%BB%E5%8D%87%E7%BA%A7",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-imaginary-upgrades.md"
+    },
+    "/original/ow-infinity": {
+      "title": "原版:无限",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%A0%E9%99%90",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-infinity.md"
+    },
+    "/original/ow-infinity-challenges": {
+      "title": "原版:无限挑战",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%A0%E9%99%90%E6%8C%91%E6%88%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-infinity-challenges.md"
+    },
+    "/original/ow-infinity-dimensions": {
+      "title": "原版:无限维度",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%A0%E9%99%90%E7%BB%B4%E5%BA%A6",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-infinity-dimensions.md"
+    },
+    "/original/ow-infinity-upgrades": {
+      "title": "原版:无限升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%A0%E9%99%90%E5%8D%87%E7%BA%A7",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-infinity-upgrades.md"
+    },
+    "/original/ow-infinity-upgrades-upgrades": {
+      "title": "原版:无限升级（升级表）",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%A0%E9%99%90%E5%8D%87%E7%BA%A7%EF%BC%88%E5%8D%87%E7%BA%A7%E8%A1%A8%EF%BC%89",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-infinity-upgrades-upgrades.md"
+    },
+    "/original/ow-laitela": {
+      "title": "原版:莱特拉",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%8E%B1%E7%89%B9%E6%8B%89",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-laitela.md"
+    },
+    "/original/ow-laitela-quotes": {
+      "title": "原版:莱特拉·引语",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%8E%B1%E7%89%B9%E6%8B%89%C2%B7%E5%BC%95%E8%AF%AD",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-laitela-quotes.md"
+    },
+    "/original/ow-mods": {
+      "title": "原版:Mod 一览",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:Mod_%E4%B8%80%E8%A7%88",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-mods.md"
+    },
+    "/original/ow-nameless-ones": {
+      "title": "原版:无名氏",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%A0%E5%90%8D%E6%B0%8F",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-nameless-ones.md"
+    },
+    "/original/ow-nameless-ones-quotes": {
+      "title": "原版:无名氏·引语",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%A0%E5%90%8D%E6%B0%8F%C2%B7%E5%BC%95%E8%AF%AD",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-nameless-ones-quotes.md"
+    },
+    "/original/ow-normal-challenges": {
+      "title": "原版:普通挑战",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%99%AE%E9%80%9A%E6%8C%91%E6%88%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-normal-challenges.md"
+    },
+    "/original/ow-notations": {
+      "title": "原版:记数法",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%AE%B0%E6%95%B0%E6%B3%95",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-notations.md"
+    },
+    "/original/ow-pelle": {
+      "title": "原版:佩勒",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E4%BD%A9%E5%8B%92",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-pelle.md"
+    },
+    "/original/ow-pelle-upgrades": {
+      "title": "原版:佩勒升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E4%BD%A9%E5%8B%92%E5%8D%87%E7%BA%A7",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-pelle-upgrades.md"
+    },
+    "/original/ow-perks": {
+      "title": "原版:复兴",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%A4%8D%E5%85%B4",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-perks.md"
+    },
+    "/original/ow-prestige": {
+      "title": "原版:重置成长（威望）",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E9%87%8D%E7%BD%AE%E6%88%90%E9%95%BF%EF%BC%88%E5%A8%81%E6%9C%9B%EF%BC%89",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-prestige.md"
+    },
+    "/original/ow-ra": {
+      "title": "原版:太阳神",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%A4%AA%E9%98%B3%E7%A5%9E",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-ra.md"
+    },
+    "/original/ow-ra-quotes": {
+      "title": "原版:太阳神·引语",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%A4%AA%E9%98%B3%E7%A5%9E%C2%B7%E5%BC%95%E8%AF%AD",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-ra-quotes.md"
+    },
+    "/original/ow-reality": {
+      "title": "原版:现实",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%8E%B0%E5%AE%9E",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-reality.md"
+    },
+    "/original/ow-reality-upgrades": {
+      "title": "原版:现实升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%8E%B0%E5%AE%9E%E5%8D%87%E7%BA%A7",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-reality-upgrades.md"
+    },
+    "/original/ow-replicanti": {
+      "title": "原版:复制器",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%A4%8D%E5%88%B6%E5%99%A8",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-replicanti.md"
+    },
+    "/original/ow-save-bank": {
+      "title": "原版:存档库",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%AD%98%E6%A1%A3%E5%BA%93",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-save-bank.md"
+    },
+    "/original/ow-shortcuts": {
+      "title": "原版:快捷键",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%BF%AB%E6%8D%B7%E9%94%AE",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-shortcuts.md"
+    },
+    "/original/ow-teresa": {
+      "title": "原版:特蕾莎",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%89%B9%E8%95%BE%E8%8E%8E",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-teresa.md"
+    },
+    "/original/ow-terminology": {
+      "title": "原版:术语（佩勒用词）",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%9C%AF%E8%AF%AD%EF%BC%88%E4%BD%A9%E5%8B%92%E7%94%A8%E8%AF%8D%EF%BC%89",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-terminology.md"
+    },
+    "/original/ow-tickspeed": {
+      "title": "原版:计数频率",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%AE%A1%E6%95%B0%E9%A2%91%E7%8E%87",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-tickspeed.md"
+    },
+    "/original/ow-tickspeed-galaxy-breakdown-doomed": {
+      "title": "原版:计数频率明细",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%AE%A1%E6%95%B0%E9%A2%91%E7%8E%87%E6%98%8E%E7%BB%86",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-tickspeed-galaxy-breakdown-doomed.md"
+    },
+    "/original/ow-time-dimensions": {
+      "title": "原版:时间维度",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%B6%E9%97%B4%E7%BB%B4%E5%BA%A6",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-time-dimensions.md"
+    },
+    "/original/ow-time-studies": {
+      "title": "原版:时间研究",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%B6%E9%97%B4%E7%A0%94%E7%A9%B6",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-time-studies.md"
+    },
+    "/original/ow-v": {
+      "title": "原版:薇",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%96%87",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-v.md"
+    },
+    "/original/ow-v-quotes": {
+      "title": "原版:薇·引语",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%96%87%C2%B7%E5%BC%95%E8%AF%AD",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/ow-v-quotes.md"
+    },
+    "/player": {
+      "title": "玩家专区",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%A9%E5%AE%B6%E4%B8%93%E5%8C%BA",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/index.md"
+    },
+    "/player/": {
+      "title": "玩家专区",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%A9%E5%AE%B6%E4%B8%93%E5%8C%BA",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/index.md"
+    },
+    "/player/antimatter-dimensions": {
+      "title": "反物质维度",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%8D%E7%89%A9%E8%B4%A8%E7%BB%B4%E5%BA%A6",
+      "kind": "canonical",
+      "source_path": "content/player/antimatter-dimensions.md"
+    },
+    "/player/antimatter-dimensions-core-loop": {
+      "title": "反物质维度机制",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%8D%E7%89%A9%E8%B4%A8%E7%BB%B4%E5%BA%A6%E6%9C%BA%E5%88%B6",
+      "kind": "canonical",
+      "source_path": "content/player/antimatter-dimensions-core-loop.md"
+    },
+    "/player/antimatter-dimensions-decisions": {
+      "title": "增长与重置",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%A2%9E%E9%95%BF%E4%B8%8E%E9%87%8D%E7%BD%AE",
+      "kind": "canonical",
+      "source_path": "content/player/antimatter-dimensions-decisions.md"
+    },
+    "/player/download-and-version": {
+      "title": "下载与版本",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E4%B8%8B%E8%BD%BD%E4%B8%8E%E7%89%88%E6%9C%AC",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/download-and-version/index.md"
+    },
+    "/player/download-and-version/": {
+      "title": "下载与版本",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E4%B8%8B%E8%BD%BD%E4%B8%8E%E7%89%88%E6%9C%AC",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/download-and-version/index.md"
+    },
+    "/player/download-and-version/android": {
+      "title": "Android：Release、安装与升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/Android%EF%BC%9ARelease%E3%80%81%E5%AE%89%E8%A3%85%E4%B8%8E%E5%8D%87%E7%BA%A7",
+      "kind": "canonical",
+      "source_path": "content/player/download-and-version/android.md"
+    },
+    "/player/download-and-version/index": {
+      "title": "下载与版本",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E4%B8%8B%E8%BD%BD%E4%B8%8E%E7%89%88%E6%9C%AC",
+      "kind": "canonical",
+      "source_path": "content/player/download-and-version/index.md"
+    },
+    "/player/download-and-version/web": {
+      "title": "Web：入口、缓存与版本识别",
+      "target_url": "https://admod.cloudwiki.us/wiki/Web%EF%BC%9A%E5%85%A5%E5%8F%A3%E3%80%81%E7%BC%93%E5%AD%98%E4%B8%8E%E7%89%88%E6%9C%AC%E8%AF%86%E5%88%AB",
+      "kind": "canonical",
+      "source_path": "content/player/download-and-version/web.md"
+    },
+    "/player/faq": {
+      "title": "玩家常见问题",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%A9%E5%AE%B6%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/faq/index.md"
+    },
+    "/player/faq/": {
+      "title": "玩家常见问题",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%A9%E5%AE%B6%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/faq/index.md"
+    },
+    "/player/faq/automation-and-saves": {
+      "title": "自动化",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E8%87%AA%E5%8A%A8%E5%8C%96",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/automation.md"
+    },
+    "/player/faq/automation-and-unlocks": {
+      "title": "自动化",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E8%87%AA%E5%8A%A8%E5%8C%96",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/automation.md"
+    },
+    "/player/faq/index": {
+      "title": "玩家常见问题",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%A9%E5%AE%B6%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98",
+      "kind": "canonical",
+      "source_path": "content/player/faq/index.md"
+    },
+    "/player/faq/platform-and-version": {
+      "title": "玩家常见问题",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%A9%E5%AE%B6%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/faq/index.md"
+    },
+    "/player/faq/progression": {
+      "title": "阶段解锁",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%98%B6%E6%AE%B5%E8%A7%A3%E9%94%81",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/stage-gates.md"
+    },
+    "/player/faq/saves-and-compatibility": {
+      "title": "存档",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%AD%98%E6%A1%A3",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/saves.md"
+    },
+    "/player/gameplay": {
+      "title": "玩法机制",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%A9%E6%B3%95%E6%9C%BA%E5%88%B6",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/index.md"
+    },
+    "/player/gameplay/": {
+      "title": "玩法机制",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%A9%E6%B3%95%E6%9C%BA%E5%88%B6",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/index.md"
+    },
+    "/player/gameplay/automation": {
+      "title": "自动化",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E8%87%AA%E5%8A%A8%E5%8C%96",
+      "kind": "canonical",
+      "source_path": "content/player/gameplay/automation.md"
+    },
+    "/player/gameplay/autosave": {
+      "title": "存档",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%AD%98%E6%A1%A3",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/saves.md"
+    },
+    "/player/gameplay/celestial-realities": {
+      "title": "特殊现实",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%89%B9%E6%AE%8A%E7%8E%B0%E5%AE%9E",
+      "kind": "canonical",
+      "source_path": "content/player/gameplay/celestial-realities.md"
+    },
+    "/player/gameplay/celestials": {
+      "title": "天神",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%A4%A9%E7%A5%9E",
+      "kind": "canonical",
+      "source_path": "content/player/gameplay/celestials.md"
+    },
+    "/player/gameplay/challenge-troubleshooting": {
+      "title": "挑战",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%8C%91%E6%88%98",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/challenges.md"
+    },
+    "/player/gameplay/challenges": {
+      "title": "挑战",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%8C%91%E6%88%98",
+      "kind": "canonical",
+      "source_path": "content/player/gameplay/challenges.md"
+    },
+    "/player/gameplay/eternity": {
+      "title": "永恒",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%B0%B8%E6%81%92",
+      "kind": "canonical",
+      "source_path": "content/player/gameplay/eternity.md"
+    },
+    "/player/gameplay/index": {
+      "title": "玩法机制",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%A9%E6%B3%95%E6%9C%BA%E5%88%B6",
+      "kind": "canonical",
+      "source_path": "content/player/gameplay/index.md"
+    },
+    "/player/gameplay/infinity": {
+      "title": "无限",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%97%A0%E9%99%90",
+      "kind": "canonical",
+      "source_path": "content/player/gameplay/infinity.md"
+    },
+    "/player/gameplay/mod-changes": {
+      "title": "原版与 MOD",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88%E4%B8%8E_MOD",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/original-vs-mod.md"
+    },
+    "/player/gameplay/original-vs-mod": {
+      "title": "原版与 MOD",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88%E4%B8%8E_MOD",
+      "kind": "canonical",
+      "source_path": "content/player/gameplay/original-vs-mod.md"
+    },
+    "/player/gameplay/platform-differences": {
+      "title": "Android 与 Web：版本和行为差异",
+      "target_url": "https://admod.cloudwiki.us/wiki/Android_%E4%B8%8E_Web%EF%BC%9A%E7%89%88%E6%9C%AC%E5%92%8C%E8%A1%8C%E4%B8%BA%E5%B7%AE%E5%BC%82",
+      "kind": "canonical",
+      "source_path": "content/player/gameplay/platform-differences.md"
+    },
+    "/player/gameplay/progression-infinity-eternity": {
+      "title": "阶段进度：从新档到天神",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%98%B6%E6%AE%B5%E8%BF%9B%E5%BA%A6%EF%BC%9A%E4%BB%8E%E6%96%B0%E6%A1%A3%E5%88%B0%E5%A4%A9%E7%A5%9E",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/stage-progression.md"
+    },
+    "/player/gameplay/reality": {
+      "title": "现实",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%B0%E5%AE%9E",
+      "kind": "canonical",
+      "source_path": "content/player/gameplay/reality.md"
+    },
+    "/player/gameplay/reality-time-studies": {
+      "title": "时间研究",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%97%B6%E9%97%B4%E7%A0%94%E7%A9%B6",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/time-studies.md"
+    },
+    "/player/gameplay/save-compatibility": {
+      "title": "存档",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%AD%98%E6%A1%A3",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/gameplay/saves.md"
+    },
+    "/player/gameplay/saves": {
+      "title": "存档",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%AD%98%E6%A1%A3",
+      "kind": "canonical",
+      "source_path": "content/player/gameplay/saves.md"
+    },
+    "/player/gameplay/stage-gates": {
+      "title": "阶段解锁",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%98%B6%E6%AE%B5%E8%A7%A3%E9%94%81",
+      "kind": "canonical",
+      "source_path": "content/player/gameplay/stage-gates.md"
+    },
+    "/player/gameplay/stage-progression": {
+      "title": "阶段进度：从新档到天神",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%98%B6%E6%AE%B5%E8%BF%9B%E5%BA%A6%EF%BC%9A%E4%BB%8E%E6%96%B0%E6%A1%A3%E5%88%B0%E5%A4%A9%E7%A5%9E",
+      "kind": "canonical",
+      "source_path": "content/player/gameplay/stage-progression.md"
+    },
+    "/player/gameplay/time-studies": {
+      "title": "时间研究",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%97%B6%E9%97%B4%E7%A0%94%E7%A9%B6",
+      "kind": "canonical",
+      "source_path": "content/player/gameplay/time-studies.md"
+    },
+    "/player/getting-started": {
+      "title": "开始游玩",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BC%80%E5%A7%8B%E6%B8%B8%E7%8E%A9",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/getting-started/index.md"
+    },
+    "/player/getting-started/": {
+      "title": "开始游玩",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BC%80%E5%A7%8B%E6%B8%B8%E7%8E%A9",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/getting-started/index.md"
+    },
+    "/player/getting-started/first-crunch": {
+      "title": "首次无限",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%A6%96%E6%AC%A1%E6%97%A0%E9%99%90",
+      "kind": "canonical",
+      "source_path": "content/player/getting-started/first-crunch.md"
+    },
+    "/player/getting-started/first-session": {
+      "title": "初始阶段",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%88%9D%E5%A7%8B%E9%98%B6%E6%AE%B5",
+      "kind": "canonical",
+      "source_path": "content/player/getting-started/first-session.md"
+    },
+    "/player/getting-started/index": {
+      "title": "开始游玩",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%BC%80%E5%A7%8B%E6%B8%B8%E7%8E%A9",
+      "kind": "canonical",
+      "source_path": "content/player/getting-started/index.md"
+    },
+    "/player/index": {
+      "title": "玩家专区",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%A9%E5%AE%B6%E4%B8%93%E5%8C%BA",
+      "kind": "canonical",
+      "source_path": "content/player/index.md"
+    },
+    "/player/mods": {
+      "title": "MOD 介绍",
+      "target_url": "https://admod.cloudwiki.us/wiki/MOD_%E4%BB%8B%E7%BB%8D",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/mods/index.md"
+    },
+    "/player/mods/": {
+      "title": "MOD 介绍",
+      "target_url": "https://admod.cloudwiki.us/wiki/MOD_%E4%BB%8B%E7%BB%8D",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/mods/index.md"
+    },
+    "/player/mods/index": {
+      "title": "MOD 介绍",
+      "target_url": "https://admod.cloudwiki.us/wiki/MOD_%E4%BB%8B%E7%BB%8D",
+      "kind": "canonical",
+      "source_path": "content/player/mods/index.md"
+    },
+    "/player/original": {
+      "title": "原版译文",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88%E8%AF%91%E6%96%87",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/index.md"
+    },
+    "/player/original/": {
+      "title": "原版译文",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88%E8%AF%91%E6%96%87",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/original/index.md"
+    },
+    "/player/original/index": {
+      "title": "原版译文",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88%E8%AF%91%E6%96%87",
+      "kind": "canonical",
+      "source_path": "content/player/original/index.md"
+    },
+    "/player/original/ow-achievements": {
+      "title": "原版:成就",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%88%90%E5%B0%B1",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-achievements.md"
+    },
+    "/player/original/ow-achievements-secret-achievements": {
+      "title": "原版:秘密成就",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%A7%98%E5%AF%86%E6%88%90%E5%B0%B1",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-achievements-secret-achievements.md"
+    },
+    "/player/original/ow-ad-bonus": {
+      "title": "原版:广告加成",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%B9%BF%E5%91%8A%E5%8A%A0%E6%88%90",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-ad-bonus.md"
+    },
+    "/player/original/ow-antimatter-dimensions": {
+      "title": "原版:反物质维度（游戏机制）",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%8F%8D%E7%89%A9%E8%B4%A8%E7%BB%B4%E5%BA%A6%EF%BC%88%E6%B8%B8%E6%88%8F%E6%9C%BA%E5%88%B6%EF%BC%89",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-antimatter-dimensions.md"
+    },
+    "/player/original/ow-antimatter-galaxies": {
+      "title": "原版:反物质星系",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%8F%8D%E7%89%A9%E8%B4%A8%E6%98%9F%E7%B3%BB",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-antimatter-galaxies.md"
+    },
+    "/player/original/ow-automation": {
+      "title": "原版:自动化",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%87%AA%E5%8A%A8%E5%8C%96",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-automation.md"
+    },
+    "/player/original/ow-black-hole": {
+      "title": "原版:黑洞",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E9%BB%91%E6%B4%9E",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-black-hole.md"
+    },
+    "/player/original/ow-break-infinity": {
+      "title": "原版:打破无限",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%89%93%E7%A0%B4%E6%97%A0%E9%99%90",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-break-infinity.md"
+    },
+    "/player/original/ow-celestial-navigation": {
+      "title": "原版:天神导航",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%A4%A9%E7%A5%9E%E5%AF%BC%E8%88%AA",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-celestial-navigation.md"
+    },
+    "/player/original/ow-celestial-navigation-gallery": {
+      "title": "原版:天神导航·图库",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%A4%A9%E7%A5%9E%E5%AF%BC%E8%88%AA%C2%B7%E5%9B%BE%E5%BA%93",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-celestial-navigation-gallery.md"
+    },
+    "/player/original/ow-celestials": {
+      "title": "原版:天神",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%A4%A9%E7%A5%9E",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-celestials.md"
+    },
+    "/player/original/ow-challenges": {
+      "title": "原版:挑战",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%8C%91%E6%88%98",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-challenges.md"
+    },
+    "/player/original/ow-charged-infinity-upgrades": {
+      "title": "原版:充能无限升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%85%85%E8%83%BD%E6%97%A0%E9%99%90%E5%8D%87%E7%BA%A7",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-charged-infinity-upgrades.md"
+    },
+    "/player/original/ow-dilation": {
+      "title": "原版:时间膨胀",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%B6%E9%97%B4%E8%86%A8%E8%83%80",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-dilation.md"
+    },
+    "/player/original/ow-dilation-upgrades": {
+      "title": "原版:膨胀升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%86%A8%E8%83%80%E5%8D%87%E7%BA%A7",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-dilation-upgrades.md"
+    },
+    "/player/original/ow-dilation-upgrades-doomed": {
+      "title": "原版:膨胀升级（被毁灭的现实）",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%86%A8%E8%83%80%E5%8D%87%E7%BA%A7%EF%BC%88%E8%A2%AB%E6%AF%81%E7%81%AD%E7%9A%84%E7%8E%B0%E5%AE%9E%EF%BC%89",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-dilation-upgrades-doomed.md"
+    },
+    "/player/original/ow-dimension-boosts": {
+      "title": "原版:维度提升",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%BB%B4%E5%BA%A6%E6%8F%90%E5%8D%87",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-dimension-boosts.md"
+    },
+    "/player/original/ow-dimensional-sacrifice": {
+      "title": "原版:维度献祭",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%BB%B4%E5%BA%A6%E7%8C%AE%E7%A5%AD",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-dimensional-sacrifice.md"
+    },
+    "/player/original/ow-dimensions": {
+      "title": "原版:维度",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%BB%B4%E5%BA%A6",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-dimensions.md"
+    },
+    "/player/original/ow-effarig": {
+      "title": "原版:鹿颈长",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E9%B9%BF%E9%A2%88%E9%95%BF",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-effarig.md"
+    },
+    "/player/original/ow-effarig-quotes": {
+      "title": "原版:鹿颈长·引语",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E9%B9%BF%E9%A2%88%E9%95%BF%C2%B7%E5%BC%95%E8%AF%AD",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-effarig-quotes.md"
+    },
+    "/player/original/ow-eternity": {
+      "title": "原版:永恒",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%B0%B8%E6%81%92",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-eternity.md"
+    },
+    "/player/original/ow-eternity-challenges": {
+      "title": "原版:永恒挑战",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%B0%B8%E6%81%92%E6%8C%91%E6%88%98",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-eternity-challenges.md"
+    },
+    "/player/original/ow-eternity-challenges-challenges": {
+      "title": "原版:永恒挑战·挑战明细",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%B0%B8%E6%81%92%E6%8C%91%E6%88%98%C2%B7%E6%8C%91%E6%88%98%E6%98%8E%E7%BB%86",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-eternity-challenges-challenges.md"
+    },
+    "/player/original/ow-eternity-challenges-challenges-pelle": {
+      "title": "原版:永恒挑战明细",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%B0%B8%E6%81%92%E6%8C%91%E6%88%98%E6%98%8E%E7%BB%86",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-eternity-challenges-challenges-pelle.md"
+    },
+    "/player/original/ow-eternity-milestones": {
+      "title": "原版:永恒里程碑",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%B0%B8%E6%81%92%E9%87%8C%E7%A8%8B%E7%A2%91",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-eternity-milestones.md"
+    },
+    "/player/original/ow-eternity-upgrades": {
+      "title": "原版:永恒升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%B0%B8%E6%81%92%E5%8D%87%E7%BA%A7",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-eternity-upgrades.md"
+    },
+    "/player/original/ow-glyph-alchemy": {
+      "title": "原版:符文炼金",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%AC%A6%E6%96%87%E7%82%BC%E9%87%91",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-glyph-alchemy.md"
+    },
+    "/player/original/ow-imaginary-upgrades": {
+      "title": "原版:虚幻升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%99%9A%E5%B9%BB%E5%8D%87%E7%BA%A7",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-imaginary-upgrades.md"
+    },
+    "/player/original/ow-infinity": {
+      "title": "原版:无限",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%A0%E9%99%90",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-infinity.md"
+    },
+    "/player/original/ow-infinity-challenges": {
+      "title": "原版:无限挑战",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%A0%E9%99%90%E6%8C%91%E6%88%98",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-infinity-challenges.md"
+    },
+    "/player/original/ow-infinity-dimensions": {
+      "title": "原版:无限维度",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%A0%E9%99%90%E7%BB%B4%E5%BA%A6",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-infinity-dimensions.md"
+    },
+    "/player/original/ow-infinity-upgrades": {
+      "title": "原版:无限升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%A0%E9%99%90%E5%8D%87%E7%BA%A7",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-infinity-upgrades.md"
+    },
+    "/player/original/ow-infinity-upgrades-upgrades": {
+      "title": "原版:无限升级（升级表）",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%A0%E9%99%90%E5%8D%87%E7%BA%A7%EF%BC%88%E5%8D%87%E7%BA%A7%E8%A1%A8%EF%BC%89",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-infinity-upgrades-upgrades.md"
+    },
+    "/player/original/ow-laitela": {
+      "title": "原版:莱特拉",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%8E%B1%E7%89%B9%E6%8B%89",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-laitela.md"
+    },
+    "/player/original/ow-laitela-quotes": {
+      "title": "原版:莱特拉·引语",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%8E%B1%E7%89%B9%E6%8B%89%C2%B7%E5%BC%95%E8%AF%AD",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-laitela-quotes.md"
+    },
+    "/player/original/ow-mods": {
+      "title": "原版:Mod 一览",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:Mod_%E4%B8%80%E8%A7%88",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-mods.md"
+    },
+    "/player/original/ow-nameless-ones": {
+      "title": "原版:无名氏",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%A0%E5%90%8D%E6%B0%8F",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-nameless-ones.md"
+    },
+    "/player/original/ow-nameless-ones-quotes": {
+      "title": "原版:无名氏·引语",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%A0%E5%90%8D%E6%B0%8F%C2%B7%E5%BC%95%E8%AF%AD",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-nameless-ones-quotes.md"
+    },
+    "/player/original/ow-normal-challenges": {
+      "title": "原版:普通挑战",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%99%AE%E9%80%9A%E6%8C%91%E6%88%98",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-normal-challenges.md"
+    },
+    "/player/original/ow-notations": {
+      "title": "原版:记数法",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%AE%B0%E6%95%B0%E6%B3%95",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-notations.md"
+    },
+    "/player/original/ow-pelle": {
+      "title": "原版:佩勒",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E4%BD%A9%E5%8B%92",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-pelle.md"
+    },
+    "/player/original/ow-pelle-upgrades": {
+      "title": "原版:佩勒升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E4%BD%A9%E5%8B%92%E5%8D%87%E7%BA%A7",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-pelle-upgrades.md"
+    },
+    "/player/original/ow-perks": {
+      "title": "原版:复兴",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%A4%8D%E5%85%B4",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-perks.md"
+    },
+    "/player/original/ow-prestige": {
+      "title": "原版:重置成长（威望）",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E9%87%8D%E7%BD%AE%E6%88%90%E9%95%BF%EF%BC%88%E5%A8%81%E6%9C%9B%EF%BC%89",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-prestige.md"
+    },
+    "/player/original/ow-ra": {
+      "title": "原版:太阳神",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%A4%AA%E9%98%B3%E7%A5%9E",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-ra.md"
+    },
+    "/player/original/ow-ra-quotes": {
+      "title": "原版:太阳神·引语",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%A4%AA%E9%98%B3%E7%A5%9E%C2%B7%E5%BC%95%E8%AF%AD",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-ra-quotes.md"
+    },
+    "/player/original/ow-reality": {
+      "title": "原版:现实",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%8E%B0%E5%AE%9E",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-reality.md"
+    },
+    "/player/original/ow-reality-upgrades": {
+      "title": "原版:现实升级",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%8E%B0%E5%AE%9E%E5%8D%87%E7%BA%A7",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-reality-upgrades.md"
+    },
+    "/player/original/ow-replicanti": {
+      "title": "原版:复制器",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%A4%8D%E5%88%B6%E5%99%A8",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-replicanti.md"
+    },
+    "/player/original/ow-save-bank": {
+      "title": "原版:存档库",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%AD%98%E6%A1%A3%E5%BA%93",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-save-bank.md"
+    },
+    "/player/original/ow-shortcuts": {
+      "title": "原版:快捷键",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E5%BF%AB%E6%8D%B7%E9%94%AE",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-shortcuts.md"
+    },
+    "/player/original/ow-teresa": {
+      "title": "原版:特蕾莎",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E7%89%B9%E8%95%BE%E8%8E%8E",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-teresa.md"
+    },
+    "/player/original/ow-terminology": {
+      "title": "原版:术语（佩勒用词）",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%9C%AF%E8%AF%AD%EF%BC%88%E4%BD%A9%E5%8B%92%E7%94%A8%E8%AF%8D%EF%BC%89",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-terminology.md"
+    },
+    "/player/original/ow-tickspeed": {
+      "title": "原版:计数频率",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%AE%A1%E6%95%B0%E9%A2%91%E7%8E%87",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-tickspeed.md"
+    },
+    "/player/original/ow-tickspeed-galaxy-breakdown-doomed": {
+      "title": "原版:计数频率明细",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%AE%A1%E6%95%B0%E9%A2%91%E7%8E%87%E6%98%8E%E7%BB%86",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-tickspeed-galaxy-breakdown-doomed.md"
+    },
+    "/player/original/ow-time-dimensions": {
+      "title": "原版:时间维度",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%B6%E9%97%B4%E7%BB%B4%E5%BA%A6",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-time-dimensions.md"
+    },
+    "/player/original/ow-time-studies": {
+      "title": "原版:时间研究",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E6%97%B6%E9%97%B4%E7%A0%94%E7%A9%B6",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-time-studies.md"
+    },
+    "/player/original/ow-v": {
+      "title": "原版:薇",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%96%87",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-v.md"
+    },
+    "/player/original/ow-v-quotes": {
+      "title": "原版:薇·引语",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8E%9F%E7%89%88:%E8%96%87%C2%B7%E5%BC%95%E8%AF%AD",
+      "kind": "canonical",
+      "source_path": "content/player/original/ow-v-quotes.md"
+    },
+    "/player/terminology": {
+      "title": "玩家术语表",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%A9%E5%AE%B6%E6%9C%AF%E8%AF%AD%E8%A1%A8",
+      "kind": "canonical",
+      "source_path": "content/player/terminology.md"
+    },
+    "/references": {
+      "title": "参考资料",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/references/index.md"
+    },
+    "/references/source-index": {
+      "title": "源码索引",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%BA%90%E7%A0%81%E7%B4%A2%E5%BC%95",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/references/source-index.md"
+    },
+    "/references/terminology": {
+      "title": "玩家术语表",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E7%8E%A9%E5%AE%B6%E6%9C%AF%E8%AF%AD%E8%A1%A8",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/player/terminology.md"
+    },
+    "/reverse-engineering": {
+      "title": "逆向与语义映射",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E9%80%86%E5%90%91%E4%B8%8E%E8%AF%AD%E4%B9%89%E6%98%A0%E5%B0%84",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/reverse-engineering/index.md"
+    },
+    "/reverse-engineering/decompilation": {
+      "title": "反编译与源码恢复",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%8D%E7%BC%96%E8%AF%91%E4%B8%8E%E6%BA%90%E7%A0%81%E6%81%A2%E5%A4%8D",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/reverse-engineering/decompilation.md"
+    },
+    "/reverse-engineering/dex-abi": {
+      "title": "DEX 与 ABI",
+      "target_url": "https://admod.cloudwiki.us/wiki/DEX_%E4%B8%8E_ABI",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/reverse-engineering/dex-abi.md"
+    },
+    "/troubleshooting": {
+      "title": "故障排查",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/troubleshooting/index.md"
+    },
+    "/troubleshooting/coroutine-abi": {
+      "title": "协程 ABI 排查",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8D%8F%E7%A8%8B_ABI_%E6%8E%92%E6%9F%A5",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/troubleshooting/coroutine-abi.md"
+    },
+    "/troubleshooting/save-compatibility": {
+      "title": "存档兼容排查",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%AD%98%E6%A1%A3%E5%85%BC%E5%AE%B9%E6%8E%92%E6%9F%A5",
+      "kind": "legacy_alias_or_directory",
+      "source_path": "content/developer/troubleshooting/save-compatibility.md"
+    },
+    "/wiki-not": {
+      "title": "反物质维度 MOD：本站不是什么",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%8D%E7%89%A9%E8%B4%A8%E7%BB%B4%E5%BA%A6_MOD%EF%BC%9A%E6%9C%AC%E7%AB%99%E4%B8%8D%E6%98%AF%E4%BB%80%E4%B9%88",
+      "kind": "canonical",
+      "source_path": "content/wiki-not.md"
+    },
+    "/wiki-rules": {
+      "title": "反物质维度 MOD：知识库规则",
+      "target_url": "https://admod.cloudwiki.us/wiki/%E5%8F%8D%E7%89%A9%E8%B4%A8%E7%BB%B4%E5%BA%A6_MOD%EF%BC%9A%E7%9F%A5%E8%AF%86%E5%BA%93%E8%A7%84%E5%88%99",
+      "kind": "canonical",
+      "source_path": "content/wiki-rules.md"
+    }
+  },
+  "generated_pending": {
+    "/tags/abi": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:abi",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/agp": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:agp",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/ai%E6%91%98%E8%A6%81": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:ai摘要",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/android": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:android",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/ci": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:ci",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/dex": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:dex",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/faq": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:faq",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/git": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:git",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/gson": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:gson",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/gui": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:gui",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/index": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:index",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/kotlin": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:kotlin",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/mod": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:mod",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/pages": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:pages",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/r8": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:r8",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/smali": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:smali",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/vue": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:vue",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/web": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:web",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E4%B8%80%E8%87%B4%E6%80%A7": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:一致性",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E4%B8%8B%E8%BD%BD": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:下载",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E4%BB%8B%E7%BB%8D": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:介绍",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%85%A5%E9%97%A8": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:入门",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%86%85%E5%AE%B9%E7%AE%A1%E7%BA%BF": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:内容管线",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%8E%9F%E7%89%88": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:原版",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%8E%9F%E7%89%88wiki%E7%BF%BB%E8%AF%91": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:原版wiki翻译",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%8F%82%E8%80%83": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:参考",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%8F%8D%E7%89%A9%E8%B4%A8%E7%BB%B4%E5%BA%A6": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:反物质维度",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%8F%91%E5%B8%83": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:发布",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%90%8E%E6%9C%9F": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:后期",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%90%AF%E5%8A%A8%E9%93%BE": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:启动链",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%A4%A9%E7%A5%9E": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:天神",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%AD%98%E6%A1%A3": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:存档",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%AF%BC%E8%88%AA": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:导航",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%B7%A5%E7%A8%8B%E5%86%B3%E7%AD%96": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:工程决策",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%B7%A5%E7%A8%8B%E7%BB%93%E6%9E%84": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:工程结构",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:开发入门",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E5%BC%80%E5%8F%91%E8%80%85": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:开发者",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%88%90%E5%B0%B1": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:成就",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%8C%87%E5%8D%97": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:指南",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%8C%91%E6%88%98": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:挑战",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%8E%92%E6%9F%A5": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:排查",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%8E%92%E9%9A%9C": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:排障",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%94%BB%E7%95%A5%E6%80%9D%E8%B7%AF": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:攻略思路",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:故障排查",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%95%99%E7%A8%8B": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:教程",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:数值计算",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%95%B0%E6%8D%AE%E4%B8%80%E8%87%B4%E6%80%A7": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:数据一致性",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%95%B0%E6%8D%AE%E5%A5%91%E7%BA%A6": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:数据契约",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%96%B9%E6%B3%95": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:方法",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%96%B9%E9%92%88": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:方针",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%97%A0%E9%99%90": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:无限",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%97%B6%E9%97%B4%E7%A0%94%E7%A9%B6": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:时间研究",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%9C%AF%E8%AF%AD": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:术语",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%9C%BA%E5%88%B6": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:机制",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%9E%84%E5%BB%BA": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:构建",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%9E%B6%E6%9E%84": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:架构",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%B0%B8%E6%81%92": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:永恒",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%B8%B8%E6%88%8F%E4%BB%8B%E7%BB%8D": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:游戏介绍",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%B8%B8%E6%88%8F%E6%9C%BA%E5%88%B6": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:游戏机制",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%BA%90%E7%A0%81": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:源码",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E6%BA%90%E7%A0%81%E6%8E%A5%E7%AE%A1": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:源码接管",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%89%88%E6%9C%AC": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:版本",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:版本管理",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%89%88%E6%9D%83": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:版权",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%8A%B6%E6%80%81": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:状态",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%8A%B6%E6%80%81%E5%88%A4%E6%96%AD": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:状态判断",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%8A%B6%E6%80%81%E6%9C%BA": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:状态机",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%8E%A9%E5%AE%B6": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:玩家",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%8E%A9%E6%B3%95": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:玩法",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%8E%B0%E5%AE%9E": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:现实",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%9F%A5%E8%AF%86%E5%BA%93": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:知识库",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%A4%BE%E5%8C%BA": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:社区",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%A6%BB%E7%BA%BF%E8%BF%9B%E5%BA%A6": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:离线进度",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%A7%BB%E5%8A%A8%E7%AB%AF": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:移动端",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%AB%99%E5%8A%A1": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:站务",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%AD%BE%E5%90%8D": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:签名",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%AE%97%E6%B3%95": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:算法",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%B4%A2%E5%BC%95": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:索引",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%BB%B4%E5%BA%A6": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:维度",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%BC%93%E5%AD%98": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:缓存",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%BC%96%E5%86%99%E8%A7%84%E8%8C%83": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:编写规范",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E7%BC%96%E8%BE%91%E8%A7%84%E8%8C%83": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:编辑规范",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E8%87%AA%E5%8A%A8%E5%8C%96": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:自动化",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E8%AE%B0%E6%95%B0%E6%B3%95": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:记数法",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E8%AE%B8%E5%8F%AF": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:许可",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E8%AF%81%E6%8D%AE": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:证据",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E9%80%86%E5%90%91": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:逆向",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E9%87%8D%E7%BD%AE": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:重置",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E9%97%A8%E7%A6%81": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:门禁",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E9%98%B6%E6%AE%B5": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:阶段",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E9%A6%96%E9%A1%B5": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:首页",
+      "status": "requires-live-category-verification"
+    },
+    "/tags/%E9%AA%8C%E6%94%B6": {
+      "kind": "generated_tag_route",
+      "suggested_target_category": "Category:验收",
+      "status": "requires-live-category-verification"
+    }
+  }
+}

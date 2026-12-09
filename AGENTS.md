@@ -35,7 +35,7 @@
 ### 3.1 信息架构
 - 正式条目必须由双专区分类或自动生成的全部条目索引可达，覆盖率 100%；搜索、回链不替代导航。旧入口只保留兼容重定向，不公开展示；不得出现重复入口、空子菜单、标签泄露或孤立正式条目。
 - 使用 ordered-explorer，分类默认展开；桌面独立折叠且保存偏好，SPA 仅自动展开当前祖先；移动只切换整个面板。当前条目高亮、定位、独立滚动，短名称及浅层级优先。无子页的分类直接链接。CI 检查模型、索引及构建 DOM。
-- 内部报告和交接证据移出公开树；历史参考页用 archive: true / replaced_by，排除导航、搜索、索引、RSS、站点地图、相关推荐和回链；保留旧 URL 与 Git 历史。配置关闭 Quartz Graph，不靠 CSS 掩盖。
+- 内部报告和交接证据移出公开树；仅供追溯的归档页用 archive: true / replaced_by，排除导航、搜索、索引、RSS、站点地图、相关推荐和回链；保留旧 URL 与 Git 历史。配置关闭 Quartz Graph，不靠 CSS 掩盖。
 ### 3.2 阅读界面
 - 保持 Quartz、Markdown、SPA 和独立 Pages 部署。逐步采用 MD3 的语义色和组件，保持紧凑排版与手机优先。深色为默认设计基准，适配浅色和切换；共享语义色，图解保证对比度、避免突兀白底。
 - 保留 SPA，禁止切页进度条、动画和人为延迟。全站系统无衬线字体、代码系统等宽字体；禁用普通第三方网页字体及预连接，KaTeX 功能字体例外。纯科学计数法用正文，真正公式用数学排版。
@@ -47,10 +47,10 @@
 ## 4. GitHub 与发布
 审查、合并、规则迁移及上线前须读取[审查与交付细则](docs/Agent规则/03-审查与交付.md)。
 - 遵守 [合并门禁](docs/GitHub合并门禁.md)、[维护说明](docs/MAINTENANCE.md) 与 Workspace。Wiki Kody 独立统计，仅 Balanced；Ready/new HEAD 原生自动审查，Draft 不提前触发；核实实际回执及授权后才手动兜底，同 HEAD/配置不重复。Skipped、NOT RUN、失败、等待均非 PASS。无实际文件改动及纯 AGENTS.md 官方确认规则 skipped 的例外按 Workspace 执行，不绕 Required Checks。
-- main 必须由 GitHub 原生保护要求 PR、唯一 Required Status Check Wiki PR CI（KB PR check）、全部 review threads 解决；合并前验证实际 API、HEAD、Diff、Reviews、Threads、审批、Ruleset、CI、Owner。保护缺失记 PROTECTION_BLOCKED，真实阻断修复或有充分反证。
+- main 的 GitHub 原生保护要求 PR、`Wiki PR CI`、`Kody Review Gate` 和全部审查线程解决。合并前验证实际 API、HEAD、Diff、Reviews、Threads、审批、Ruleset、CI 和 Owner。保护缺失记 PROTECTION_BLOCKED，真实阻断修复或有充分反证。
 - REVIEW_BLOCKED 必须给具体原因、Owner、HEAD、CI/Review、额度/在途、阻断证据与下一动作；Kody 审查意见按事实修正，不将机器状态写入正文。全局审查标准归 Kody Global Rules，仓库执行标准归 AGENTS.md。
 - 单 PR 一个独立目标，400 行软建议、800 行评估拆分；规则迁移逐项保全有效条款、合并后回读。作者自检、编辑复审、Kody、Required CI、合并、Pages 部署及线上桌面/移动验收分别核实。成熟一批立即上线，不能以 CI 绿灯冒充部署或游戏验收。
 
 ## 5. 跨仓与环境
-- Android 源码化、AGP/R8、工具链、ABI、包名、签名和五渠道交付以 Android/Workspace 为准。Wiki 仅更新受影响文档，区分目标与已发布事实，不抢 Owner、不覆盖历史。
+- 旧 Android APK 的 AGP/R8、ABI、包名、签名和交付以 Android/Workspace 的适用版本规则为准。统一客户端的源码与验收以 Web 主仓候选及实际平台回执为准。Wiki 更新受影响文档时保留旧 URL 和历史证据。
 - Coreutils/PATH/pwsh、完整日志和退出码、资源、安全同步及最小验证遵守 Workspace。失败先定位根因；硬阻断附日志、已试方案、Owner 和恢复步骤。保护密钥、存档、共享 AVD、WIP 与唯一证据。

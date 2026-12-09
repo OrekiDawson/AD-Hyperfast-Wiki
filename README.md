@@ -42,7 +42,7 @@
 
 ## 来源与许可
 
-Wiki 的站点源码和文章位于 [AD-Oreki-Wiki](https://github.com/OrekiDawson/AD-Oreki-Wiki)。[主工程](https://github.com/OrekiDawson/AD-Oreki-Edition)承接游戏源码与常驻任务。[Web 发布仓](https://github.com/OrekiDawson/AD-Oreki-Edition-Web)将在切换验收后承载 oreki.net 的静态文件，[归档 Android 仓](https://github.com/OrekiDawson/AD-Oreki-Edition-Android)仍提供旧版源码与已发布的 APK。
+Wiki 的站点源码和文章位于 [AD-Oreki-Wiki](https://github.com/OrekiDawson/AD-Oreki-Wiki)。[主工程](https://github.com/OrekiDawson/AD-Oreki-Edition)承接游戏源码与常驻任务。[Web 发布仓](https://github.com/OrekiDawson/AD-Oreki-Edition-Web)将在切换验收后承载 oreki.net 的静态文件，[归档 Android 仓](https://github.com/OrekiDawson/AD-Oreki-Edition-Android)保留旧版源码和发行记录，访问归档内容需要相应权限。
 
 本站有权授权的原创百科文字采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。原版 Wiki 译文、代码、图片和游戏素材仍受各自版权、许可证与署名要求约束；转载时请保留文章来源、作者与修改说明。
 

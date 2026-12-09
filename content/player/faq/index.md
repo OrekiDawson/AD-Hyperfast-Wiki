@@ -23,13 +23,13 @@ aliases:
 
 ## 版本与通关时间
 
-Android 玩家从 [Android Releases](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases) 下载 APK；浏览器玩家可打开 [oreki.net](https://oreki.net/)。Stable 用于日常游玩，Pre-release 用于测试，具体风险与安装方法见[下载与版本](/player/download-and-version/)。尝试预发布版或回退前先按[存档](/player/gameplay/saves)保留独立备份及原安装包，安装问题应记录设备和错误信息。
+浏览器玩家可打开 [oreki.net](https://oreki.net/)。主工程的 Tauri Android 客户端仍在验收，公开 APK 的可用状态见[安装与升级](/player/download-and-version/android)。Stable 用于日常游玩，Pre-release 用于测试，具体风险与安装方法见[下载与版本](/player/download-and-version/)。尝试预发布版或回退前先按[存档](/player/gameplay/saves)保留独立备份及原安装包，安装问题应记录设备和错误信息。
 
 约 180 分钟是真实新档的设计体验目标，不是每个版本、玩家或设备的保证。版本、手动操作、自动化设置及故障都会影响结果；历史测试不能替代当前版本的证据。详见[项目状态](/developer/current/project-status)。
 
 ## 有效问题报告
 
-先保护存档，再写清平台与版本、发生阶段、操作过程、预期与实际结果四类信息；必要时附去除敏感信息的截图。Android 问题可发到  [Android Issues](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/issues)，Web 问题可发到  [Web Issues](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/issues)。不要公开账号令牌、私人文件路径或包含个人数据的存档。
+先保护存档，再写清平台与版本、发生阶段、操作过程、预期与实际结果四类信息；必要时附去除敏感信息的截图。游戏问题统一提交到[主工程问题区](https://github.com/OrekiDawson/AD-Oreki-Edition/issues)。如果问题出在旧版 Android APK，请附旧版的版本号；已保存安装包的身份可对照[旧版发行记录](/developer/current/release-status#旧版发行记录)。不要公开账号令牌、私人文件路径或包含个人数据的存档。
 
 ## 进一步阅读
 

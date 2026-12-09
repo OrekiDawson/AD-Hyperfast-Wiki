@@ -11,7 +11,9 @@ tags:
 
 游戏内教程最容易退化成两份互相漂移的文本：Web 改了章节，Android 仍显示旧稿；弹窗里修了一个术语，生成资产却没有更新；章节少了一个字段，界面不报错，只是悄悄少了一段内容。对读者来说，这些问题都像“教程偶尔不可信”；对开发者来说，根因是内容没有被当成有版本、有结构、有生成边界的数据产品。
 
-当前项目把教程正文集中到一份 JSON，并让 Web 与 Android 分别消费它。本文依据固定源码提交  [`b28b231efa5b694ce1da8a1e508cfc3ecc099344`](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/tree/b28b231efa5b694ce1da8a1e508cfc3ecc099344)，解释这条内容管线的契约、阶段派生、生成校验和排障方法。重点是“内容怎样可靠地到达两个运行时”，不是教程 UI 怎样排版，也不是玩家应当怎样推进游戏。
+旧版 Web 和 Android 曾从同一份 JSON 生成各自的教程资产。下文以[冻结的旧 Web 实现](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/commit/b28b231efa5b694ce1da8a1e508cfc3ecc099344)解释字段契约、阶段派生和生成校验，适用于追查旧版内容差异。
+
+主工程候选的 Tauri 客户端打包 Web 教程入口与资源，和浏览器使用同一阅读界面。维护当前教程时，应从[主工程](https://github.com/OrekiDawson/AD-Oreki-Edition)的 `src/core/oreki-tutorial-data.json` 修改正文，经生成校验后核对浏览器和 Tauri 客户端显示的章节；旧 Android 生成器只用于理解历史 APK。
 
 ## 唯一内容源
 
@@ -22,7 +24,7 @@ tags:
 ```text
 JSON 正文
    ├─ Web 生成模块 → Web 教程读取器
-   └─ Android 生成脚本 → Android 教程资产
+   └─ 旧 Android 生成脚本 → 历史 APK 教程资产
 ```
 
 如果渲染组件里再补一段“临时说明”，就会出现三个版本：JSON、Web 组件和 Android 资产。下一次翻译或术语修订时，没人能回答哪一份才是权威。正确的修复位置是内容源或生成器，而不是在某个按钮点击后临时替换字符串。
@@ -59,7 +61,7 @@ parse(JSON) → serialize(ESM)
 
 ```text
 游戏状态 → 阶段快照 → 章节可见状态
-                    ↘ 内容字段 → Web/Android 各自排版
+                    ↘ 内容字段 → Web 教程组件
 ```
 
 不要为了修一段教程文字，往 JSON 里加入当前客户端才能理解的 View ID、DOM 选择器或 Android 资源名；那会把内容数据变成渲染代码，重新制造平台分叉。
@@ -87,14 +89,13 @@ parse(JSON) → serialize(ESM)
 
 ## 从一次修改到两个运行时
 
-修改教程正文时，建议沿这条最短路径：
+修改教程正文后，用同一份候选核对浏览器与 Tauri 客户端：
 
-1. 从固定 Android/Web 源码确认机制、术语和阶段条件；
+1. 从主工程候选源码确认机制、术语和阶段条件；
 2. 只编辑 `src/core/oreki-tutorial-data.json` 中对应字段；
 3. 运行 `gen_tutorial_module.mjs` 生成 Web 模块；
 4. 运行 `validate_tutorial.mjs`，确认源 JSON 与生成文件一致；
-5. 由 Android 的同源生成流程消费同一 JSON，并核对其资产边界；
-6. 逐端检查读取器是否能正确处理字段、阶段状态和附录边界。
+5. 核对浏览器制品和 Tauri 打包资源内的教程模块来自同一提交，再在两个运行环境打开对应章节，检查阶段提示和附录。
 
 不要直接编辑 `oreki-tutorial-data.gen.js`，也不要把 Android 生成资产反向复制回 JSON。更不要先改渲染器来“适应”一个结构不合法的章节；如果内容需要新字段，应先更新 schema、生成器、校验器和两端读取器，再迁移正文。
 
@@ -106,7 +107,7 @@ parse(JSON) → serialize(ESM)
 
 ### Android 与 Web 章节数量不同
 
-先核对两端是否消费同一 JSON 版本，再看 Android 生成脚本是否忽略了附录、草稿或未知字段。章节数量差异不一定是 UI 漏渲染，也可能是两个生成器对“主线章节”和“附录”的定义不一致。
+如果比对的是旧原生 APK，先核对旧版 Android 生成器对主线章节、附录和草稿的筛选。若两端均为主工程候选，先比对源码提交及打包模块，再检查两个测试档的阶段状态。
 
 ### 章节能打开但某块内容消失
 

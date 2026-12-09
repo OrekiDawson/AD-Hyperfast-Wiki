@@ -1,11 +1,11 @@
 # 中文 Wiki / Quartz 5 · Agent 长期规则
 
-> [Workspace AGENTS.md](https://github.com/OrekiDawson/AD-Oreki-Edition-Workspace/blob/main/AGENTS.md) 统一管理跨仓共性规则；本仓仅补充 Wiki 约束。用户最新授权、实际平台保护与安全门禁优先，按 Workspace 刷新规则、HEAD、Owner 和任务。
+> [主工程 AGENTS.md](https://github.com/OrekiDawson/AD-Oreki-Edition/blob/main/AGENTS.md) 统一管理跨仓共性规则；本仓仅补充 Wiki 约束。用户最新授权、实际平台保护与安全门禁优先，按主工程刷新规则、HEAD、Owner 和任务。
 
 ## 1. 职责与执行
 - Lead 统一派工、复审、合并及发布；按文件 Owner 隔离工作树，内容编辑、信息架构、前端工程可并行。共享资料，避免重复读取和写入冲突。
-- 按读者任务分批，优先更新首页和开发者架构入口。使用 Workspace 唯一《任务书.md》的 Wiki 条目派工，逐页台账记录证据。优先收口已有 PR，外部等待期间继续独立工作，不重复 Goal 或自行分配 R 编号。
-- 遵守 Workspace 的 PR、预算、资源、反馈、同步及日志门禁；不空转、不重复付费、不覆盖 WIP。
+- 按读者任务分批，优先更新首页和开发者架构入口。使用主工程唯一《任务书.md》的 Wiki 条目派工，逐页台账记录证据。优先收口已有 PR，外部等待期间继续独立工作，不重复 Goal 或自行分配 R 编号。
+- 遵守主工程的 PR、预算、资源、反馈、同步及日志门禁；不空转、不重复付费、不覆盖 WIP。
 - AGENTS.md 目标 ≤100 行、≤8 KiB，按主题编号，仅写现行规则；事实入 FACTS，任务入 Issue，历史入 Git，流程入专项文档。禁止流水账。
 
 ## 2. 内容与编辑
@@ -27,7 +27,7 @@
 - 维护[全站台账](docs/全站重构页面台账.md)、[玩家台账](docs/玩家专区重构台账.md)、[开发者台账](docs/开发者专区重构台账.md)；逐页独立记录作者化、数值格式、组件化、正文、复审、PR/Commit、合并与上线。档案、兼容、草稿单列；台账、改名和格式不算重写。
 - 全站任务的优先级、范围、完成条件及临时交付周期以当前 Issue 为准；不固化历史任务编号、当前页数或 PR 状态。
 ### 2.4 正文审校
-- 作者核查事实、步骤、语言、版权、链接。按 Workspace 和最新授权完成 Lead 正文复审；专项指引中独立批次复审及 Lead 自撰复审未获撤销前仍保留。CI/Kody 不替代编辑复审。
+- 作者核查事实、步骤、语言、版权、链接。按主工程规则和最新授权完成 Lead 正文复审；专项指引中独立批次复审及 Lead 自撰复审未获撤销前仍保留。CI/Kody 不替代编辑复审。
 - 实际内容缺陷或未完成必要复审记 EDITORIAL_BLOCKED；与 Kody/CI/Pages 独立。仅复审受影响内容及上下文。
 
 ## 3. 导航、视觉与公开边界
@@ -46,11 +46,11 @@
 
 ## 4. GitHub 与发布
 审查、合并、规则迁移及上线前须读取[审查与交付细则](docs/Agent规则/03-审查与交付.md)。
-- 遵守 [合并门禁](docs/GitHub合并门禁.md)、[维护说明](docs/MAINTENANCE.md) 与 Workspace。Wiki Kody 独立统计，仅 Balanced；Ready/new HEAD 原生自动审查，Draft 不提前触发；核实实际回执及授权后才手动兜底，同 HEAD/配置不重复。Skipped、NOT RUN、失败、等待均非 PASS。无实际文件改动及纯 AGENTS.md 官方确认规则 skipped 的例外按 Workspace 执行，不绕 Required Checks。
+- 遵守 [合并门禁](docs/GitHub合并门禁.md)、[维护说明](docs/MAINTENANCE.md) 与主工程规则。Wiki Kody 独立统计，仅 Balanced；Ready/new HEAD 原生自动审查，Draft 不提前触发；核实实际回执及授权后才手动兜底，同 HEAD/配置不重复。Skipped、NOT RUN、失败、等待均非 PASS。无实际文件改动及纯 AGENTS.md 官方确认规则 skipped 的例外按主工程规则执行，不绕 Required Checks。
 - main 的 GitHub 原生保护要求 PR、`Wiki PR CI`、`Kody Review Gate` 和全部审查线程解决。合并前验证实际 API、HEAD、Diff、Reviews、Threads、审批、Ruleset、CI 和 Owner。保护缺失记 PROTECTION_BLOCKED，真实阻断修复或有充分反证。
 - REVIEW_BLOCKED 必须给具体原因、Owner、HEAD、CI/Review、额度/在途、阻断证据与下一动作；Kody 审查意见按事实修正，不将机器状态写入正文。全局审查标准归 Kody Global Rules，仓库执行标准归 AGENTS.md。
 - 单 PR 一个独立目标，400 行软建议、800 行评估拆分；规则迁移逐项保全有效条款、合并后回读。作者自检、编辑复审、Kody、Required CI、合并、Pages 部署及线上桌面/移动验收分别核实。成熟一批立即上线，不能以 CI 绿灯冒充部署或游戏验收。
 
 ## 5. 跨仓与环境
-- 旧 Android APK 的 AGP/R8、ABI、包名、签名和交付以 Android/Workspace 的适用版本规则为准。统一客户端的源码与验收以 Web 主仓候选及实际平台回执为准。Wiki 更新受影响文档时保留旧 URL 和历史证据。
-- Coreutils/PATH/pwsh、完整日志和退出码、资源、安全同步及最小验证遵守 Workspace。失败先定位根因；硬阻断附日志、已试方案、Owner 和恢复步骤。保护密钥、存档、共享 AVD、WIP 与唯一证据。
+- 旧 Android APK 的 AGP/R8、ABI、包名、签名和交付以归档 Android 的适用版本规则为准。统一客户端的源码与验收以主工程及实际平台回执为准。Wiki 更新受影响文档时保留旧 URL 和历史证据。
+- Coreutils/PATH/pwsh、完整日志和退出码、资源、安全同步及最小验证遵守主工程规则。失败先定位根因；硬阻断附日志、已试方案、Owner 和恢复步骤。保护密钥、存档、共享 AVD、WIP 与唯一证据。

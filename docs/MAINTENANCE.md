@@ -11,7 +11,7 @@
 
 - 唯一权威编写规则：`content/wiki-rules.md`（公开页面 `/wiki-rules`）。
 - `docs/CONTENT_QUALITY.md` 是兼容入口，只保留摘要与指向；`docs/ARTICLE_TEMPLATE.md` 是编辑模板。
-- 公开编辑原则只在 `content/wiki-rules.md` 维护；内部执行规则与审查流程由 `AGENTS.md`、`docs/AGENT_GUIDE.md` 和本维护说明承接。当前工作读 [Workspace 常驻任务书](https://github.com/OrekiDawson/AD-Oreki-Edition-Workspace/blob/docs/permanent-taskbook-unified-architecture/%E4%BB%BB%E5%8A%A1%E4%B9%A6.md) 中的 Wiki 队列，逐页证据留在既有台账与报告。
+- 公开编辑原则只在 `content/wiki-rules.md` 维护；内部执行规则与审查流程由 `AGENTS.md`、`docs/AGENT_GUIDE.md` 和本维护说明承接。当前工作读 [主工程常驻任务书](https://github.com/OrekiDawson/AD-Oreki-Edition/blob/23e792a749a537bb307587c31642a58ae7429840/%E4%BB%BB%E5%8A%A1%E4%B9%A6.md) 中的 Wiki 队列，逐页证据留在既有台账与报告。
 
 ## 日常流程
 

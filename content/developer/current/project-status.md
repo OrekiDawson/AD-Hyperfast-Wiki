@@ -36,6 +36,6 @@ aliases:
 
 ## 如何使用已有证据
 
-[Web 默认配置长跑](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/actions/runs/48285904819)、[浏览器 WASM 长跑](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/actions/runs/48289098106)和 [Android WebView 长跑](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/actions/runs/48292783345)各自绑定不同的候选和环境，可在运行回执中查看结果。旧 APK 的继承档可用于复现单个永恒挑战，早期版本的计时也可用于寻找瓶颈。当前版本的通关结论须对应当前候选的真实新档和原版终局判据。
+[Web 默认配置长跑](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/actions/runs/48285904819)、[浏览器 WASM 长跑](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/actions/runs/48289098106)和 [Android WebView 长跑](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/actions/runs/48292783345)各自绑定不同的候选和环境，可在运行回执中查看结果。迁移后可从[主工程 WASM 长跑](https://github.com/OrekiDawson/AD-Oreki-Edition/actions/runs/48366865138)查看新候选的运行记录。旧 APK 的继承档可用于复现单个永恒挑战，早期版本的计时也可用于寻找瓶颈。当前版本的通关结论须对应当前候选的真实新档和原版终局判据。
 
 继续阅读：[自动化](/player/gameplay/automation) · [发布资格](/developer/current/release-status) · [存档兼容](/developer/troubleshooting/save-compatibility)

@@ -16,7 +16,7 @@ tags:
 
 <h1>反物质维度 MOD Wiki</h1>
 
-<p class="home-lede">这里收录反物质维度的玩法机制、原版 Wiki 中文译文，以及本 MOD 从 Web 游戏走向共享核心的技术资料。</p>
+<p class="home-lede">这里收录反物质维度的玩法机制、原版 Wiki 中文译文，以及本 MOD 的 Web 界面、Rust 共享核心与跨平台客户端资料。</p>
 
 </div>
 

@@ -178,7 +178,7 @@ jobs:
                         any(.steps[]; .name == "Wiki dependency security and license" and .conclusion == "success")) and
                       any(.[]; .name == "Wiki browser acceptance" and .conclusion == "success")
                   ' <<< "$jobs" >/dev/null; then
-                    result=success
+                    result=neutral
                     title='可信依赖更新 · Kody 不适用'
                     summary="已核验 Dependabot 的身份、签名及仅依赖改动范围。Kody 不适用。构建、测试、浏览器、依赖安全和许可证检查均通过（Actions $run_id，第 $attempt 次）。"
                   fi

@@ -199,7 +199,7 @@ gh() {
     def test_trusted_pass_keeps_kody_inapplicable(self):
         published = self.reconcile()
         self.assertIn("name=Kody Review Gate", published)
-        self.assertIn("conclusion=success", published)
+        self.assertIn("conclusion=neutral", published)
         self.assertIn("Kody 不适用", published)
 
     def test_skipped_dependency_validation_cannot_satisfy_gate(self):

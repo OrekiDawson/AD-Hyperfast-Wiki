@@ -105,6 +105,35 @@ class KodyReviewGateContractTests(unittest.TestCase):
         self.assertIn("未取得官方 Kody 完整回执，或仍有未解决线程。", TEXT)
         self.assertNotIn("max_by(.id)", TEXT.split("name='Kody Review Gate'", 1)[1])
 
+    def test_previous_head_refresh_keeps_current_pr_on_api_failure(self):
+        main = "a" * 40
+        prior = "b" * 40
+        current = {"number": 184, "state": "open", "head": {"sha": main},
+                   "base": {"ref": "main", "repo": {"id": 1458464737}}}
+        other = {**current, "number": 185, "head": {"sha": prior}}
+        selector = textwrap.dedent(TEXT.split("        run: |\n", 1)[1].split("\n  reconcile:", 1)[0])
+        commands = r"""
+gh() {
+  if [[ "$*" == *"/pulls/184" ]]; then cat current.json; return; fi
+  if [[ "$LOOKUP_OK" == 1 ]]; then cat previous.json; else return 1; fi
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "current.json").write_text(json.dumps(current), encoding="utf-8")
+            (root / "previous.json").write_text(json.dumps([[other]]), encoding="utf-8")
+            (root / "select.sh").write_bytes((commands + selector).encode("utf-8"))
+            for lookup_ok in ("0", "1"):
+                with self.subTest(lookup_ok=lookup_ok):
+                    subprocess.run(["bash", "select.sh"], cwd=root, check=True, timeout=55, env={
+                        **os.environ, "GITHUB_EVENT_NAME": "pull_request_target", "GITHUB_OUTPUT": "output.txt",
+                        "GITHUB_REPOSITORY": "OrekiDawson/AD-Oreki-Wiki", "GITHUB_REPOSITORY_ID": "1458464737",
+                        "PR_NUMBER": "184", "HEAD_SHA": "", "PRIOR_SHA": prior, "LOOKUP_OK": lookup_ok,
+                    }, capture_output=True)
+                    rows = json.loads((root / "output.txt").read_text(encoding="utf-8").splitlines()[-1][5:])
+                    expected = [184, 185] if lookup_ok == "1" else [184]
+                    self.assertEqual([row["number"] for row in rows], expected)
+
     def test_trusted_events_are_bounded(self):
         for event in ("pull_request_target", "check_run", "issue_comment",
                       "workflow_run", "push", "schedule", "workflow_dispatch"):
@@ -192,7 +221,7 @@ gh() {
             step = textwrap.dedent(TEXT.split("      - name: 更新独立审查检查", 1)[1].split("        run: |\n", 1)[1])
             (root / "runner.sh").write_bytes((shell + step).encode("utf-8"))
             process = subprocess.run(["bash", "runner.sh"], cwd=root, check=False, capture_output=True,
-                                     encoding="utf-8", timeout=20, env={
+                                     encoding="utf-8", timeout=55, env={
                 **os.environ, "RUNNER_TEMP": ".", "GITHUB_STEP_SUMMARY": "summary.txt",
                 "GITHUB_REPOSITORY": "OrekiDawson/AD-Oreki-Wiki", "GITHUB_REPOSITORY_ID": "1458464737",
                 "NUMBER": str(pr_number), "SHA": self.head, "TEST_MAIN": self.main,

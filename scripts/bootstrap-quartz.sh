@@ -41,6 +41,9 @@ if [ -d quartz/styles ]; then
 fi
 mkdir -p "$TARGET/scripts"
 cp -r scripts/. "$TARGET/scripts/"
+# 导航与版权检查读取明确的图片来源输入，公开站点仍只来自 content/。
+mkdir -p "$TARGET/docs/translation"
+cp docs/translation/original-image-manifest.json "$TARGET/docs/translation/"
 # 仅在构建副本中按当前正式内容树生成索引，不覆盖开发中的源文件。
 (cd "$TARGET" && node scripts/generate-navigation.mjs)
 cp README.md "$TARGET/README.md"

@@ -25,6 +25,6 @@ aliases:
 
 ## 项目入口
 
-- [Web 源码仓库](https://github.com/OrekiDawson/AD-Oreki-Edition-Web)
-- [Android Releases](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases)
+- [主工程源码与游戏反馈](https://github.com/OrekiDawson/AD-Oreki-Edition)
+- [Android 客户端与历史版本](/player/download-and-version/android)
 - [开发者专区](/developer/)

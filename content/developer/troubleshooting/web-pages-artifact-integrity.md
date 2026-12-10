@@ -10,7 +10,9 @@ tags:
 
 “页面能打开”只说明浏览器收到了可解析的 HTML。它不能说明页面来自批准的提交，也不能说明脚本、样式和媒体文件属于同一份构建。静态站点出现白屏、旧界面或部分功能失效时，先判断问题是在部署身份、目录组装、资源缓存还是运行时；否则很容易反复发布，却始终没有增加有效证据。
 
-本文讨论 Web Pages 的产物身份和排障顺序。源码、部署工作流和验证脚本以 Web 仓库提交  [`b28b231efa5b694ce1da8a1e508cfc3ecc099344`](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/tree/b28b231efa5b694ce1da8a1e508cfc3ecc099344)  为参考；它解释的是静态站点如何证明“发布了哪一版”，不是某次部署已经成功的报告。
+排查 `oreki.net` 时，先看域名正在提供哪个版本的部署清单。旧站用 `deployment.json` 对应旧 Web 源码提交和 CI 运行，下文的 staging 示例以[冻结的旧 Web 实现](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/commit/b28b231efa5b694ce1da8a1e508cfc3ecc099344)为参考。
+
+新链路的候选制品从[主工程](https://github.com/OrekiDawson/AD-Oreki-Edition)构建，`release.json` 记录主工程版本、源提交、构建运行及 WASM 摘要。发布仓还会核对下载归档的独立摘要。排查时先匹配源提交和构建运行，再比较浏览器实际下载的 WASM 与清单值。该链路仍处于切换验收，具体状态见[项目概览](../project-overview.md)。
 
 ## 先把故障分成四层
 
@@ -49,7 +51,7 @@ git rev-parse HEAD == approved_sha == GITHUB_SHA
 
 如果工作流在批准后重新检出浮动的 `main`，就会形成错配：CI 检查了提交 A，部署却组装提交 B。即使 B 看起来更新，A 的检查结果也不能证明 B。遇到这种情况，应先停止线上验收，回到部署输入和 CI 的 `head_sha` 重新对齐。
 
-当前仓库还需要受保护的 `web-production` 环境，并通过凭据触发 Pages 仓的 `deploy-approved-web.yml`。这意味着源仓库的成功只代表部署请求通过了自己的门槛，不能把它当成生产 Pages 已经完成更新。
+旧发布链使用受保护的 `web-production` 环境，并通过凭据触发 Pages 仓的 `deploy-approved-web.yml`。这意味着源仓库的成功只代表部署请求通过了自己的门槛，不能把它当成生产 Pages 已经完成更新。
 
 ## 二、检查 staging
 
@@ -127,18 +129,18 @@ Pages 站点中的 `deployment.json` 是给验收脚本读取的身份记录，�
 
 先确认当前入口和相关模块确实被加载，再区分游戏时钟、存档加载、自动化动作和 UI 投影。资源哈希只能证明“拿到什么”，不能证明“代码做了什么”。
 
-## 修改发布链后的最小验证
+## 验证发布链修改
 
-修改部署工作流或组装脚本后，按以下顺序验证：
+以下是旧站使用 `deployment.json` 时的验收顺序：
 
 1. 用 `check_deploy_workflow.mjs`（源码定位：OrekiDawson/AD-Oreki-Edition-Web@b28b231efa5b694ce1da8a1e508cfc3ecc099344/scripts/check_deploy_workflow.mjs） 确认精确 SHA、对应 CI、受保护环境和 Pages dispatch 仍然存在；
 2. 在临时 staging 目录中执行一次缺资源的负向测试；
 3. 从同一候选生成 `deployment.json`，核对 SHA 和 CI 运行编号；
 4. 部署后先检查身份与受影响资源字节，再做移动浏览器启动、时钟和导航检查。
 
-这套顺序把“发布错版”“目录缺文件”“缓存旧资源”和“游戏运行故障”分开。每一层都先证明自己的对象，下一层才有继续调查的价值。
+核对新链路时，先拿下载文件的 SHA-256 对照 Actions 制品记录，再从归档中提取 `release.json`，核对源提交、版本和构建运行。部署后再读取线上同名清单，核对浏览器实际获得的 WASM 摘要和执行后端。若线上仍提供旧站，继续使用 `deployment.json` 识别当前版本。
 
-## 相关入口
+## 旧站实现与相关入口
 
 - Pages 请求工作流 `deploy.yml`（源码定位：OrekiDawson/AD-Oreki-Edition-Web@b28b231efa5b694ce1da8a1e508cfc3ecc099344/.github/workflows/deploy.yml）：批准提交、CI 复用、环境保护和 Pages dispatch。
 - staging 检查器 `check_pages_staging.py`（源码定位：OrekiDawson/AD-Oreki-Edition-Web@b28b231efa5b694ce1da8a1e508cfc3ecc099344/scripts/check_pages_staging.py）：站点结构、CNAME 与本地资源路径检查。

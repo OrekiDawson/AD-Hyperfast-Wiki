@@ -16,14 +16,14 @@ aliases:
 
 ## 我该下载哪个版本？
 
-前往 [Android 发布页面](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases)，在发布说明下方的 Assets 中寻找 APK。GitHub 提供的 Source code 压缩包是给开发者看的，并不能直接安装游戏。
+主工程的 Tauri Android 客户端仍在验收，目前没有公开 APK。可以先在 [oreki.net](https://oreki.net/) 游玩，后续通过[主工程发行页](https://github.com/OrekiDawson/AD-Oreki-Edition/releases)查看经验证的客户端。已安装旧版的玩家可继续使用现有应用，建议先导出一份独立备份。
 
-截至 2026 年 11 月 29 日，有两种选择：
+以下是 2026 年 11 月 29 日核对的历史版本。归档仓访问需要权限，表中的版本信息可用于识别已经保存的 APK。
 
 | 版本 | 适合谁 |
 | --- | --- |
-| [正式版 3.21.0](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases/tag/android-update-3.21.0-a12b5cd6) | 想继续日常游玩，不打算专门测试新功能的玩家 |
-| [MOD 1.0.3 预发布](https://github.com/OrekiDawson/AD-Oreki-Edition-Android/releases/tag/android-prerelease-3.21.0-32e5553f) | 愿意用新档或副本体验最新改动，并反馈问题的玩家 |
+| 正式版 3.21.0（`a12b5cd6`） | 想继续日常游玩，不打算专门测试新功能的玩家 |
+| MOD 1.0.3 预发布（`32e5553f`） | 愿意用新档或副本体验最新改动，并反馈问题的玩家 |
 
 预发布改进了存档载入、永恒结算与部分永恒挑战自动推进。这些改动对正在挑战中苦苦等待的玩家尤其值得关注。不过，后半程能否完整走通、能否在预期时间内通关，仍未验收通过。开发者刚修好的功能也不一定已经装进你下载的那个 APK。
 
@@ -51,6 +51,6 @@ aliases:
 
 反馈时提供 Release 标签、设备系统、出问题的游戏阶段、操作步骤和截图即可。保留原始存档备份；不要公开上传包含个人设置的完整存档，也不要提供签名文件、密钥或本地私有路径。
 
-别人转发的 APK 最好回到官方发布页面核对。文件名可以随意修改，版本与产物身份则可以通过[发布资格](/developer/current/release-status)里的哈希进行检查。
+文件名可以随意修改。要识别手上保存的历史 APK，可以把本地文件的 SHA-256 与[旧版发行记录](/developer/current/release-status#旧版发行记录)中的值比对。
 
 还可以阅读：[下载与版本总览](/player/download-and-version/) · [玩家常见问题](/player/faq/) · [原版与 MOD 的区别](/player/gameplay/original-vs-mod)。

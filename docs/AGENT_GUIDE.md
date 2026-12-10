@@ -1,6 +1,6 @@
 # Wiki Agent 检索与编写指引
 
-本文件说明怎样**找到正确资料并完成一项可审校的文档修改**，不是第二份规则正文。公开编辑原则以 [知识库规则](../content/wiki-rules.md) 为准；本指南、维护说明和根 AGENTS.md 负责具体执行；跨仓授权、预算、优先级、任务编号依 [Workspace AGENTS.md](https://github.com/OrekiDawson/AD-Oreki-Edition-Workspace/blob/3652a9589251281c231f9b133ccd412ab83b7580/AGENTS.md)，本仓执行边界依根 `AGENTS.md`。
+本文件说明怎样**找到正确资料并完成一项可审校的文档修改**，不是第二份规则正文。公开编辑原则以 [知识库规则](../content/wiki-rules.md) 为准；本指南、维护说明和根 AGENTS.md 负责具体执行；跨仓授权、预算、优先级、任务编号依 [主工程 AGENTS.md](https://github.com/OrekiDawson/AD-Oreki-Edition/blob/main/AGENTS.md)，本仓执行边界依根 `AGENTS.md`。
 
 首页是面向人类读者的百科门户，不是项目管理面板，也不只是导航中转站。精选条目、趣闻和成长路线必须来自已复审正文并提供内链。Lead 可依据知识主题和读者任务拆分、合并、新建或归档页面；调整文章边界时同步链接、兼容入口、分类与逐页台账，不以旧文件数量限制重构。
 
@@ -21,8 +21,8 @@
 
 - **原版游戏玩法**：原版官方源码、对应版本的 wiki.gg 原始修订和许可证，再比对本站原版翻译的来源字段；`STRUCTURE CHECKED` 不意味着语义可靠。
 - **Android 实现**：[Android 仓库](https://github.com/OrekiDawson/AD-Oreki-Edition-Android) 的现行 Kotlin、官方基线清单、构建入口、测试源码，再查相关固定 Commit 的报告/PR/Run。混淆符号和历史验证不可凭名称猜语义。
-- **Web 实现**：[Web 仓库](https://github.com/OrekiDawson/AD-Oreki-Edition-Web) 的冻结源码和实际 MOD JS、测试和工作流；不得把 Android 代码路径复制成 Web 入口。
-- **规则与交付**：Workspace `AGENTS.md` 管跨仓规则；Android/Web 各自 `AGENTS.md` 管平台技术细节；Wiki `content/wiki-rules.md` 管文章。Wiki 不复制大段规则制造多个权威版本。
+- **Web 实现**：[主工程迁移候选](https://github.com/OrekiDawson/AD-Oreki-Edition/tree/34f49a8b37dbc72ca3379e302e9dcb9b69d8acc8) 的 MOD JavaScript、Rust、测试和工作流。归档 Android 的代码路径用于旧 APK 专题。
+- **规则与交付**：主工程 `AGENTS.md` 管跨仓规则和游戏交付；Wiki `content/wiki-rules.md` 管文章。Wiki 不复制大段规则制造多个权威版本。
 - **当前状态**：PR、CI、Run、设备日志、真实存档或发布记录按准确候选判定。唯一权威事实来自来源仓库，Wiki 只做可查证的编辑整理。
 
 ## 玩家文章的五种用途
@@ -120,7 +120,7 @@ KB_URL=https://wiki.oreki.net KB_ALLOW_PRODUCTION=1 KB_FONT_OUT=evidence/playwri
 
 - 全站原创文章逐篇登记、按批次分类处理；成熟风格保留，生硬正文深度润色，混乱正文重新组织，知识不足重新研究，主题重复调整边界后重写。台账以当前内容树为准，记录处理状态、作者化表达、事实准确性、内容完整性、结构决策、负责人、规范 URL、复审、合并和上线。标杆稿不是统一模板；没有完成批次复审、重点页面 Lead 复审及应处理页的实际上线验收，不得宣称全站质量恢复完成。
 - 原版与 MOD 的具体版本及数值、调度器受管字段、真实结算条件分别依据实际实现和用户最新规则核对。≤180 分钟与五阶段是设计/验收目标，不能承诺所有玩家都能达到；引用实测注明版本、速度、环境、日期及原始结算。不得伪造资源、进度、挑战、成就、结局或核验记录。社区 Wiki 修订号必须与页名对应。
-- 批次复审、Lead 重点复审/抽查、Kody Balanced、CI 与 Pages 仍各自独立，遵守 AGENTS.md 和 Workspace 最新授权。未经必要批次复审或重点页面 Lead 复审、或存在真实内容/版权缺陷记 EDITORIAL_BLOCKED；普通页面不得以抽查结果伪造未审页面状态；外部门禁记 REVIEW_BLOCKED(原因)，不可把待审、跳过或未运行当作 PASS。定向修正真实问题而非迎合审查模板；等待时处理其他独立工作，不空轮询。ChatGPT 直接创建 PR 的名额例外不豁免审查。
+- 批次复审、Lead 重点复审/抽查、Kody Balanced、CI 与 Pages 仍各自独立，遵守两仓 AGENTS.md 和最新授权。未经必要批次复审或重点页面 Lead 复审、或存在真实内容/版权缺陷记 EDITORIAL_BLOCKED；普通页面不得以抽查结果伪造未审页面状态；外部门禁记 REVIEW_BLOCKED(原因)，不可把待审、跳过或未运行当作 PASS。定向修正真实问题而非迎合审查模板；等待时处理其他独立工作，不空轮询。ChatGPT 直接创建 PR 的名额例外不豁免审查。
 - 关键状态页在上游事实变化后及时更新或标明最后核实时间/版本；重要结论须有直接原始证据。修复提交但未验证不等于 PASS。内部回执与阶段工作归档，不复制到公开正文。
 - 正式发布需按改动范围验证构建、导航、搜索、旧地址、锚点、桌面与手机视口、线上 HTTPS；合并、部署与实际访问分别记录。未审核 AI 草稿不进入公开构建、搜索或 RSS，不恢复定时付费生成。开发者已审摘要标明适用版本、来源、验证状态、复核日期并默认折叠。
 - 公开 wiki-rules 只记录长期编辑原则与读者需要理解的概念；执行约束保留于本文件、AGENTS.md、MAINTENANCE.md 及翻译 POLICY。新增规则按主题归入对应文档，删除或迁移要说明承接位置；禁止在公开方针堆积历史 PR、轮次、台账、并发配额与执行日志。

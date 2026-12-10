@@ -45,7 +45,7 @@ aliases:
 
 ## Web 源码路径
 
-[AD-Oreki-Edition-Web](https://github.com/OrekiDawson/AD-Oreki-Edition-Web)  的调查应固定一个具体 Commit，从 `src/core/` 的游戏循环和机制模块开始，再进入存储目录。存档问题不要只搜索 `save`：应同时核对槽位/备份、序列化编码和字段迁移，区分“文本无法解码”“对象能解码但缺少字段”“读档后阶段重新计算”三类故障。
+在[主工程源码](https://github.com/OrekiDawson/AD-Oreki-Edition/tree/34f49a8b37dbc72ca3379e302e9dcb9b69d8acc8)固定一个具体提交，从 `src/core/` 的游戏循环和机制模块开始，再进入存储目录。原 Web 仓中的固定提交链接仍可用于复核历史分析。存档问题不要只搜索 `save`：应同时核对槽位/备份、序列化编码和字段迁移，区分“文本无法解码”“对象能解码但缺少字段”“读档后阶段重新计算”三类故障。
 
 Web 源码说明状态怎样变化，浏览器实际行为才说明某个候选怎样运行。不要用源码仓库的分支或 CI 成功替代正式站点验收。
 

@@ -5,19 +5,18 @@ import path from "node:path"
 const root = process.cwd()
 const errors = []
 const lock = JSON.parse(fs.readFileSync(new URL("./fonts.lock.json", import.meta.url), "utf8"))
-const subsetDigests = JSON.parse(fs.readFileSync(new URL("./noto-subsets.lock.json", import.meta.url), "utf8"))
+const 子集与许可摘要 = JSON.parse(fs.readFileSync(new URL("./noto-subsets.lock.json", import.meta.url), "utf8"))
 const bundledFamilies = new Set(["MiSans Variable", "MiSans TC Variable", "Oreki Noto CJK", "Oreki Noto CJK TC", "Oreki JetBrains Mono"])
 const notoFile = /^noto-sans-(?:sc|tc)-[a-z0-9-]+-wght-normal\.woff2$/
-const referencedNoto = new Set()
 const misansFile = /misans.*\.(?:ttf|otf|woff2?|zip)$/i
-const verifyCssFontUrls = (text, file) => {
+const verifyCssFontUrls = (text, file, publishedNoto) => {
   for (const [, face] of text.matchAll(/@font-face\s*\{([^}]*)\}/gi)) {
     for (const [, value] of face.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) {
       if (/^\/static\/fonts\/[\w.-]+$/.test(value)) {
         const filename = path.basename(value)
         if (filename === "JetBrainsMono.woff2") continue
-        if (notoFile.test(filename) && Object.hasOwn(subsetDigests, filename)) {
-          referencedNoto.add(filename)
+        if (notoFile.test(filename) && Object.hasOwn(子集与许可摘要, filename)) {
+          publishedNoto?.add(filename)
           continue
         }
       }
@@ -99,6 +98,7 @@ for (const file of sourceFiles) {
 
 if (process.argv[2] === "--built") {
   const publicDir = path.resolve(root, process.argv[3] || "public")
+  const publishedNoto = new Set()
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const file = path.join(dir, entry.name)
     return entry.isDirectory() ? walk(file) : [file]
@@ -108,7 +108,7 @@ if (process.argv[2] === "--built") {
     if (misansFile.test(path.basename(file))) errors.push("公开产物包含 MiSans 文件：" + file)
     if (!/\.(html|css)$/i.test(file)) continue
     const text = fs.readFileSync(file, "utf8")
-    if (file.endsWith(".css")) verifyCssFontUrls(text, path.relative(publicDir, file))
+    if (file.endsWith(".css")) verifyCssFontUrls(text, path.relative(publicDir, file), publishedNoto)
     if (/fonts\.(googleapis|gstatic)\.com|use\.typekit\.net/i.test(text))
       errors.push(`构建产物仍请求第三方网页字体：${path.relative(publicDir, file)}`)
     if (/font-family\s*:[^;]*(?:Source Sans|Schibsted|IBM Plex|Google Sans|Roboto|Inter|Open Sans|Lato|Poppins|Nunito)/i.test(text))
@@ -118,14 +118,14 @@ if (process.argv[2] === "--built") {
   const expectedFonts = {
     ...Object.fromEntries(Object.entries(lock)
       .filter(([name]) => !name.endsWith(".tgz")).map(([name, [, digest]]) => [name, digest])),
-    ...subsetDigests,
+    ...子集与许可摘要,
   }
   for (const [name, digest] of Object.entries(expectedFonts)) {
     const file = path.join(fontDir, name)
     if (!fs.existsSync(file) || createHash("sha256").update(fs.readFileSync(file)).digest("hex") !== digest) {
       errors.push("公开构建缺少固定版本的字体或许可：" + name)
     }
-    if (notoFile.test(name) && !referencedNoto.has(name)) {
+    if (notoFile.test(name) && !publishedNoto.has(name)) {
       errors.push("公开构建缺少对应的 WOFF2 字体声明：" + name)
     }
   }

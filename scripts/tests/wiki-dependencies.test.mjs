@@ -31,6 +31,13 @@ test("npm 安装别名不能将原实际包的许可证例外转给另一包", (
   assert.throws(() => checkDependencyLicenses(before, after), /replacement.*许可证需要人工核对/);
 });
 
+test("仅改锁文件包名时仍核对实际发布包身份", () => {
+  const original = packageAt("1.0.0", "MIT", { name: "example" });
+  const before = lock({ "node_modules/alias": original });
+  const after = lock({ "node_modules/alias": { ...original, name: "replacement" } });
+  assert.throws(() => checkDependencyLicenses(before, after), /缺少可核验的 npm 发布来源/);
+});
+
 test("未声明或需人工确认的许可证及来源被拒绝", () => {
   for (const license of [undefined, "UNLICENSED", "SEE LICENSE IN LICENSE", "LGPL-3.0-or-later"]) {
     assert.throws(() => checkDependencyLicenses(lock(), lock({

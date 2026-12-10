@@ -160,7 +160,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     main = "a" * 40
     merge = "c" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -202,7 +202,10 @@ gh() {
     *"/pulls/184 --jq .head.sha") printf '%s\n' "$SHA" ;;
     *"/pulls/184") cat pr.json ;;
     *"/branches/main"*) printf '%s\n' "$TEST_MAIN" ;;
-    *"/git/ref/pull/184/merge"*) printf '%s\n' "$TEST_MERGE" ;;
+    *"/git/ref/pull/184/merge"*)
+      if [[ "$MISSING_MERGE" == 1 ]]; then echo "gh: Not Found (HTTP 404)" >&2; return 1; fi
+      printf '%s\n' "$TEST_MERGE"
+      ;;
     *"/git/commits/$TEST_MERGE") jq -nc --arg base "$TEST_MAIN" --arg head "$SHA" '{parents:[{sha:$base},{sha:$head}]}' ;;
     *"/compare/"*) printf '%s\n' "$TEST_MAIN" ;;
     *"package.json?ref=$TEST_MAIN") cat base.json ;;
@@ -238,6 +241,7 @@ gh() {
                 "WEB_SCRIPT_SHA256": hashlib.sha256(checker).hexdigest(),
                 "LOOKUP_FAILED": "1" if lookup_failed else "0",
                 "PRIOR_EXEMPTION": "1" if prior_exemption else "0",
+                "MISSING_MERGE": "1" if missing_merge else "0",
             })
             if lookup_failed:
                 self.assertEqual(process.returncode, 1)
@@ -264,6 +268,12 @@ gh() {
         published = self.reconcile(job_success=False)
         self.assertIn("conclusion=failure", published)
         self.assertIn("等待以最新 main 为基线的合格依赖验证", published)
+
+    def test_missing_merge_ref_writes_failure_on_head(self):
+        published = self.reconcile(missing_merge=True)
+        self.assertIn(f"head_sha={self.head}", published)
+        self.assertIn("conclusion=failure", published)
+        self.assertIn("尚未提供测试合并提交", published)
 
     def test_failed_rerun_replaces_test_merge_exemption(self):
         published = self.reconcile(job_success=False, prior_exemption=True)

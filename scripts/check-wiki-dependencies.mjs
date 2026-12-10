@@ -34,7 +34,7 @@ export function checkDependencyLicenses(before, after) {
   for (const [path, pkg] of Object.entries(updated)) {
     if (!path) continue;
     const old = previous[path];
-    if (old && ["version", "license", "integrity", "resolved", "link"].every(key => old[key] === pkg[key])) {
+    if (old && ["name", "version", "license", "integrity", "resolved", "link"].every(key => old[key] === pkg[key])) {
       continue;
     }
     const name = publishedPackage(pkg);

@@ -57,6 +57,7 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || github.event.workflow_run.pull_requests[0].number }}
           HEAD_SHA: ${{ github.event.check_run.head_sha || github.event.workflow_run.head_sha }}
           PRIOR_SHA: ${{ github.event.before || (github.event.action == 'closed' && github.event.pull_request.head.sha) || '' }}
+          DEPENDENCY_RECHECK_ONLY: ${{ github.event_name == 'workflow_run' && github.event.action == 'in_progress' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -85,6 +86,9 @@ jobs:
             else
               echo '::warning::上一个 HEAD 的关联查询失败，定时任务会重新核验。'
             fi
+          fi
+          if [[ "${DEPENDENCY_RECHECK_ONLY:-false}" == true ]]; then
+            candidates="$(jq '[map(.[] | select(.user.id == 49699333))]' <<< "$candidates")"
           fi
           rows="$(jq -c --arg sha "$HEAD_SHA" --argjson repository "$GITHUB_REPOSITORY_ID" '
             [.[][] | select(.base.repo.id == $repository and .base.ref == "main" and
@@ -262,7 +266,19 @@ jobs:
           status_sha="$SHA"
           if [[ "$trusted_dependency" == true && "$(jq -er .state <<< "$pr")" == open ]]; then
             # Bind the exception to the test merge used by GitHub for this PR and base.
-            merge_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/pull/$NUMBER/merge" --jq .object.sha)"
+            merge_ref="repos/$GITHUB_REPOSITORY/git/ref/pull/$NUMBER/merge"
+            if ! merge_sha="$(gh api "$merge_ref" --jq .object.sha 2>"$RUNNER_TEMP/wiki-merge-ref-error")"; then
+              if grep -q 'HTTP 404' "$RUNNER_TEMP/wiki-merge-ref-error"; then
+                result=failure
+                title='Kody Review Gate'
+                summary='GitHub 尚未提供测试合并提交，当前依赖更新不可合并。'
+              else
+                cat "$RUNNER_TEMP/wiki-merge-ref-error" >&2
+                exit 1
+              fi
+            fi
+          fi
+          if [[ -n "${merge_sha:-}" ]]; then
             [[ "$merge_sha" =~ ^[0-9a-f]{40}$ && "$merge_sha" != "$SHA" ]]
             merge="$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$merge_sha")"
             if ! jq -e --arg base "$main" --arg head "$SHA" '

@@ -160,7 +160,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     main = "a" * 40
     merge = "c" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -178,6 +178,10 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
             "associated": [[{"state": "open", "head": head_ref, "base": base, "number": number}
                             for number in ([184, 185] if share_head else [184])]],
             "commits": [commits],
+            "rules": [{"type": "required_status_checks", "parameters": {
+                "strict_required_status_checks_policy": strict,
+                "required_status_checks": [{"context": "Kody Review Gate", "integration_id": 15368}],
+            }}],
             "runs": {"workflow_runs": [{"id": 912, "event": "pull_request", "head_sha": self.head,
                                        "head_repository": self.repo, "path": ".github/workflows/pr-check.yml",
                                        "pull_requests": [{"number": pr_number, "head": head_ref, "base": base}],
@@ -201,6 +205,7 @@ gh() {
     *"/pulls/184/commits?"*) cat commits.json ;;
     *"/pulls/184 --jq .head.sha") printf '%s\n' "$SHA" ;;
     *"/pulls/184") cat pr.json ;;
+    *"/rules/branches/main") cat rules.json ;;
     *"/branches/main"*) printf '%s\n' "$TEST_MAIN" ;;
     *"/git/ref/pull/184/merge"*)
       if [[ "$MISSING_MERGE" == 1 ]]; then echo "gh: Not Found (HTTP 404)" >&2; return 1; fi
@@ -268,14 +273,19 @@ gh() {
         self.assertIn("conclusion=neutral", published)
         self.assertIn("Kody 不适用", published)
         self.assertIn(f"head_sha={self.merge}", published)
-        self.assertNotIn(f"head_sha={self.head}", published)
+        self.assertIn(f"head_sha={self.head}", published)
+
+    def test_non_strict_branch_cannot_receive_dependency_exemption(self):
+        published = self.reconcile(strict=False)
+        self.assertNotIn("conclusion=neutral", published)
+        self.assertIn("最新主干约束或统一必需检查来源未生效", published)
 
     def test_skipped_dependency_validation_cannot_satisfy_gate(self):
         published = self.reconcile(job_success=False)
         self.assertIn("conclusion=failure", published)
         self.assertIn("等待以最新 main 为基线的合格依赖验证", published)
         self.assertIn(f"head_sha={self.merge}", published)
-        self.assertNotIn(f"head_sha={self.head}", published)
+        self.assertIn(f"head_sha={self.head}", published)
 
     def test_transient_merge_lookup_retries_before_writing_neutral(self):
         published = self.reconcile(retry_merge=True)
@@ -292,7 +302,7 @@ gh() {
         published = self.reconcile(job_success=False, prior_exemption=True)
         self.assertIn("/check-runs/75", published)
         self.assertIn("conclusion=failure", published)
-        self.assertNotIn(f"head_sha={self.head}", published)
+        self.assertIn(f"head_sha={self.head}", published)
 
     def test_shared_commit_cannot_receive_dependency_exemption(self):
         published = self.reconcile(share_head=True)

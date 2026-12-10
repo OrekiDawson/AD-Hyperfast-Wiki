@@ -278,9 +278,21 @@ jobs:
             return 1
           }
 
-          status_sha="$SHA"
+          subjects=("$SHA")
           if [[ "$trusted_dependency" == true && "$(jq -er .state <<< "$pr")" == open ]]; then
-            # Bind the exception to the test merge used by GitHub for this PR and base.
+            # GitHub can recreate its test merge commit during the merge request.
+            # A stable HEAD receipt is safe only with strict base freshness.
+            if [[ "$result" == neutral ]]; then
+              rules="$(gh api "repos/$GITHUB_REPOSITORY/rules/branches/main")"
+              if ! jq -e 'any(.[]; .type == "required_status_checks" and
+                .parameters.strict_required_status_checks_policy == true and
+                any(.parameters.required_status_checks[];
+                  .context == "Kody Review Gate" and .integration_id == 15368))' <<< "$rules" >/dev/null; then
+                result=failure
+                title='Kody Review Gate'
+                summary='最新主干约束或统一必需检查来源未生效，依赖例外不可用。'
+              fi
+            fi
             merge_ref="repos/$GITHUB_REPOSITORY/git/ref/pull/$NUMBER/merge"
             if ! merge_sha="$(read_merge_ref "$merge_ref")"; then
               if grep -q 'HTTP 404' "$RUNNER_TEMP/wiki-merge-ref-error"; then
@@ -304,23 +316,25 @@ jobs:
             fi
             [[ "$(gh api "$endpoint" --jq .head.sha)" == "$SHA" ]]
             [[ "$(read_merge_ref "$merge_ref")" == "$merge_sha" ]]
-            status_sha="$merge_sha"
+            subjects+=("$merge_sha")
             summary="$summary PR #$NUMBER，受验 HEAD $SHA。"
           fi
           name='Kody Review Gate'
           # The API has no atomic upsert. Re-read immediately before writing,
           # then converge every existing run so stale success/failure snapshots
           # cannot remain attached to the same required HEAD.
-          existing="$(gh api "repos/$GITHUB_REPOSITORY/commits/$status_sha/check-runs?check_name=Kody%20Review%20Gate&per_page=100" \
-            --jq '[.check_runs[] | select(.app.slug == "github-actions" and .name == "Kody Review Gate")] | .[].id')"
-          if [[ -n "$existing" ]]; then
-            while read -r check_id; do
-              [[ -n "$check_id" ]] || continue
-              gh api -X PATCH "repos/$GITHUB_REPOSITORY/check-runs/$check_id" \
-                -f status=completed -f "conclusion=$result" -f "output[title]=$title" -f "output[summary]=$summary" >/dev/null
-            done <<< "$existing"
-          else
-            gh api -X POST "repos/$GITHUB_REPOSITORY/check-runs" \
-              -f "name=$name" -f "head_sha=$status_sha" -f status=completed -f "conclusion=$result" \
-              -f "output[title]=$title" -f "output[summary]=$summary" >/dev/null
-          fi
+          for status_sha in "${subjects[@]}"; do
+            existing="$(gh api "repos/$GITHUB_REPOSITORY/commits/$status_sha/check-runs?check_name=Kody%20Review%20Gate&per_page=100" \
+              --jq '[.check_runs[] | select(.app.slug == "github-actions" and .name == "Kody Review Gate")] | .[].id')"
+            if [[ -n "$existing" ]]; then
+              while read -r check_id; do
+                [[ -n "$check_id" ]] || continue
+                gh api -X PATCH "repos/$GITHUB_REPOSITORY/check-runs/$check_id" \
+                  -f status=completed -f "conclusion=$result" -f "output[title]=$title" -f "output[summary]=$summary" >/dev/null
+              done <<< "$existing"
+            else
+              gh api -X POST "repos/$GITHUB_REPOSITORY/check-runs" \
+                -f "name=$name" -f "head_sha=$status_sha" -f status=completed -f "conclusion=$result" \
+                -f "output[title]=$title" -f "output[summary]=$summary" >/dev/null
+            fi
+          done

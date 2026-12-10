@@ -22,6 +22,15 @@ test("已知许可证的新依赖可进入构建", () => {
   assert.deepEqual(checkDependencyLicenses(after, after), []);
 });
 
+test("npm 安装别名不能将原实际包的许可证例外转给另一包", () => {
+  const license = "LGPL-3.0-or-later";
+  const before = lock({ "node_modules/alias": packageAt("1.0.0", license, { name: "example" }) });
+  const after = lock({ "node_modules/alias": packageAt("1.1.0", license, {
+    name: "replacement", resolved: "https://registry.npmjs.org/replacement/-/replacement-1.1.0.tgz",
+  }) });
+  assert.throws(() => checkDependencyLicenses(before, after), /replacement.*许可证需要人工核对/);
+});
+
 test("未声明或需人工确认的许可证及来源被拒绝", () => {
   for (const license of [undefined, "UNLICENSED", "SEE LICENSE IN LICENSE", "LGPL-3.0-or-later"]) {
     assert.throws(() => checkDependencyLicenses(lock(), lock({

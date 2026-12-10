@@ -159,7 +159,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     head = "b" * 40
     main = "a" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -168,9 +168,9 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
             {"sha": self.head, "author": self.bot, "commit": {"verification": {"verified": True, "reason": "valid"}}},
         ]
         fixtures = {
-            "pr": {"number": pr_number, "state": "open", "draft": False,
+            "pr": {"number": pr_number, "state": "closed" if merged_bot else "open", "draft": False,
                    "head": head_ref, "base": base, "user": self.bot if user is None else user,
-                   "changed_files": len(files), "commits": len(commits)},
+                   "changed_files": len(files), "commits": len(commits), "merged_at": "now" if merged_bot else None},
             "base": {"scripts": {"test": "node --test"}, "dependencies": {"example": "1.0.0"}},
             "manifest": head_manifest or {"scripts": {"test": "node --test"}, "dependencies": {"example": "1.0.1"}},
             "files": [[{"filename": path, "status": "modified"} for path in files]],
@@ -237,7 +237,13 @@ gh() {
                 self.assertFalse((root / "published.txt").exists())
                 return process.stdout
             self.assertEqual(process.returncode, 0, process.stderr)
+            if merged_bot:
+                self.assertFalse((root / "published.txt").exists())
+                return
             return (root / "published.txt").read_text(encoding="utf-8")
+
+    def test_merged_dependency_does_not_replace_original_receipt(self):
+        self.reconcile(merged_bot=True)
 
     def test_trusted_pass_keeps_kody_inapplicable(self):
         published = self.reconcile()

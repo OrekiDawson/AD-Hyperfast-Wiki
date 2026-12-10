@@ -14,8 +14,9 @@ function readPackages(lock) {
   return lock.packages;
 }
 
-function packageName(path) {
-  return path.split(/(?:^|\/)node_modules\//u).at(-1);
+function publishedPackage(entry) {
+  return /^https:\/\/registry\.npmjs\.org\/((?:@[a-z0-9._-]+\/)?[a-z0-9._-]+)\/-\/[a-z0-9._+-]+\.tgz$/iu
+    .exec(entry.resolved ?? "")?.[1];
 }
 
 export function checkDependencyLicenses(before, after) {
@@ -23,8 +24,8 @@ export function checkDependencyLicenses(before, after) {
   const updated = readPackages(after);
   const previousLicenses = new Map();
   for (const [path, pkg] of Object.entries(previous)) {
-    if (!path || !pkg.license) continue;
-    const name = packageName(path);
+    const name = path && publishedPackage(pkg);
+    if (!name || !pkg.license || (pkg.name && pkg.name !== name)) continue;
     if (!previousLicenses.has(name)) previousLicenses.set(name, new Set());
     previousLicenses.get(name).add(pkg.license);
   }
@@ -36,11 +37,11 @@ export function checkDependencyLicenses(before, after) {
     if (old && ["version", "license", "integrity", "resolved", "link"].every(key => old[key] === pkg[key])) {
       continue;
     }
-    if (pkg.link || !/^https:\/\/registry\.npmjs\.org\/[^?#]+\.tgz$/u.test(pkg.resolved ?? "") ||
+    const name = publishedPackage(pkg);
+    if (pkg.link || !name || (pkg.name && pkg.name !== name) ||
         !/^sha512-[A-Za-z0-9+/]+={0,2}$/u.test(pkg.integrity ?? "")) {
       throw new Error(`${path} 缺少可核验的 npm 发布来源或完整性摘要`);
     }
-    const name = packageName(path);
     if (!permissiveLicenses.has(pkg.license) && !previousLicenses.get(name)?.has(pkg.license)) {
       throw new Error(`${name}@${pkg.version} 的许可证需要人工核对：${pkg.license ?? "未声明"}`);
     }

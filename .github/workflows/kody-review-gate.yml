@@ -87,7 +87,8 @@ jobs:
             fi
           fi
           rows="$(jq -c --arg sha "$HEAD_SHA" --argjson repository "$GITHUB_REPOSITORY_ID" '
-            [.[][] | select(.base.repo.id == $repository and .base.ref == "main" and (.state == "open" or .merged_at != null) and
+            [.[][] | select(.base.repo.id == $repository and .base.ref == "main" and
+              (.state == "open" or (.merged_at != null and .user.id != 49699333)) and
               ($sha == "" or .head.sha == $sha)) | {number, sha: .head.sha}] | unique
           ' <<< "$candidates")"
           echo "rows=$rows" >> "$GITHUB_OUTPUT"
@@ -141,6 +142,12 @@ jobs:
                   .base.repo.id == $repo and .base.ref == "main") | .number] | unique
               '
           }
+
+          # The accepted dependency receipt is evidence for the original merge.
+          # Re-evaluate live PRs that still use this commit through candidates, not the merged PR itself.
+          if jq -e '.merged_at != null and .user.id == 49699333' <<< "$pr" >/dev/null; then
+            exit 0
+          fi
 
           result=failure
           title='Kody Review Gate'

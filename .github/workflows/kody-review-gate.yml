@@ -226,16 +226,15 @@ jobs:
             exit 0
           }
 
-          if [[ "$result" == neutral ]]; then
-            if [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" != "$main" ]]; then
-              result=failure
-              title='Kody Review Gate'
-              summary='主干已变化，需要按新基线重新验证可信依赖更新。'
-            elif ! unique_open_pr; then
-              result=failure
-              title='Kody Review Gate'
-              summary='当前 HEAD 缺少唯一可核验的主干 PR 归属，依赖例外未生效。'
-            fi
+          if [[ "$result" == neutral && "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" != "$main" ]]; then
+            result=failure
+            title='Kody Review Gate'
+            summary='主干已变化，需要按新基线重新验证可信依赖更新。'
+          fi
+          if [[ "$result" != failure && "$(jq -er .state <<< "$pr")" == open ]] && ! unique_open_pr; then
+            result=failure
+            title='Kody Review Gate'
+            summary='当前 HEAD 缺少唯一可核验的主干 PR 归属，请保留独立的受审提交后重试。'
           fi
           name='Kody Review Gate'
           # The API has no atomic upsert. Re-read immediately before writing,

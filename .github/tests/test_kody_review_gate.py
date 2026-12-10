@@ -127,7 +127,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     head = "b" * 40
     main = "a" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -178,7 +178,7 @@ gh() {
   esac
 }
 """
-        checker = b'echo "official review missing"; exit 1\n'
+        checker = b'echo "official review passed"; exit 0\n' if official_review else b'echo "official review missing"; exit 1\n'
         checker += b"#" + b"x" * (4905 - len(checker))
         self.assertEqual(len(checker), 4906)
         with tempfile.TemporaryDirectory() as directory:
@@ -214,6 +214,14 @@ gh() {
         published = self.reconcile(share_head=True)
         self.assertIn("conclusion=failure", published)
         self.assertIn("缺少唯一可核验的主干 PR 归属", published)
+
+    def test_shared_commit_also_cannot_reuse_an_official_result(self):
+        human = {"id": 17, "login": "contributor", "type": "User"}
+        valid = self.reconcile(user=human, official_review=True)
+        blocked = self.reconcile(user=human, official_review=True, share_head=True)
+        self.assertIn("conclusion=success", valid)
+        self.assertIn("conclusion=failure", blocked)
+        self.assertIn("缺少唯一可核验的主干 PR 归属", blocked)
 
     def test_identity_scope_and_manifest_are_all_required(self):
         for fixture in (

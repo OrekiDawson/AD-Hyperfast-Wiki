@@ -7,7 +7,7 @@
 默认分支 `main` 通过 GitHub 原生 Ruleset 执行以下要求。
 
 1. **必须经过 Pull Request**：禁止直接推送到 `main`；禁止强推和删除。无需额外强制第二位文笔审稿人，批准人数保持现行明确授权的值；不要把 Kody Review 自动伪装成人工批准。
-2. **必需检查**。GitHub Actions 发布两个独立检查。`Wiki PR CI` 来自 `KB PR check`，验证翻译许可、内容、Quartz 构建及产物。`Kody Review Gate` 来自 `核验 Kody 审查`，验证当前 PR 提交的审查结论与适用例外。两项均须满足 Ruleset。
+2. **必需检查**。GitHub Actions 发布两个独立检查。`Wiki PR CI` 来自 `KB PR check`，验证翻译许可、内容、Quartz 构建及产物。`Kody Review Gate` 来自 `核验 Kody 审查`，验证同一 HEAD 的官方审查或可信自动依赖更新路径。两项均须满足 Ruleset。
 3. **审查线程锁**：启用 `Require conversation resolution before merging`（Ruleset API 中的 `required_review_thread_resolution: true`）。所有尚未解决的 inline review thread（包括 Kody 等审查者留下的线程）都要实质处理，再由有权限者在 GitHub 标为已解决；不能只回复一句“已修复”或关闭 Issue 就当作线程归零。
 4. **无管理员绕过**：不设置可绕过者；已有 Ruleset 时先核对优先级与保护覆盖，不破坏既有实际约束。确认旧自动化帐号/Pages 部署是否会受影响，只对 `main` 的入站代码进行保护。
 
@@ -35,6 +35,14 @@ GitHub 官方说明：[配置规则集](https://docs.github.com/en/repositories/
 - Kody 有效结果、作者核查、必要 CI、分支保护和 Pages 部署分别记录，互不冒充通过。
 
 权限不足、Ruleset 不存在、配置与说明不一致或无法执行测试时，记录 `PROTECTION_BLOCKED` 与实际阻断原因，不得宣称已经“启用”。不要通过将检查设为可选、跳过提交状态或管理员绕过来掩盖失败。
+
+## 可信自动依赖更新
+
+GitHub API 必须同时确认 Dependabot 固定账号、同仓 PR、有效机器人签名和精确 HEAD。只允许根目录锁文件与依赖声明差异。分支名称、作者字符串和标签不提供授权。其他差异按普通 PR 执行独立 Kody 审查。
+
+构建与发布均使用仓内的实际依赖锁。依赖 PR 在只读 `pull_request` 工作流运行安装、Quartz 构建、测试和桌面及移动浏览器验证。依赖安全检查阻止 npm 高危或严重告警。新增或变更的锁文件条目核对可验证来源、完整性摘要及明确许可证，对已有的同包同许可证版本延续现行口径，其他待确认许可证进入人工处理。
+
+可信的主干工作流仅用 GitHub API 核对 PR 身份、差异与精确 CI 回执，不检出或执行 PR 代码。全部适用检验通过后，`Kody Review Gate` 显示「可信依赖更新 · Kody 不适用」。该结果表示质量门禁满足，官方 Kody 回执按原样保留。PR 更新、CI 完成、主干更新和受信审查事件会重新评估。合并前复核最新基线和审查线程。
 
 ## 修改与维护
 

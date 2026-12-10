@@ -31,6 +31,8 @@ fi
 rm -rf "$TARGET/content"
 cp -r content "$TARGET/content"
 cp quartz.config.yaml "$TARGET/quartz.config.yaml"
+# 构建和发布使用真正受 Dependabot 和 PR 审查管理的根目录依赖。
+cp package.json package-lock.json "$TARGET/"
 if [ -d static ]; then
   mkdir -p "$TARGET/quartz/static"
   cp -r static/. "$TARGET/quartz/static/"

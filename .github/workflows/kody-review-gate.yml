@@ -259,11 +259,28 @@ jobs:
               summary='当前 HEAD 缺少唯一可核验的主干 PR 归属，请保留独立的受审提交后重试。'
             fi
           fi
+          status_sha="$SHA"
+          if [[ "$result" == neutral ]]; then
+            # Bind the exception to the test merge used by GitHub for this PR and base.
+            merge_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/pull/$NUMBER/merge" --jq .object.sha)"
+            [[ "$merge_sha" =~ ^[0-9a-f]{40}$ && "$merge_sha" != "$SHA" ]]
+            merge="$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$merge_sha")"
+            if ! jq -e --arg base "$main" --arg head "$SHA" '
+              [.parents[].sha] == [$base, $head]
+            ' <<< "$merge" >/dev/null; then
+              echo '::warning::测试合并提交已变化，等待重新核验。'
+              exit 0
+            fi
+            [[ "$(gh api "$endpoint" --jq .head.sha)" == "$SHA" ]]
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/pull/$NUMBER/merge" --jq .object.sha)" == "$merge_sha" ]]
+            status_sha="$merge_sha"
+            summary="$summary PR #$NUMBER，受验 HEAD $SHA。"
+          fi
           name='Kody Review Gate'
           # The API has no atomic upsert. Re-read immediately before writing,
           # then converge every existing run so stale success/failure snapshots
           # cannot remain attached to the same required HEAD.
-          existing="$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?check_name=Kody%20Review%20Gate&per_page=100" \
+          existing="$(gh api "repos/$GITHUB_REPOSITORY/commits/$status_sha/check-runs?check_name=Kody%20Review%20Gate&per_page=100" \
             --jq '[.check_runs[] | select(.app.slug == "github-actions" and .name == "Kody Review Gate")] | .[].id')"
           if [[ -n "$existing" ]]; then
             while read -r check_id; do
@@ -273,6 +290,6 @@ jobs:
             done <<< "$existing"
           else
             gh api -X POST "repos/$GITHUB_REPOSITORY/check-runs" \
-              -f "name=$name" -f "head_sha=$SHA" -f status=completed -f "conclusion=$result" \
+              -f "name=$name" -f "head_sha=$status_sha" -f status=completed -f "conclusion=$result" \
               -f "output[title]=$title" -f "output[summary]=$summary" >/dev/null
           fi

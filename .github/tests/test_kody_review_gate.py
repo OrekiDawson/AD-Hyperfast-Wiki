@@ -158,6 +158,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     bot = {"id": 49699333, "login": "dependabot[bot]", "type": "Bot"}
     head = "b" * 40
     main = "a" * 40
+    merge = "c" * 40
 
     def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False):
         pr_number = 184
@@ -201,6 +202,8 @@ gh() {
     *"/pulls/184 --jq .head.sha") printf '%s\n' "$SHA" ;;
     *"/pulls/184") cat pr.json ;;
     *"/branches/main"*) printf '%s\n' "$TEST_MAIN" ;;
+    *"/git/ref/pull/184/merge"*) printf '%s\n' "$TEST_MERGE" ;;
+    *"/git/commits/$TEST_MERGE") jq -nc --arg base "$TEST_MAIN" --arg head "$SHA" '{parents:[{sha:$base},{sha:$head}]}' ;;
     *"/compare/"*) printf '%s\n' "$TEST_MAIN" ;;
     *"package.json?ref=$TEST_MAIN") cat base.json ;;
     *"package.json?ref=$SHA") cat manifest.json ;;
@@ -227,7 +230,7 @@ gh() {
                                      encoding="utf-8", timeout=55, env={
                 **os.environ, "RUNNER_TEMP": ".", "GITHUB_STEP_SUMMARY": "summary.txt",
                 "GITHUB_REPOSITORY": "OrekiDawson/AD-Oreki-Wiki", "GITHUB_REPOSITORY_ID": "1458464737",
-                "NUMBER": str(pr_number), "SHA": self.head, "TEST_MAIN": self.main,
+                "NUMBER": str(pr_number), "SHA": self.head, "TEST_MAIN": self.main, "TEST_MERGE": self.merge,
                 "WEB_SOURCE": "fixture/wiki", "WEB_SHA": self.main,
                 "WEB_SCRIPT_SHA256": hashlib.sha256(checker).hexdigest(),
                 "LOOKUP_FAILED": "1" if lookup_failed else "0",
@@ -250,6 +253,8 @@ gh() {
         self.assertIn("name=Kody Review Gate", published)
         self.assertIn("conclusion=neutral", published)
         self.assertIn("Kody 不适用", published)
+        self.assertIn(f"head_sha={self.merge}", published)
+        self.assertNotIn(f"head_sha={self.head}", published)
 
     def test_skipped_dependency_validation_cannot_satisfy_gate(self):
         published = self.reconcile(job_success=False)

@@ -110,11 +110,13 @@ class KodyReviewGateContractTests(unittest.TestCase):
         prior = "b" * 40
         current = {"number": 184, "state": "open", "head": {"sha": main},
                    "base": {"ref": "main", "repo": {"id": 1458464737}}}
-        other = {**current, "number": 185, "head": {"sha": prior}}
+        other = {**current, "number": 185, "head": {"sha": prior}, "body": "large" * 45000}
         selector = textwrap.dedent(TEXT.split("        run: |\n", 1)[1].split("\n  reconcile:", 1)[0])
         commands = r"""
 gh() {
   if [[ "$*" == *"/pulls/184" ]]; then cat current.json; return; fi
+  [[ "$*" == *"/commits/$PRIOR_SHA/pulls?per_page=100"* ]] || return 2
+  touch prior-query-seen
   if [[ "$LOOKUP_OK" == 1 ]]; then cat previous.json; else return 1; fi
 }
 """
@@ -130,6 +132,7 @@ gh() {
                         "GITHUB_REPOSITORY": "OrekiDawson/AD-Oreki-Wiki", "GITHUB_REPOSITORY_ID": "1458464737",
                         "PR_NUMBER": "184", "HEAD_SHA": "", "PRIOR_SHA": prior, "LOOKUP_OK": lookup_ok,
                     }, capture_output=True)
+                    (root / "prior-query-seen").unlink()
                     rows = json.loads((root / "output.txt").read_text(encoding="utf-8").splitlines()[-1][5:])
                     expected = [184, 185] if lookup_ok == "1" else [184]
                     self.assertEqual([row["number"] for row in rows], expected)

@@ -71,17 +71,17 @@ jobs:
             fi
             main="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)"
             merged="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$main/pulls?per_page=100")"
-            candidates="$(jq -nc --argjson open "$open" --argjson merged "$merged" --arg main "$main" '
-              $open + [[$merged[][] | select(.merge_commit_sha == $main and .merged_at != null)]]
+            candidates="$(printf '%s\n' "$open" "$merged" | jq -sc --arg main "$main" '
+              .[0] + [[.[1][][] | select(.merge_commit_sha == $main and .merged_at != null)]]
             ')"
           else
             candidates='[]'
           fi
           if [[ "$GITHUB_EVENT_NAME" == pull_request_target && "$PRIOR_SHA" =~ ^[0-9a-f]{40}$ ]]; then
             if previous="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$PRIOR_SHA/pulls?per_page=100")"; then
-              candidates="$(jq -c --argjson previous "$previous" --arg sha "$PRIOR_SHA" '
-                . + [[$previous[][] | select(.state == "open" and .head.sha == $sha)]]
-              ' <<< "$candidates")"
+              candidates="$(printf '%s\n' "$candidates" "$previous" | jq -sc --arg sha "$PRIOR_SHA" '
+                .[0] + [[.[1][][] | select(.state == "open" and .head.sha == $sha)]]
+              ')"
             else
               echo '::warning::上一个 HEAD 的关联查询失败，定时任务会重新核验。'
             fi

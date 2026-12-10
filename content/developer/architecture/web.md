@@ -14,7 +14,7 @@ Web 端不是“把几个 JavaScript 文件放进浏览器”。原版游戏循�
 
 ## 启动与运行时
 
-共享核心候选保留同一入口。本地源码服务默认使用 JavaScript 节拍。主工程构建的 Web 静态制品与 Tauri 2 打包的 Web 资源默认加载 WASM。启用 WASM 时，`src/main.js` 在启动游戏前创建 Rust 托管时钟实例。模块加载失败或超时会继续使用 JavaScript。WASM 负责判断是否到拍，现有游戏代码继续负责策略和结算。应用后台和恢复在实际 WebView 上另行验证。实现和发布进度见[项目概览](/developer/project-overview)。
+统一构建的启动流程见 [主工程候选 064ac18](https://github.com/OrekiDawson/AD-Oreki-Edition/tree/064ac180396a22ab96580b5467a9099887c1dbbe) 的 `src/main.js`、`scripts/build_web_release.py` 和 `src-tauri/tauri.conf.json`。本地源码服务默认使用 JavaScript 节拍。主工程构建的 Web 静态制品与 Tauri 2 打包的 Web 资源默认加载 WASM。启用 WASM 时，`src/main.js` 在启动游戏前创建 Rust 托管时钟实例。模块加载失败或超时会继续使用 JavaScript。WASM 负责判断是否到拍，现有游戏代码继续负责策略和结算。应用后台和恢复在实际 WebView 上另行验证。实现和发布进度见[项目概览](/developer/project-overview)。
 
 入口链可以压缩成：
 

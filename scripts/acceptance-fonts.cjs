@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 用 Android Chrome 视口读取真实 computed style，验证 MiSans 优先、同源字体回退和 KaTeX 隔离。
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const YAML = require('yaml');
 let chromium;
@@ -116,10 +117,6 @@ async function verifyOpenFonts(context, page) {
       node.textContent = sample.text;
       if (sample.lang) node.lang = sample.lang;
       document.body.append(node);
-      // Keep the production fallback alias while bypassing host-installed faces.
-      const stack = getComputedStyle(node).fontFamily;
-      const fallback = stack.split(',').find((family) => family.includes('Oreki '));
-      node.style.setProperty('font-family', fallback || 'sans-serif', 'important');
     }
   }, probes);
   await page.evaluate(() => document.fonts.ready);
@@ -132,7 +129,9 @@ async function verifyOpenFonts(context, page) {
     for (const sample of probes) {
       const { nodeId } = await session.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#' + sample.id });
       const { fonts } = await session.send('CSS.getPlatformFontsForNode', { nodeId });
-      if (!fonts.some((font) => font.familyName.includes(sample.family) && font.isCustomFont && font.glyphCount > 0)) {
+      const renderedGlyphs = fonts.reduce((sum, font) => sum + font.glyphCount, 0);
+      if (renderedGlyphs !== [...sample.text].length
+        || fonts.some((font) => !font.familyName.includes(sample.family) || !font.isCustomFont)) {
         errors.push('rendered-fallback:' + sample.id + ':' + JSON.stringify(fonts));
       }
     }
@@ -174,7 +173,32 @@ async function main() {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     await page.screenshot({ path: `${path.dirname(out)}/font-${slug.replace(/\W+/g, '-').replace(/^-|-$/g, '')}.png`, fullPage: true });
   }
-  result.errors.push(...await verifyOpenFonts(context, page));
+  if (process.platform === 'linux') {
+    // Isolate Chromium's font lookup without changing the runner's font configuration.
+    const isolated = fs.mkdtempSync(path.join(os.tmpdir(), 'wiki-fontconfig-'));
+    const config = path.join(isolated, 'fonts.conf');
+    fs.writeFileSync(config, '<fontconfig><dir prefix="relative">empty</dir><cachedir prefix="relative">cache</cachedir></fontconfig>');
+    fs.mkdirSync(path.join(isolated, 'empty'));
+    try {
+      const fallbackBrowser = await chromium.launch({
+        headless: true,
+        env: { ...process.env, FONTCONFIG_FILE: config },
+      });
+      try {
+        const fallbackContext = await fallbackBrowser.newContext();
+        const fallbackPage = await fallbackContext.newPage();
+        await fallbackPage.goto(base + '/developer/architecture/web', { waitUntil: 'load' });
+        result.errors.push(...await verifyOpenFonts(fallbackContext, fallbackPage));
+        result.renderedFallbackCheck = result.errors.some((error) => error.startsWith('rendered-fallback:')) ? 'FAIL' : 'PASS';
+      } finally {
+        await fallbackBrowser.close();
+      }
+    } finally {
+      fs.rmSync(isolated, { recursive: true });
+    }
+  } else {
+    result.renderedFallbackCheck = 'NOT RUN (isolated Linux fontconfig required)';
+  }
   await browser.close();
 
   // KaTeX 节点可能被 Quartz 包在可见的数学容器中；它们不属于普通文本，

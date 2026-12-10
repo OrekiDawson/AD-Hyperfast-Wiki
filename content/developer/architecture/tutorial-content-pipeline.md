@@ -1,6 +1,6 @@
 ---
 title: "教程内容管线"
-description: "从教程 JSON、阶段派生和生成校验源码理解 Android/Web 共用内容如何保持结构一致"
+description: "浏览器与 Tauri 共用游戏内教程，旧 Android 教程生成流程供维护归档版本时参考"
 tags:
   - 架构
   - Web

@@ -63,7 +63,11 @@ aliases:
 
 ### 最后才轮到动作
 
-Web 游戏循环使用 `OrekiSmartExecutor.hostingTick()` 判断是否到达托管节拍，并在 `runCycle()` 中安排候选动作。共享 Rust 核心候选通过 WASM 接管托管节拍，动作仍调用原有购买和结算入口。观察调度记录时，可以区分三种结果：
+Web 游戏循环通过托管节拍更新配置，并由调度器安排候选动作。共享 Rust 核心候选通过 WASM 判断是否到拍，实际动作调用原有购买和结算入口。
+
+在固定的[主工程候选 064ac18](https://github.com/OrekiDawson/AD-Oreki-Edition/tree/064ac180396a22ab96580b5467a9099887c1dbbe) 的源码树里，打开 `src/core/oreki-smart-executor.js` 查阅 `hostingTick()` 与 `runCycle()`，在 `crates/oreki-core/src/lib.rs` 查阅 `HostingClock`。
+
+观察调度记录时，可以区分三种结果：
 
 - **acted**：确实发生了购买、重置或其他状态改变；
 - **no-op**：调用合法，但条件尚未满足，游戏状态没有改变；

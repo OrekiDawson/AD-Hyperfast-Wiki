@@ -41,7 +41,9 @@ tags:
 
 使用素材前应逐项核实来源、许可和署名。只有授权或其他合法使用依据允许时才复制或展示；许可不明的素材不发布。机器可读素材清单位于 `docs/translation/original-image-manifest.json`（源码定位：OrekiDawson/AD-Oreki-Wiki@main/docs/translation/original-image-manifest.json），记录来源页面、资源路径、许可证、署名和恢复状态；标记为“待核实”或 `INCOMPLETE` 的素材不得进入正式页面。不得移除必要的版权标识、水印或擅自声称拥有第三方作品的版权。
 
-本站的原创站点标识位于仓库 `static/icon.svg` 与 `static/icon.png`，由本项目制作，不是原版游戏的官方 Logo。第三方图标及其他视觉资源仍遵循各自的许可与署名要求。本站普通界面文字使用系统字体，不加载普通第三方网页字体。
+本站的原创站点标识位于仓库 `static/icon.svg` 与 `static/icon.png`，由本项目制作，不是原版游戏的官方 Logo。第三方图标及其他视觉资源仍遵循各自的许可与署名要求。本站界面使用小米科技有限责任公司的 MiSans 字体，优先读取访问者设备上的 MiSans、MiSans TC 和 MiSans L3。字体版权归小米所有。本站不托管这些字体文件。完整协议见[小米官方字体下载与许可](https://hyperos.mi.com/font/zh/download/)。
+
+Noto Sans CJK 由 Noto CJK 项目提供，JetBrains Mono 由 JetBrains 提供，均适用 SIL Open Font License 1.1。公开构建在 `/static/fonts/` 保存两者的完整许可文本。公式使用 KaTeX 的专用字体。
 
 ## 网站软件与代码
 

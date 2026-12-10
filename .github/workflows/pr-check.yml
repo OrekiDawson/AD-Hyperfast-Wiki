@@ -85,7 +85,7 @@ jobs:
         run: node --test scripts/tests/wiki-paths.test.mjs
       - name: Translation zone checks (manifest / license / attribution / status)
         run: node scripts/check-translation.mjs
-      - name: System font policy
+      - name: Font and math policy
         run: node scripts/check-fonts.mjs
       - name: Generate formal article index from content tree
         run: node scripts/generate-navigation.mjs
@@ -106,7 +106,9 @@ jobs:
       - name: No page transition animation or progress bar
         run: node scripts/check-motion.mjs
       - name: Mobile and desktop acceptance script syntax
-        run: node --check scripts/acceptance.cjs
+        run: |
+          node --check scripts/acceptance.cjs
+          node --check scripts/acceptance-fonts.cjs
       - run: bash scripts/bootstrap-quartz.sh .quartz-build
       - run: npm ci
         working-directory: .quartz-build
@@ -172,12 +174,13 @@ jobs:
         run: tar -xzf "$RUNNER_TEMP/wiki-build/wiki-public.tar.gz" -C "$RUNNER_TEMP/wiki-build"
       - name: Install pinned browser and static server
         run: |
-          npm install --prefix "$RUNNER_TEMP/wiki-playwright" --no-save --package-lock=false playwright@1.56.1
+          npm install --prefix "$RUNNER_TEMP/wiki-playwright" --no-save --package-lock=false playwright@1.56.1 yaml@2.8.2
           "$RUNNER_TEMP/wiki-playwright/node_modules/.bin/playwright" install --with-deps chromium
       - name: Real mobile and desktop browser acceptance
         env:
           KB_URL: http://127.0.0.1:8081
           KB_OUT: ${{ runner.temp }}/wiki-evidence/playwright-mobile.json
+          KB_FONT_OUT: ${{ runner.temp }}/wiki-evidence/playwright-fonts.json
         run: |
           set -euo pipefail
           export KB_PLAYWRIGHT="$RUNNER_TEMP/wiki-playwright/node_modules/playwright"
@@ -194,6 +197,7 @@ jobs:
             curl --fail --silent "$KB_URL$route" >/dev/null || { echo "clean-URL smoke failed: $route"; cat "$RUNNER_TEMP/wiki-serve.log"; exit 1; }
           done
           node scripts/acceptance.cjs 2>&1 | tee "$RUNNER_TEMP/wiki-acceptance.log"
+          NODE_PATH="$RUNNER_TEMP/wiki-playwright/node_modules" node scripts/acceptance-fonts.cjs
       - name: Retain browser acceptance evidence
         if: always()
         uses: actions/upload-artifact@v7
@@ -201,6 +205,7 @@ jobs:
           name: wiki-browser-acceptance
           path: |
             ${{ runner.temp }}/wiki-evidence/playwright-mobile.json
+            ${{ runner.temp }}/wiki-evidence/playwright-fonts.json
             ${{ runner.temp }}/wiki-serve.log
             ${{ runner.temp }}/wiki-acceptance.log
           if-no-files-found: warn

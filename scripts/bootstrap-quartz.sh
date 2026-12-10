@@ -41,6 +41,7 @@ if [ -d quartz/styles ]; then
 fi
 mkdir -p "$TARGET/scripts"
 cp -r scripts/. "$TARGET/scripts/"
+node "$TARGET/scripts/prepare-fonts.mjs" "$TARGET/quartz/static/fonts"
 # 导航与版权检查读取明确的图片来源输入，公开站点仍只来自 content/。
 mkdir -p "$TARGET/docs/translation"
 cp docs/translation/original-image-manifest.json "$TARGET/docs/translation/"

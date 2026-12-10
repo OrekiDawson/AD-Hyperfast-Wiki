@@ -51,7 +51,7 @@ const requiredByPage = {
 
 function familyAllowed(kind, family) {
   const value = String(family || '').toLowerCase();
-  if (kind === 'code') return /^"?oreki jetbrains mono\b/.test(value) && /ui-monospace/.test(value);
+  if (kind === 'code') return /oreki jetbrains mono\b/.test(value) && /ui-monospace/.test(value);
   if (kind === 'math') return /\bkatex[-_ ]?(?:ams|cal(?:igraphic)?|fraktur|main|math|sans[- ]?serif|script|size[1-4]|typewriter)\b/i.test(value)
     && !/^\s*sans-serif\b/i.test(value.trim());
   return /^"?misans (?:tc )?variable\b/.test(value) && /oreki noto cjk/.test(value) && /system-ui/.test(value)
@@ -103,6 +103,45 @@ async function inspect(page) {
   });
 }
 
+async function verifyOpenFonts(context, page) {
+  const probes = [
+    { id: 'font-probe-sc', lang: 'zh-CN', text: '骨直令', family: 'Noto Sans CJK SC' },
+    { id: 'font-probe-tc', lang: 'zh-Hant', text: '骨直令', family: 'Noto Sans CJK TC' },
+    { id: 'font-probe-code', text: 'const save = 123;', family: 'JetBrains Mono', code: true },
+  ];
+  await page.evaluate((samples) => {
+    for (const sample of samples) {
+      const node = document.createElement(sample.code ? 'code' : 'span');
+      node.id = sample.id;
+      node.textContent = sample.text;
+      if (sample.lang) node.lang = sample.lang;
+      document.body.append(node);
+      // Keep the production fallback alias while bypassing host-installed faces.
+      const stack = getComputedStyle(node).fontFamily;
+      const fallback = stack.split(',').find((family) => family.includes('Oreki '));
+      node.style.setProperty('font-family', fallback || 'sans-serif', 'important');
+    }
+  }, probes);
+  await page.evaluate(() => document.fonts.ready);
+  const session = await context.newCDPSession(page);
+  try {
+    await session.send('DOM.enable');
+    await session.send('CSS.enable');
+    const { root } = await session.send('DOM.getDocument');
+    const errors = [];
+    for (const sample of probes) {
+      const { nodeId } = await session.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#' + sample.id });
+      const { fonts } = await session.send('CSS.getPlatformFontsForNode', { nodeId });
+      if (!fonts.some((font) => font.familyName.includes(sample.family) && font.isCustomFont && font.glyphCount > 0)) {
+        errors.push('rendered-fallback:' + sample.id + ':' + JSON.stringify(fonts));
+      }
+    }
+    return errors;
+  } finally {
+    await session.detach();
+  }
+}
+
 async function main() {
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({
@@ -135,6 +174,7 @@ async function main() {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     await page.screenshot({ path: `${path.dirname(out)}/font-${slug.replace(/\W+/g, '-').replace(/^-|-$/g, '')}.png`, fullPage: true });
   }
+  result.errors.push(...await verifyOpenFonts(context, page));
   await browser.close();
 
   // KaTeX 节点可能被 Quartz 包在可见的数学容器中；它们不属于普通文本，

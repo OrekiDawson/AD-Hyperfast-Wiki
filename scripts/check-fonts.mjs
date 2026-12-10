@@ -5,13 +5,13 @@ import path from "node:path"
 const root = process.cwd()
 const errors = []
 const lock = JSON.parse(fs.readFileSync(new URL("./fonts.lock.json", import.meta.url), "utf8"))
-const bundledFamilies = new Set(["MiSans Variable", "MiSans TC Variable", "Oreki Noto CJK", "Oreki JetBrains Mono"])
+const bundledFamilies = new Set(["MiSans Variable", "MiSans TC Variable", "Oreki Noto CJK", "Oreki Noto CJK TC", "Oreki JetBrains Mono"])
 const misansFile = /misans.*\.(?:ttf|otf|woff2?|zip)$/i
 const verifyCssFontUrls = (text, file) => {
-  for (const [, value] of text.matchAll(/url\(["']?([^"')]+)["']?\)/gi)) {
-    if (!/\.(?:woff2?|ttf|otf)(?:[?#]|$)/i.test(value)) continue
-    if (/^\/?static\/fonts\//.test(value) && Object.hasOwn(lock, path.basename(value))) continue
-    if (!/KaTeX_/i.test(value) || /^(?:[a-z]+:|\/\/)/i.test(value)) {
+  for (const [, face] of text.matchAll(/@font-face\s*\{([^}]*)\}/gi)) {
+    for (const [, value] of face.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) {
+      if (/^\/static\/fonts\/[\w.-]+$/.test(value) && Object.hasOwn(lock, path.basename(value))) continue
+      if (/^(?:\.\/)?fonts\/KaTeX_[\w-]+\.(?:woff2?|ttf)$/.test(value)) continue
       errors.push("非许可字体资源：" + file + "：" + value)
     }
   }
@@ -35,7 +35,7 @@ if (process.argv[2] !== "--built" && deps["@quartz-community/quartz-fonts"])
 const styles = fs.readFileSync(path.join(root, "quartz/styles/custom.scss"), "utf8")
 if (!/--headerFont:\s*var\(--bodyFont\)/.test(styles) || !/--bodyFont:\s*var\(--oreki-misans\)/.test(styles)
   || !/--oreki-misans:\s*"MiSans Variable", MiSans/.test(styles)
-  || !/--codeFont:\s*"Oreki JetBrains Mono"/.test(styles))
+  || !/--codeFont:\s*"JetBrains Mono", "Oreki JetBrains Mono"/.test(styles))
   errors.push("正文、标题或代码未绑定约定的字体栈")
 if (!/:where\(body, body \*\)[\s\S]*?font-family:\s*var\(--bodyFont\)\s*!important/.test(styles))
   errors.push("普通文本没有在叶子节点使用界面字体栈")

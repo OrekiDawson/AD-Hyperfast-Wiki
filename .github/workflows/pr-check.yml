@@ -85,7 +85,7 @@ jobs:
         run: node --test scripts/tests/wiki-paths.test.mjs
       - name: Translation zone checks (manifest / license / attribution / status)
         run: node scripts/check-translation.mjs
-      - name: Font and math policy
+      - name: 字体与公式策略检查
         run: node scripts/check-fonts.mjs
       - name: Generate formal article index from content tree
         run: node scripts/generate-navigation.mjs

@@ -15,8 +15,15 @@
 
 @font-face {
   font-family: "Oreki Noto CJK";
-  src: local("Noto Sans CJK SC"), local("NotoSansCJKsc-Regular"),
-    url("/static/fonts/NotoSansCJKsc-Regular.otf") format("opentype");
+  src: url("/static/fonts/NotoSansCJKsc-Regular.otf") format("opentype");
+  font-display: swap;
+  font-weight: 400;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+20000-323AF;
+}
+
+@font-face {
+  font-family: "Oreki Noto CJK TC";
+  src: url("/static/fonts/NotoSansCJKtc-Regular.otf") format("opentype");
   font-display: swap;
   font-weight: 400;
   unicode-range: U+2E80-9FFF, U+F900-FAFF, U+20000-323AF;
@@ -24,7 +31,7 @@
 
 @font-face {
   font-family: "Oreki JetBrains Mono";
-  src: local("JetBrains Mono Regular"), url("/static/fonts/JetBrainsMono.woff2") format("woff2");
+  src: url("/static/fonts/JetBrainsMono.woff2") format("woff2");
   font-display: swap;
   font-weight: 400;
 }
@@ -35,7 +42,7 @@
     "Oreki Noto CJK", system-ui, sans-serif;
   --bodyFont: var(--oreki-misans), var(--oreki-font-fallbacks);
   --headerFont: var(--bodyFont);
-  --codeFont: "Oreki JetBrains Mono", "JetBrains Mono", ui-monospace, monospace;
+  --codeFont: "JetBrains Mono", "Oreki JetBrains Mono", ui-monospace, monospace;
   --oreki-weight-body: 400;
   --oreki-weight-label: 500;
   --oreki-weight-title: 600;
@@ -47,7 +54,7 @@
 :lang(zh-MO)[lang] {
   --oreki-misans: "MiSans TC Variable", "MiSans TC", "MiSans Variable", MiSans;
   --oreki-font-fallbacks: "MiSans L3", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei",
-    "Oreki Noto CJK", system-ui, sans-serif;
+    "Oreki Noto CJK TC", system-ui, sans-serif;
 }
 
 body {

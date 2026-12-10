@@ -5,7 +5,7 @@ name: 核验 Kody 审查
 'on':
   pull_request_target:
     branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review, closed]
   check_run:
     types: [created, completed, rerequested]
   workflow_run:
@@ -56,6 +56,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || github.event.workflow_run.pull_requests[0].number }}
           HEAD_SHA: ${{ github.event.check_run.head_sha || github.event.workflow_run.head_sha }}
+          PRIOR_SHA: ${{ github.event.before || (github.event.action == 'closed' && github.event.pull_request.head.sha) || '' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -75,6 +76,12 @@ jobs:
             ')"
           else
             candidates='[]'
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == pull_request_target && "$PRIOR_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            previous="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$PRIOR_SHA/pulls?per_page=100")"
+            candidates="$(jq -bc --argjson previous "$previous" --arg sha "$PRIOR_SHA" '
+              . + [$previous[][] | select(.state == "open" and .head.sha == $sha)]
+            ' <<< "$candidates")"
           fi
           rows="$(jq -c --arg sha "$HEAD_SHA" --argjson repository "$GITHUB_REPOSITORY_ID" '
             [.[][] | select(.base.repo.id == $repository and .base.ref == "main" and (.state == "open" or .merged_at != null) and
@@ -124,12 +131,12 @@ jobs:
             echo "Kody Review Gate: NOT RUN（HEAD $SHA -> $current）" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           }
-          unique_open_pr() {
+          open_prs_for_head() {
             gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls?per_page=100" |
-              jq -e --arg sha "$SHA" --argjson repo "$GITHUB_REPOSITORY_ID" --argjson number "$NUMBER" '
+              jq -ce --arg sha "$SHA" --argjson repo "$GITHUB_REPOSITORY_ID" '
                 [.[][] | select(.state == "open" and .head.sha == $sha and
-                  .base.repo.id == $repo and .base.ref == "main") | .number] | unique == [$number]
-              ' >/dev/null
+                  .base.repo.id == $repo and .base.ref == "main") | .number] | unique
+              '
           }
 
           result=failure
@@ -231,10 +238,16 @@ jobs:
             title='Kody Review Gate'
             summary='主干已变化，需要按新基线重新验证可信依赖更新。'
           fi
-          if [[ "$result" != failure && "$(jq -er .state <<< "$pr")" == open ]] && ! unique_open_pr; then
-            result=failure
-            title='Kody Review Gate'
-            summary='当前 HEAD 缺少唯一可核验的主干 PR 归属，请保留独立的受审提交后重试。'
+          if [[ "$result" != failure && "$(jq -er .state <<< "$pr")" == open ]]; then
+            if ! related="$(open_prs_for_head)"; then
+              echo '::error::无法读取当前 HEAD 的 PR 归属，请重试核验。'
+              exit 1
+            fi
+            if [[ "$related" != "[$NUMBER]" ]]; then
+              result=failure
+              title='Kody Review Gate'
+              summary='当前 HEAD 缺少唯一可核验的主干 PR 归属，请保留独立的受审提交后重试。'
+            fi
           fi
           name='Kody Review Gate'
           # The API has no atomic upsert. Re-read immediately before writing,

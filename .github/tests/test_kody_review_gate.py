@@ -127,7 +127,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     head = "b" * 40
     main = "a" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -160,7 +160,10 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
         shell = r"""
 gh() {
   case "$*" in
-    *"/commits/"*"/pulls?"*) cat associated.json ;;
+    *"/commits/"*"/pulls?"*)
+      [[ "$LOOKUP_FAILED" == 0 ]] || return 1
+      cat associated.json
+      ;;
     *"/pulls/184/files?"*) cat files.json ;;
     *"/pulls/184/commits?"*) cat commits.json ;;
     *"/pulls/184 --jq .head.sha") printf '%s\n' "$SHA" ;;
@@ -195,7 +198,12 @@ gh() {
                 "NUMBER": str(pr_number), "SHA": self.head, "TEST_MAIN": self.main,
                 "WEB_SOURCE": "fixture/wiki", "WEB_SHA": self.main,
                 "WEB_SCRIPT_SHA256": hashlib.sha256(checker).hexdigest(),
+                "LOOKUP_FAILED": "1" if lookup_failed else "0",
             })
+            if lookup_failed:
+                self.assertEqual(process.returncode, 1)
+                self.assertFalse((root / "published.txt").exists())
+                return process.stdout
             self.assertEqual(process.returncode, 0, process.stderr)
             return (root / "published.txt").read_text(encoding="utf-8")
 
@@ -214,6 +222,9 @@ gh() {
         published = self.reconcile(share_head=True)
         self.assertIn("conclusion=failure", published)
         self.assertIn("缺少唯一可核验的主干 PR 归属", published)
+
+    def test_lookup_failure_reports_retry_without_overwriting_status(self):
+        self.assertIn("无法读取当前 HEAD 的 PR 归属，请重试核验", self.reconcile(lookup_failed=True))
 
     def test_shared_commit_also_cannot_reuse_an_official_result(self):
         human = {"id": 17, "login": "contributor", "type": "User"}

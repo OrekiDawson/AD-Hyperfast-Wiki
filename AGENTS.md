@@ -46,9 +46,9 @@
 
 ## 4. GitHub 与发布
 审查、合并、规则迁移及上线前须读取[审查与交付细则](docs/Agent规则/03-审查与交付.md)。
-- 遵守 [合并门禁](docs/GitHub合并门禁.md)、[维护说明](docs/MAINTENANCE.md) 与主工程规则。Wiki Kody 独立统计，仅 Balanced；Ready/new HEAD 原生自动审查，Draft 不提前触发；核实实际回执及授权后才手动兜底，同 HEAD/配置不重复。Skipped、NOT RUN、失败、等待均非 PASS。无实际文件改动及纯 AGENTS.md 官方确认规则 skipped 的例外按主工程规则执行，不绕 Required Checks。
+- 遵守 [合并门禁](docs/GitHub合并门禁.md)、[维护说明](docs/MAINTENANCE.md) 与主工程规则。Wiki 使用原生 Kody Balanced 审查 main 的 Ready PR 和有效 HEAD 更新，Draft 转 Ready 自动送审；明确失败或回执缺失时按实际服务商资格与预算补审，同 HEAD/配置不重复。Skipped、NOT RUN、失败、等待均非 PASS。无实际文件改动及纯 AGENTS.md 官方确认规则 skipped 的例外按主工程规则执行，不绕 Required Checks。
 - main 的 GitHub 原生保护要求 PR、`Wiki PR CI`、`Kody Review Gate` 和全部审查线程解决。合并前验证实际 API、HEAD、Diff、Reviews、Threads、审批、Ruleset、CI 和 Owner。保护缺失记 PROTECTION_BLOCKED，真实阻断修复或有充分反证。
-- REVIEW_BLOCKED 必须给具体原因、Owner、HEAD、CI/Review、额度/在途、阻断证据与下一动作；Kody 审查意见按事实修正，不将机器状态写入正文。全局审查标准归 Kody Global Rules，仓库执行标准归 AGENTS.md。
+- REVIEW_BLOCKED 必须给具体原因、Owner、HEAD、CI/Review、官方检查状态、阻断证据与下一动作；Kody 审查意见按事实修正，不将机器状态写入正文。全局审查标准归 Kody Global Rules，仓库执行标准归 AGENTS.md。
 - 单 PR 一个独立目标，400 行软建议、800 行评估拆分；规则迁移逐项保全有效条款、合并后回读。作者自检、编辑复审、Kody、Required CI、合并、Pages 部署及线上桌面/移动验收分别核实。成熟一批立即上线，不能以 CI 绿灯冒充部署或游戏验收。
 
 ## 5. 跨仓与环境

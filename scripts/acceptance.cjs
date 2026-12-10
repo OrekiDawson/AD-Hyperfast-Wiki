@@ -189,7 +189,7 @@ async function run() {
   if (results.mobile.frontendContract.emptyFolders) results.errors.push('empty-explorer-folder');
   if (results.mobile.frontendContract.progress && results.mobile.frontendContract.progress.display !== 'none') results.errors.push('navigation-progress-visible');
   if (results.mobile.frontendContract.transition && (results.mobile.frontendContract.transition.animation !== 'none' || !/none/.test(results.mobile.frontendContract.transition.transition))) results.errors.push('page-transition-active');
-  if (!/system-ui/i.test(results.mobile.frontendContract.bodyFont)) results.errors.push('system-font-not-applied');
+  if (!/^"?MiSans Variable\b.*system-ui/i.test(results.mobile.frontendContract.bodyFont)) results.errors.push('misans-stack-not-applied');
 
   // 左侧目录的类目显示名应为中文
   const homeHtml = await page.content();
@@ -505,7 +505,7 @@ async function run() {
   if (results.mobile.frontendContract.emptyFolders) bad.push('empty-explorer-folder');
   if (results.mobile.frontendContract.progress && results.mobile.frontendContract.progress.display !== 'none') bad.push('navigation-progress-visible');
   if (results.mobile.frontendContract.transition && (results.mobile.frontendContract.transition.animation !== 'none' || !/none/.test(results.mobile.frontendContract.transition.transition))) bad.push('page-transition-active');
-  if (!/system-ui/i.test(results.mobile.frontendContract.bodyFont)) bad.push('system-font-not-applied');
+  if (!/^"?MiSans Variable\b.*system-ui/i.test(results.mobile.frontendContract.bodyFont)) bad.push('misans-stack-not-applied');
   if (consoleErrors.length > 3) bad.push('console-errors');
   console.log(JSON.stringify({ bad, results }, null, 1).slice(0, 6000));
   await browser.close();

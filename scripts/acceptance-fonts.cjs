@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// 用 Android Chrome 视口读取真实 computed style，验证普通文本没有回退到网页字体。
+// 用 Android Chrome 视口读取真实 computed style，验证 MiSans 优先、同源字体回退和 KaTeX 隔离。
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const YAML = require('yaml');
 let chromium;
@@ -28,7 +29,7 @@ if (!configuredHost) {
   process.exit(2);
 }
 const productionHost = new RegExp(`^https://${configuredHost.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?$`, 'i');
-const pages = ['/player/antimatter-dimensions', '/developer/architecture', '/player/original/ow-infinity', '/player/original/ow-v'];
+const pages = ['/player/antimatter-dimensions', '/developer/architecture', '/developer/architecture/web', '/player/original/ow-infinity', '/player/original/ow-v'];
 
 const sampleKinds = {
   body: 'ordinary',
@@ -43,17 +44,18 @@ const sampleKinds = {
 
 const requiredByPage = {
   '/player/antimatter-dimensions': new Set(['body', 'heading', 'ordinary', 'explorer', 'search']),
-  '/developer/architecture': new Set(['body', 'heading', 'ordinary', 'explorer', 'search', 'code']),
+  '/developer/architecture': new Set(['body', 'heading', 'ordinary', 'explorer', 'search']),
+  '/developer/architecture/web': new Set(['body', 'heading', 'ordinary', 'explorer', 'search', 'code']),
   '/player/original/ow-infinity': new Set(['body', 'heading', 'ordinary', 'explorer', 'search', 'math']),
   '/player/original/ow-v': new Set(['body', 'heading', 'ordinary', 'explorer', 'search', 'table']),
 };
 
 function familyAllowed(kind, family) {
   const value = String(family || '').toLowerCase();
-  if (kind === 'code') return /ui-monospace|monospace|menlo|consolas|cascadia|sfmono/.test(value);
+  if (kind === 'code') return /oreki jetbrains mono\b/.test(value) && /ui-monospace/.test(value);
   if (kind === 'math') return /\bkatex[-_ ]?(?:ams|cal(?:igraphic)?|fraktur|main|math|sans[- ]?serif|script|size[1-4]|typewriter)\b/i.test(value)
     && !/^\s*sans-serif\b/i.test(value.trim());
-  return /system-ui|sans-serif|-apple-system|blinkmacsystemfont|segoe ui|microsoft yahei|noto sans/.test(value)
+  return /^"?misans (?:tc )?variable\b/.test(value) && /oreki noto cjk/.test(value) && /system-ui/.test(value)
     && !/source sans|schibsted|roboto|ibm plex|inter|open sans|lato|poppins|nunito/.test(value);
 }
 
@@ -102,6 +104,45 @@ async function inspect(page) {
   });
 }
 
+async function verifyOpenFonts(context, page) {
+  const probes = [
+    { id: 'font-probe-sc', lang: 'zh-CN', text: '骨直令', family: 'Noto Sans SC' },
+    { id: 'font-probe-tc', lang: 'zh-Hant', text: '骨直令', family: 'Noto Sans TC' },
+    { id: 'font-probe-code', text: 'const save = 123;', family: 'JetBrains Mono', code: true },
+  ];
+  await page.evaluate((samples) => {
+    for (const sample of samples) {
+      const node = document.createElement(sample.code ? 'code' : 'span');
+      node.id = sample.id;
+      node.textContent = sample.text;
+      if (sample.lang) node.lang = sample.lang;
+      const 正文容器 = document.querySelector('article');
+      if (!正文容器) throw new Error('字形测试页面没有正文容器');
+      正文容器.append(node);
+    }
+  }, probes);
+  await page.evaluate(() => document.fonts.ready);
+  const session = await context.newCDPSession(page);
+  try {
+    await session.send('DOM.enable');
+    await session.send('CSS.enable');
+    const { root } = await session.send('DOM.getDocument');
+    const errors = [];
+    for (const sample of probes) {
+      const { nodeId } = await session.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#' + sample.id });
+      const { fonts } = await session.send('CSS.getPlatformFontsForNode', { nodeId });
+      const 已渲染字形数 = fonts.reduce((sum, font) => sum + font.glyphCount, 0);
+      if (已渲染字形数 !== [...sample.text].length
+        || fonts.some((font) => !font.familyName.includes(sample.family) || !font.isCustomFont)) {
+        errors.push('rendered-fallback:' + sample.id + ':' + JSON.stringify(fonts));
+      }
+    }
+    return errors;
+  } finally {
+    await session.detach();
+  }
+}
+
 async function main() {
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({
@@ -131,11 +172,46 @@ async function main() {
       if (!familyAllowed('ordinary', sample.fontFamily))
         result.errors.push(`scientific-font:${slug}:${sample.text}:${sample.fontFamily}`);
     }
-    await page.screenshot({ path: `reports/font-${slug.replace(/\W+/g, '-').replace(/^-|-$/g, '')}.png`, fullPage: true });
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    await page.screenshot({ path: `${path.dirname(out)}/font-${slug.replace(/\W+/g, '-').replace(/^-|-$/g, '')}.png`, fullPage: true });
+  }
+  if (process.platform === 'linux') {
+    // Chromium needs a default face for layout. Limit lookup to DejaVu on this runner.
+    const isolated = fs.mkdtempSync(path.join(os.tmpdir(), 'wiki-fontconfig-'));
+    const config = path.join(isolated, 'fonts.conf');
+    try {
+      fs.writeFileSync(config, [
+        '<?xml version="1.0"?>',
+        '<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">',
+        '<fontconfig>',
+        '<dir>/usr/share/fonts/truetype/dejavu</dir>',
+        '<cachedir prefix="relative">cache</cachedir>',
+        '</fontconfig>',
+      ].join('\n'));
+      const fallbackBrowser = await chromium.launch({
+        headless: true,
+        env: { ...process.env, FONTCONFIG_FILE: config },
+      });
+      try {
+        const fallbackContext = await fallbackBrowser.newContext();
+        const fallbackPage = await fallbackContext.newPage();
+        await fallbackPage.goto(base + '/developer/architecture/web', { waitUntil: 'load' });
+        result.errors.push(...await verifyOpenFonts(fallbackContext, fallbackPage));
+        result.renderedFallbackCheck = result.errors.some((error) => error.startsWith('rendered-fallback:')) ? 'FAIL' : 'PASS';
+      } finally {
+        await fallbackBrowser.close();
+      }
+    } finally {
+      fs.rmSync(isolated, { recursive: true });
+    }
+  } else {
+    result.renderedFallbackCheck = 'NOT RUN (isolated Linux fontconfig required)';
+    if (process.env.KB_REQUIRE_RENDERED_FALLBACK === '1') {
+      result.errors.push('rendered-fallback:needs-isolated-linux-fonts');
+    }
   }
   await browser.close();
-  fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, JSON.stringify(result, null, 2));
+
   // KaTeX 节点可能被 Quartz 包在可见的数学容器中；它们不属于普通文本，
   // 从普通字体一致性集合中排除，但仍由上面的 math sample 单独验收。
   const families = [...new Set(Object.values(result.pages)
@@ -144,7 +220,8 @@ async function main() {
   const thirdParty = Object.values(result.pages).flatMap((item) => item.thirdPartyFonts);
   if (families.length !== 1) result.errors.push(`ordinary-font-families:${families.join('|')}`);
   if (thirdParty.length) result.errors.push(`third-party-fonts:${thirdParty.join('|')}`);
-  console.log(JSON.stringify({ families, thirdParty, errors: result.errors }, null, 2));
+  fs.writeFileSync(out, JSON.stringify(result, null, 2));
+  console.log(JSON.stringify({ families, thirdParty, renderedFallbackCheck: result.renderedFallbackCheck, errors: result.errors }, null, 2));
   process.exit(result.errors.length ? 1 : 0);
 }
 

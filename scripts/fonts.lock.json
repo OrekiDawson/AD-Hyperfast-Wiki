@@ -1,0 +1,18 @@
+{
+  "noto-sans-sc-5.3.2.tgz": [
+    "https://registry.npmjs.org/@fontsource-variable/noto-sans-sc/-/noto-sans-sc-5.3.2.tgz",
+    "e678bc56cf30395c0977ff45269f59d8d1552cdedce7606c5af1362bd38af8d1"
+  ],
+  "noto-sans-tc-5.3.2.tgz": [
+    "https://registry.npmjs.org/@fontsource-variable/noto-sans-tc/-/noto-sans-tc-5.3.2.tgz",
+    "bf66ba3d06ea75fb2d06cc5135796a4fdebd8f9923ce1347e6e56deb21e40765"
+  ],
+  "JetBrainsMono.woff2": [
+    "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9/fonts/webfonts/JetBrainsMono-Regular.woff2",
+    "a9cb1cd82332b23a47e3a1239d25d13c86d16c4220695e34b243effa999f45f2"
+  ],
+  "JetBrainsMono-OFL.txt": [
+    "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9/OFL.txt",
+    "30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad"
+  ]
+}

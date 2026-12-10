@@ -1,10 +1,55 @@
 @use "./variables.scss" as *;
 
-// 全站使用操作系统原生字体；数学公式的 KaTeX 字体由数学插件单独管理。
+// MiSans 从设备读取，开放回退由站点同源提供。
+@font-face {
+  font-family: "MiSans Variable";
+  src: local("MiSans VF"), local("MiSansVF");
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "MiSans TC Variable";
+  src: local("MiSans TC VF"), local("MiSansTCVF");
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "Oreki JetBrains Mono";
+  src: url("/static/fonts/JetBrainsMono.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+}
+
+:root, [lang] {
+  --oreki-misans: "MiSans Variable", MiSans;
+  --oreki-font-fallbacks: "MiSans L3", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei",
+    "Oreki Noto CJK", system-ui, sans-serif;
+  --bodyFont: var(--oreki-misans), var(--oreki-font-fallbacks);
+  --headerFont: var(--bodyFont);
+  --codeFont: "JetBrains Mono", "Oreki JetBrains Mono", ui-monospace, monospace;
+  --oreki-weight-body: 400;
+  --oreki-weight-label: 500;
+  --oreki-weight-title: 600;
+}
+
+:lang(zh-Hant)[lang],
+:lang(zh-TW)[lang],
+:lang(zh-HK)[lang],
+:lang(zh-MO)[lang] {
+  --oreki-misans: "MiSans TC Variable", "MiSans TC";
+  --oreki-font-fallbacks: "MiSans L3", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei",
+    "Oreki Noto CJK TC", system-ui, sans-serif;
+}
+
+body {
+  font-weight: var(--oreki-weight-body);
+}
+
+nav [aria-current="page"], .explorer .active {
+  font-weight: var(--oreki-weight-label);
+}
+
 :root {
-  --headerFont: system-ui, sans-serif;
-  --bodyFont: system-ui, sans-serif;
-  --codeFont: ui-monospace, monospace;
   --md-sys-color-surface: var(--light);
   --md-sys-color-surface-container: color-mix(in srgb, var(--lightgray) 20%, var(--light));
   --md-sys-color-on-surface: var(--dark);
@@ -14,7 +59,7 @@
   --md-sys-shape-corner-medium: 0.75rem;
 }
 
-// 普通文本必须在叶子节点也继承系统无衬线字体。Quartz 的部分组件会在
+// 普通文本必须在叶子节点也继承界面字体栈。Quartz 的部分组件会在
 // span、按钮和表单控件上重新声明字体；只设置 article 外层会让同一段中文和
 // 拉丁字母在 Android 上出现不同字形，因此这里明确覆盖所有非代码/非数学节点。
 :where(body, body *):not(pre):not(pre *):not(code):not(code *):not(kbd):not(kbd *):not(samp):not(samp *):not(.katex):not(.katex *) {
@@ -24,10 +69,11 @@
 :where(h1, h2, h3, h4, h5, h6, .page-title, .article-title, .folder-container div > a,
   .folder-container div > button, .nav-folder-title):not(pre):not(pre *):not(code):not(code *):not(kbd):not(kbd *):not(samp):not(samp *):not(.katex):not(.katex *) {
   font-family: var(--headerFont) !important;
+  font-weight: var(--oreki-weight-title);
 }
 
-// 只有程序代码使用系统等宽字体；数学节点不在此选择器内，由 KaTeX 自己管理。
-:where(pre, pre *, code, code *, kbd, kbd *, samp, samp *) {
+// 代码使用等宽字体，KaTeX 节点保留公式所需的字形。
+:where(pre, pre *, code, code *, kbd, kbd *, samp, samp *):not(.katex):not(.katex *) {
   font-family: var(--codeFont) !important;
 }
 
@@ -147,7 +193,7 @@ body[data-slug="index"] {
     margin: 0 0 0.8rem;
     color: var(--secondary);
     font-size: 0.82rem;
-    font-weight: 700;
+    font-weight: var(--oreki-weight-title);
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
@@ -171,9 +217,9 @@ body[data-slug="index"] {
     border-color: var(--secondary);
     box-shadow: 0 1rem 2rem color-mix(in srgb, var(--secondary) 16%, transparent);
   }
-  .home-card-title { color: var(--md-sys-color-on-surface); font-size: 1.55rem; font-weight: 750; }
+  .home-card-title { color: var(--md-sys-color-on-surface); font-size: 1.55rem; font-weight: var(--oreki-weight-title); }
   .home-card-copy { margin-top: 0.6rem; color: var(--md-sys-color-on-surface-variant); line-height: 1.65; }
-  .home-card-link { margin-top: auto; padding-top: 1rem; color: var(--md-sys-color-primary); font-weight: 700; }
+  .home-card-link { margin-top: auto; padding-top: 1rem; color: var(--md-sys-color-primary); font-weight: var(--oreki-weight-title); }
   .home-section { margin: clamp(2.5rem, 6vw, 4.5rem) 0; }
   .home-section-heading { margin-bottom: 1.2rem; }
   .home-section-heading .home-kicker { margin-bottom: 0.35rem; }
@@ -229,14 +275,14 @@ body[data-slug="index"] {
   background: color-mix(in srgb, var(--lightgray) 22%, var(--light));
   font-size: 0.92rem;
 }
-.infobox caption, .infobox-title { margin-bottom: 0.55rem; color: var(--dark); font-weight: 700; text-align: center; }
+.infobox caption, .infobox-title { margin-bottom: 0.55rem; color: var(--dark); font-weight: var(--oreki-weight-title); text-align: center; }
 .infobox th { color: var(--darkgray); font-weight: 600; text-align: left; }
 .wikitable { width: 100%; border-collapse: collapse; margin: 1rem 0; }
 .wikitable th, .wikitable td { border: 1px solid var(--lightgray); padding: 0.45rem 0.65rem; vertical-align: top; }
 .wikitable th { background: color-mix(in srgb, var(--secondary) 10%, var(--light)); color: var(--dark); }
 .hatnote, .disambig, .main-article, .see-also { margin: 0 0 1rem; padding: 0.65rem 0.9rem; border-left: 3px solid var(--tertiary); color: var(--darkgray); background: color-mix(in srgb, var(--tertiary) 8%, var(--light)); }
 .navbox { margin: 1.5rem 0 0; padding: 0.75rem 1rem; border: 1px solid var(--lightgray); background: color-mix(in srgb, var(--lightgray) 20%, var(--light)); }
-.navbox-title { color: var(--dark); font-weight: 700; }
+.navbox-title { color: var(--dark); font-weight: var(--oreki-weight-title); }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0.75rem; margin: 1rem 0; }
 .gallery figure { margin: 0; text-align: center; }
 .gallery img { max-width: 100%; height: auto; border: 1px solid var(--lightgray); }
@@ -263,7 +309,7 @@ body[data-slug="index"] {
   display: block;
   color: var(--gray);
   font-size: 0.78rem;
-  font-weight: 650;
+  font-weight: var(--oreki-weight-label);
   margin: 0.35rem 0 0.2rem;
 }
 .explorer-content .wiki-nav-group-list {

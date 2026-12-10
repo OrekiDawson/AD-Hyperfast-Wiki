@@ -274,6 +274,8 @@ gh() {
         published = self.reconcile(job_success=False)
         self.assertIn("conclusion=failure", published)
         self.assertIn("等待以最新 main 为基线的合格依赖验证", published)
+        self.assertIn(f"head_sha={self.merge}", published)
+        self.assertNotIn(f"head_sha={self.head}", published)
 
     def test_transient_merge_lookup_retries_before_writing_neutral(self):
         published = self.reconcile(retry_merge=True)

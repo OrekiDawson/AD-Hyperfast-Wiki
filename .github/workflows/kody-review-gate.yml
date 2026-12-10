@@ -10,7 +10,7 @@ name: 核验 Kody 审查
     types: [created, completed, rerequested]
   workflow_run:
     workflows: [KB PR check, 接收 Wiki 审查变更]
-    types: [completed]
+    types: [in_progress, completed]
   issue_comment:
     types: [created, edited, deleted]
   push:
@@ -260,7 +260,7 @@ jobs:
             fi
           fi
           status_sha="$SHA"
-          if [[ "$result" == neutral ]]; then
+          if [[ "$trusted_dependency" == true && "$(jq -er .state <<< "$pr")" == open ]]; then
             # Bind the exception to the test merge used by GitHub for this PR and base.
             merge_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/pull/$NUMBER/merge" --jq .object.sha)"
             [[ "$merge_sha" =~ ^[0-9a-f]{40}$ && "$merge_sha" != "$SHA" ]]
@@ -273,7 +273,12 @@ jobs:
             fi
             [[ "$(gh api "$endpoint" --jq .head.sha)" == "$SHA" ]]
             [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/pull/$NUMBER/merge" --jq .object.sha)" == "$merge_sha" ]]
-            status_sha="$merge_sha"
+            if [[ "$result" == neutral ]]; then
+              status_sha="$merge_sha"
+            else
+              prior_gate="$(gh api "repos/$GITHUB_REPOSITORY/commits/$merge_sha/check-runs?check_name=Kody%20Review%20Gate&per_page=100"                 --jq '[.check_runs[] | select(.app.id == 15368)] | length')"
+              if [[ "$prior_gate" =~ ^[1-9][0-9]*$ ]]; then status_sha="$merge_sha"; fi
+            fi
             summary="$summary PR #$NUMBER，受验 HEAD $SHA。"
           fi
           name='Kody Review Gate'

@@ -160,7 +160,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     main = "a" * 40
     merge = "c" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -210,7 +210,10 @@ gh() {
     *"/pr-check.yml/runs"*) cat runs.json ;;
     *"/attempts/1/jobs?"*) cat jobs.json ;;
     *"/contents/scripts/check_kody_review.sh"*) cat fake-checker.sh ;;
-    *"-X POST"*) printf '%s\n' "$@" >> published.txt ;;
+    *"-X POST"*|*"-X PATCH"*) printf '%s\n' "$@" >> published.txt ;;
+    *"/commits/$TEST_MERGE/check-runs?"*"length") printf '%s\n' "$PRIOR_EXEMPTION" ;;
+    *"/commits/$TEST_MERGE/check-runs?"*)
+      if [[ "$PRIOR_EXEMPTION" == 1 ]]; then printf '75\n'; fi ;;
     *"/check-runs?"*) ;;
     *) printf 'Unexpected API call: %s\n' "$*" >&2; return 1 ;;
   esac
@@ -234,6 +237,7 @@ gh() {
                 "WEB_SOURCE": "fixture/wiki", "WEB_SHA": self.main,
                 "WEB_SCRIPT_SHA256": hashlib.sha256(checker).hexdigest(),
                 "LOOKUP_FAILED": "1" if lookup_failed else "0",
+                "PRIOR_EXEMPTION": "1" if prior_exemption else "0",
             })
             if lookup_failed:
                 self.assertEqual(process.returncode, 1)
@@ -260,6 +264,12 @@ gh() {
         published = self.reconcile(job_success=False)
         self.assertIn("conclusion=failure", published)
         self.assertIn("等待以最新 main 为基线的合格依赖验证", published)
+
+    def test_failed_rerun_replaces_test_merge_exemption(self):
+        published = self.reconcile(job_success=False, prior_exemption=True)
+        self.assertIn("/check-runs/75", published)
+        self.assertIn("conclusion=failure", published)
+        self.assertNotIn(f"head_sha={self.head}", published)
 
     def test_shared_commit_cannot_receive_dependency_exemption(self):
         published = self.reconcile(share_head=True)

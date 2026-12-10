@@ -160,7 +160,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     main = "a" * 40
     merge = "c" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -204,6 +204,11 @@ gh() {
     *"/branches/main"*) printf '%s\n' "$TEST_MAIN" ;;
     *"/git/ref/pull/184/merge"*)
       if [[ "$MISSING_MERGE" == 1 ]]; then echo "gh: Not Found (HTTP 404)" >&2; return 1; fi
+      if [[ "$RETRY_MERGE" == 1 && ! -e retried ]]; then
+        touch retried
+        echo "gh: Service unavailable (HTTP 503)" >&2
+        return 1
+      fi
       printf '%s\n' "$TEST_MERGE"
       ;;
     *"/git/commits/$TEST_MERGE") jq -nc --arg base "$TEST_MAIN" --arg head "$SHA" '{parents:[{sha:$base},{sha:$head}]}' ;;
@@ -242,6 +247,7 @@ gh() {
                 "LOOKUP_FAILED": "1" if lookup_failed else "0",
                 "PRIOR_EXEMPTION": "1" if prior_exemption else "0",
                 "MISSING_MERGE": "1" if missing_merge else "0",
+                "RETRY_MERGE": "1" if retry_merge else "0",
             })
             if lookup_failed:
                 self.assertEqual(process.returncode, 1)
@@ -268,6 +274,11 @@ gh() {
         published = self.reconcile(job_success=False)
         self.assertIn("conclusion=failure", published)
         self.assertIn("等待以最新 main 为基线的合格依赖验证", published)
+
+    def test_transient_merge_lookup_retries_before_writing_neutral(self):
+        published = self.reconcile(retry_merge=True)
+        self.assertIn("conclusion=neutral", published)
+        self.assertIn(f"head_sha={self.merge}", published)
 
     def test_missing_merge_ref_writes_failure_on_head(self):
         published = self.reconcile(missing_merge=True)

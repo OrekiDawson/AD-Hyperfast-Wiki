@@ -5,6 +5,7 @@ import path from "node:path"
 const root = process.cwd()
 const errors = []
 const lock = JSON.parse(fs.readFileSync(new URL("./fonts.lock.json", import.meta.url), "utf8"))
+const subsetDigests = JSON.parse(fs.readFileSync(new URL("./noto-subsets.lock.json", import.meta.url), "utf8"))
 const bundledFamilies = new Set(["MiSans Variable", "MiSans TC Variable", "Oreki Noto CJK", "Oreki Noto CJK TC", "Oreki JetBrains Mono"])
 const notoFile = /^noto-sans-(?:sc|tc)-[a-z0-9-]+-wght-normal\.woff2$/
 const referencedNoto = new Set()
@@ -15,7 +16,7 @@ const verifyCssFontUrls = (text, file) => {
       if (/^\/static\/fonts\/[\w.-]+$/.test(value)) {
         const filename = path.basename(value)
         if (filename === "JetBrainsMono.woff2") continue
-        if (notoFile.test(filename)) {
+        if (notoFile.test(filename) && Object.hasOwn(subsetDigests, filename)) {
           referencedNoto.add(filename)
           continue
         }
@@ -44,7 +45,7 @@ if (process.argv[2] !== "--built" && deps["@quartz-community/quartz-fonts"])
 const styles = fs.readFileSync(path.join(root, "quartz/styles/custom.scss"), "utf8")
 if (!/--headerFont:\s*var\(--bodyFont\)/.test(styles) || !/--bodyFont:\s*var\(--oreki-misans\)/.test(styles)
   || !/--oreki-misans:\s*"MiSans Variable", MiSans/.test(styles)
-  || !/--codeFont:\s*"JetBrains Mono", "Oreki JetBrains Mono"/.test(styles))
+  || !/--codeFont:\s*"JetBrains Mono",\s*"Oreki JetBrains Mono",\s*ui-monospace,\s*monospace\s*;/.test(styles))
   errors.push("正文、标题或代码未绑定约定的字体栈")
 if (!/:where\(body, body \*\)[\s\S]*?font-family:\s*var\(--bodyFont\)\s*!important/.test(styles))
   errors.push("普通文本没有在叶子节点使用界面字体栈")
@@ -114,25 +115,18 @@ if (process.argv[2] === "--built") {
       errors.push(`构建产物仍包含普通网页字体声明：${path.relative(publicDir, file)}`)
   }
   const fontDir = path.join(publicDir, "static", "fonts")
-  for (const [name, [, digest]] of Object.entries(lock)) {
-    if (name.endsWith(".tgz")) continue
+  const expectedFonts = {
+    ...Object.fromEntries(Object.entries(lock)
+      .filter(([name]) => !name.endsWith(".tgz")).map(([name, [, digest]]) => [name, digest])),
+    ...subsetDigests,
+  }
+  for (const [name, digest] of Object.entries(expectedFonts)) {
     const file = path.join(fontDir, name)
     if (!fs.existsSync(file) || createHash("sha256").update(fs.readFileSync(file)).digest("hex") !== digest) {
       errors.push("公开构建缺少固定版本的字体或许可：" + name)
     }
-  }
-  for (const locale of ["sc", "tc"]) {
-    if (![...referencedNoto].some((name) => name.startsWith("noto-sans-" + locale + "-"))) {
-      errors.push("公开构建缺少地区字体声明：" + locale)
-    }
-    if (!fs.existsSync(path.join(fontDir, "NotoSans-" + locale.toUpperCase() + "-OFL.txt"))) {
-      errors.push("公开构建缺少地区字体许可：" + locale)
-    }
-  }
-  for (const name of referencedNoto) {
-    const file = path.join(fontDir, name)
-    if (!fs.existsSync(file) || fs.readFileSync(file).subarray(0, 4).toString("ascii") !== "wOF2") {
-      errors.push("公开构建缺少声明的 WOFF2 字体：" + name)
+    if (notoFile.test(name) && !referencedNoto.has(name)) {
+      errors.push("公开构建缺少对应的 WOFF2 字体声明：" + name)
     }
   }
 }

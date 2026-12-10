@@ -221,7 +221,7 @@ async function main() {
   if (families.length !== 1) result.errors.push(`ordinary-font-families:${families.join('|')}`);
   if (thirdParty.length) result.errors.push(`third-party-fonts:${thirdParty.join('|')}`);
   fs.writeFileSync(out, JSON.stringify(result, null, 2));
-  console.log(JSON.stringify({ families, thirdParty, errors: result.errors }, null, 2));
+  console.log(JSON.stringify({ families, thirdParty, renderedFallbackCheck: result.renderedFallbackCheck, errors: result.errors }, null, 2));
   process.exit(result.errors.length ? 1 : 0);
 }
 

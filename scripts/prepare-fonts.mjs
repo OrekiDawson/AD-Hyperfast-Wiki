@@ -8,6 +8,7 @@ const [目标字体目录, 样式文件] = process.argv.slice(2)
 if (!目标字体目录 || !样式文件) throw new Error("用法：node scripts/prepare-fonts.mjs <构建副本字体目录> <排版样式>")
 
 const lock = JSON.parse(await readFile(new URL("./fonts.lock.json", import.meta.url), "utf8"))
+const subsetDigests = JSON.parse(await readFile(new URL("./noto-subsets.lock.json", import.meta.url), "utf8"))
 const cache = process.env.OREKI_FONT_CACHE || join(tmpdir(), "oreki-official-font-cache")
 
 async function readCache(filename) {
@@ -74,12 +75,16 @@ async function stageNoto(archive, locale, family) {
   tar(archive, ["-xzf", "-", "-C", 目标字体目录, "--strip-components", "2", ...members])
   for (const filename of paths) {
     const bytes = await readFile(join(目标字体目录, filename))
-    if (bytes.subarray(0, 4).toString("ascii") !== "wOF2") {
-      throw new Error("锁定字体包包含非 WOFF2 资源：" + filename)
+    if (!matchesDigest(bytes, subsetDigests[filename])) {
+      throw new Error("Noto 字体子集 SHA-256 不匹配：" + filename)
     }
   }
   const license = tar(archive, ["-xzOf", "-", "package/LICENSE"])
-  await writeFile(join(目标字体目录, "NotoSans-" + locale.toUpperCase() + "-OFL.txt"), license, { flag: "wx" })
+  const licenseName = "NotoSans-" + locale.toUpperCase() + "-OFL.txt"
+  if (!matchesDigest(license, subsetDigests[licenseName])) {
+    throw new Error("Noto 许可 SHA-256 不匹配：" + licenseName)
+  }
+  await writeFile(join(目标字体目录, licenseName), license, { flag: "wx" })
   return css.replaceAll("./files/", "/static/fonts/").replace(
     /font-family: 'Noto Sans (?:SC|TC) Variable';/g, "font-family: '" + family + "';"
   )

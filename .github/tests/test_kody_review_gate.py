@@ -127,7 +127,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     head = "b" * 40
     main = "a" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -142,6 +142,8 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
             "base": {"scripts": {"test": "node --test"}, "dependencies": {"example": "1.0.0"}},
             "manifest": head_manifest or {"scripts": {"test": "node --test"}, "dependencies": {"example": "1.0.1"}},
             "files": [[{"filename": path, "status": "modified"} for path in files]],
+            "associated": [[{"state": "open", "head": head_ref, "base": base, "number": number}
+                            for number in ([184, 185] if share_head else [184])]],
             "commits": [commits],
             "runs": {"workflow_runs": [{"id": 912, "event": "pull_request", "head_sha": self.head,
                                        "head_repository": self.repo, "path": ".github/workflows/pr-check.yml",
@@ -158,6 +160,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
         shell = r"""
 gh() {
   case "$*" in
+    *"/commits/"*"/pulls?"*) cat associated.json ;;
     *"/pulls/184/files?"*) cat files.json ;;
     *"/pulls/184/commits?"*) cat commits.json ;;
     *"/pulls/184 --jq .head.sha") printf '%s\n' "$SHA" ;;
@@ -206,6 +209,11 @@ gh() {
         published = self.reconcile(job_success=False)
         self.assertIn("conclusion=failure", published)
         self.assertIn("等待以最新 main 为基线的合格依赖验证", published)
+
+    def test_shared_commit_cannot_receive_dependency_exemption(self):
+        published = self.reconcile(share_head=True)
+        self.assertIn("conclusion=failure", published)
+        self.assertIn("缺少唯一可核验的主干 PR 归属", published)
 
     def test_identity_scope_and_manifest_are_all_required(self):
         for fixture in (

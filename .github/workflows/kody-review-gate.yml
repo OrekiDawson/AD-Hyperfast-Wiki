@@ -65,6 +65,9 @@ jobs:
             candidates="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/pulls?per_page=100")"
           elif [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == push || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             open="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100")"
+            if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+              open="$(jq '[map(.[] | select(.user.id == 49699333))]' <<< "$open")"
+            fi
             main="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)"
             merged="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$main/pulls?per_page=100")"
             candidates="$(jq -nc --argjson open "$open" --argjson merged "$merged" --arg main "$main" '
@@ -121,6 +124,14 @@ jobs:
             echo "Kody Review Gate: NOT RUN（HEAD $SHA -> $current）" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           }
+          unique_open_pr() {
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls?per_page=100" |
+              jq -e --arg sha "$SHA" --argjson repo "$GITHUB_REPOSITORY_ID" --argjson number "$NUMBER" '
+                [.[][] | select(.state == "open" and .head.sha == $sha and
+                  .base.repo.id == $repo and .base.ref == "main") | .number] | unique == [$number]
+              ' >/dev/null
+          }
+
           result=failure
           title='Kody Review Gate'
           endpoint="repos/$GITHUB_REPOSITORY/pulls/$NUMBER"
@@ -215,10 +226,16 @@ jobs:
             exit 0
           }
 
-          if [[ "$trusted_dependency" == true && "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" != "$main" ]]; then
-            result=failure
-            title='Kody Review Gate'
-            summary='主干已变化，需要按新基线重新验证可信依赖更新。'
+          if [[ "$result" == neutral ]]; then
+            if [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" != "$main" ]]; then
+              result=failure
+              title='Kody Review Gate'
+              summary='主干已变化，需要按新基线重新验证可信依赖更新。'
+            elif ! unique_open_pr; then
+              result=failure
+              title='Kody Review Gate'
+              summary='当前 HEAD 缺少唯一可核验的主干 PR 归属，依赖例外未生效。'
+            fi
           fi
           name='Kody Review Gate'
           # The API has no atomic upsert. Re-read immediately before writing,

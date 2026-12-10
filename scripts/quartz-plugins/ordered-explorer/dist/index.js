@@ -144,7 +144,20 @@ function clientNavigation(model) {
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest(".explorer-content a")) closeMobileExplorer();
     if (target?.closest(".explorer-toggle")) { pending = true; schedule(); }
-  }, { capture: true, passive: true });
+
+    const folderLink = target?.closest(".explorer-content a.folder-button[href]");
+    if (!folderLink || !window.matchMedia("(max-width: 800px)").matches ||
+        event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const url = new URL(folderLink.href);
+    if (url.origin !== location.origin) return;
+    // New Explorer versions also toggle a mobile section when the parent handles its link.
+    // Keep the separate chevron for folding and send the section link through Quartz SPA.
+    event.stopPropagation();
+    if (typeof window.spaNavigate === "function") {
+      event.preventDefault();
+      void window.spaNavigate(url);
+    }
+  }, { capture: true });
   schedule();
 }
 

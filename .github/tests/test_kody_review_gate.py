@@ -160,7 +160,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     main = "a" * 40
     merge = "c" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True, license_skip=True):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -178,6 +178,12 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
             "associated": [[{"state": "open", "head": head_ref, "base": base, "number": number}
                             for number in ([184, 185] if share_head else [184])]],
             "commits": [commits],
+            "official": [{"check_runs": [{
+                "id": 321, "name": "Kody Code Review", "head_sha": self.head,
+                "app": {"id": 413034, "slug": "kody-ai"}, "status": "completed", "conclusion": "skipped",
+                "output": {"title": "Code Review Skipped",
+                           "summary": "User Not Licensed — Assign seat to user" if license_skip else "BYOK Configuration Required"},
+            }]}],
             "rules": [{"type": "required_status_checks", "parameters": {
                 "strict_required_status_checks_policy": strict,
                 "required_status_checks": [{"context": "Kody Review Gate", "integration_id": 15368}],
@@ -222,6 +228,7 @@ gh() {
     *"package.json?ref=$SHA") cat manifest.json ;;
     *"/pr-check.yml/runs"*) cat runs.json ;;
     *"/attempts/1/jobs?"*) cat jobs.json ;;
+    *"check_name=Kody%20Code%20Review"*) cat official.json ;;
     *"/contents/scripts/check_kody_review.sh"*) cat fake-checker.sh ;;
     *"-X POST"*|*"-X PATCH"*) printf '%s\n' "$@" >> published.txt ;;
     *"/commits/$TEST_MERGE/check-runs?"*"length") printf '%s\n' "$PRIOR_EXEMPTION" ;;
@@ -279,6 +286,11 @@ gh() {
         published = self.reconcile(strict=False)
         self.assertNotIn("conclusion=neutral", published)
         self.assertIn("最新主干约束或统一必需检查来源未生效", published)
+
+    def test_other_official_skip_reasons_cannot_receive_dependency_exemption(self):
+        published = self.reconcile(license_skip=False)
+        self.assertNotIn("conclusion=neutral", published)
+        self.assertIn("conclusion=failure", published)
 
     def test_skipped_dependency_validation_cannot_satisfy_gate(self):
         published = self.reconcile(job_success=False)

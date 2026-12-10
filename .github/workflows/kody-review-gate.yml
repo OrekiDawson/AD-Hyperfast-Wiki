@@ -157,6 +157,7 @@ jobs:
           title='Kody Review Gate'
           endpoint="repos/$GITHUB_REPOSITORY/pulls/$NUMBER"
           trusted_dependency=false
+          verify_official_review=false
           if jq -e --argjson repo "$GITHUB_REPOSITORY_ID" '
             .state == "open" and .draft == false and .base.repo.id == $repo and .base.ref == "main" and
             .head.repo.id == $repo and .user.id == 49699333 and
@@ -210,16 +211,31 @@ jobs:
                         any(.steps[]; .name == "Wiki dependency security and license" and .conclusion == "success")) and
                       any(.[]; .name == "Wiki browser acceptance" and .conclusion == "success")
                   ' <<< "$jobs" >/dev/null; then
-                    result=neutral
-                    title='可信依赖更新 · Kody 不适用'
-                    summary="已核验 Dependabot 的身份、签名及仅依赖改动范围。Kody 不适用。构建、测试、浏览器、依赖安全和许可证检查均通过（Actions $run_id，第 $attempt 次）。"
+                    official="$(gh api --paginate --slurp \
+                      "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?check_name=Kody%20Code%20Review&filter=all&per_page=100")"
+                    if jq -e --arg sha "$SHA" '
+                      [.[].check_runs[] | select(.app.id == 413034 and .app.slug == "kody-ai" and
+                        .name == "Kody Code Review" and .head_sha == $sha) |
+                        select(.status != "completed" or .conclusion != "skipped" or
+                          .output.title != "Code Review Skipped" or
+                          .output.summary != "No changed files in this pull request.")] |
+                      max_by(.id) | .status == "completed" and .conclusion == "skipped" and
+                      .output.title == "Code Review Skipped" and
+                      .output.summary == "User Not Licensed — Assign seat to user"
+                    ' <<< "$official" >/dev/null; then
+                      result=neutral
+                      title='可信依赖更新 · Kody 不适用'
+                      summary="已核验 Dependabot 的身份、签名、依赖差异及官方许可证跳过。构建、测试、浏览器、依赖安全和许可证均通过（Actions $run_id，第 $attempt 次）。"
+                    else
+                      verify_official_review=true
+                    fi
                   fi
                 fi
               fi
             fi
           fi
 
-          if [[ "$trusted_dependency" == false ]]; then
+          if [[ "$trusted_dependency" == false || "$verify_official_review" == true ]]; then
             checker="$RUNNER_TEMP/check_kody_review.sh"
             gh api --header 'Accept: application/vnd.github.raw' \
               "repos/$WEB_SOURCE/contents/scripts/check_kody_review.sh?ref=$WEB_SHA" > "$checker"

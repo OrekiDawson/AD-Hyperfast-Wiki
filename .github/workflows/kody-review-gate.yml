@@ -5,37 +5,43 @@ name: 核验 Kody 审查
 'on':
   pull_request_target:
     branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review, closed]
   check_run:
     types: [created, completed, rerequested]
+  workflow_run:
+    workflows: [KB PR check, 接收 Wiki 审查变更]
+    types: [in_progress, completed]
   issue_comment:
     types: [created, edited, deleted]
-  pull_request_review:
-    types: [submitted, edited, dismissed]
-  pull_request_review_comment:
-    types: [created, edited, deleted]
+  push:
+    branches: [main]
   schedule:
     - cron: '17-57/10 * * * *'
   workflow_dispatch:
 
 permissions:
-  checks: write
   contents: read
-  issues: read
-  pull-requests: read
 
 jobs:
   candidates:
     name: 定位需要重算的 PR
     if: >-
+      github.repository_id == '1458464737' && github.ref == 'refs/heads/main' && (
       github.event_name == 'pull_request_target' ||
       github.event_name == 'schedule' ||
+      github.event_name == 'push' ||
       github.event_name == 'workflow_dispatch' ||
-      github.event_name == 'pull_request_review' ||
-      github.event_name == 'pull_request_review_comment' ||
+      (github.event_name == 'workflow_run' && (
+       (github.event.workflow_run.event == 'pull_request' &&
+        github.event.workflow_run.path == '.github/workflows/pr-check.yml' &&
+        github.event.workflow_run.head_repository.id == 1458464737) ||
+       (github.event.workflow_run.path == '.github/workflows/wiki-review-event.yml' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        (github.event.workflow_run.event == 'pull_request_review' ||
+         github.event.workflow_run.event == 'pull_request_review_comment')))) ||
       (github.event_name == 'issue_comment' && github.event.issue.pull_request &&
        (github.event.comment.author_association == 'OWNER' || github.event.comment.user.login == 'kody-ai[bot]')) ||
-      (github.event.check_run.app.id == 413034 && github.event.check_run.name == 'Kody Code Review')
+      (github.event.check_run.app.id == 413034 && github.event.check_run.name == 'Kody Code Review'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -48,8 +54,10 @@ jobs:
         id: select
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
-          HEAD_SHA: ${{ github.event.check_run.head_sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || github.event.workflow_run.pull_requests[0].number }}
+          HEAD_SHA: ${{ github.event.check_run.head_sha || github.event.workflow_run.head_sha }}
+          PRIOR_SHA: ${{ github.event.before || (github.event.action == 'closed' && github.event.pull_request.head.sha) || '' }}
+          DEPENDENCY_RECHECK_ONLY: ${{ github.event_name == 'workflow_run' && github.event.action == 'in_progress' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -57,24 +65,46 @@ jobs:
             candidates="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" | jq '[[.]]')"
           elif [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]; then
             candidates="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/pulls?per_page=100")"
-          elif [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+          elif [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == push || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             open="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100")"
+            if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+              open="$(jq '[map(.[] | select(.user.id == 49699333))]' <<< "$open")"
+            fi
             main="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)"
             merged="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$main/pulls?per_page=100")"
-            candidates="$(jq -nc --argjson open "$open" --argjson merged "$merged" --arg main "$main" '
-              $open + [[$merged[][] | select(.merge_commit_sha == $main and .merged_at != null)]]
+            candidates="$(printf '%s\n' "$open" "$merged" | jq -sc --arg main "$main" '
+              .[0] + [[.[1][][] | select(.merge_commit_sha == $main and .merged_at != null)]]
             ')"
           else
             candidates='[]'
           fi
-          rows="$(jq -c --arg sha "$HEAD_SHA" '
-            [.[][] | select(.base.ref == "main" and (.state == "open" or .merged_at != null) and
+          if [[ "$GITHUB_EVENT_NAME" == pull_request_target && "$PRIOR_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            if previous="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$PRIOR_SHA/pulls?per_page=100")"; then
+              candidates="$(printf '%s\n' "$candidates" "$previous" | jq -sc --arg sha "$PRIOR_SHA" '
+                .[0] + [[.[1][][] | select(.state == "open" and .head.sha == $sha)]]
+              ')"
+            else
+              echo '::warning::上一个 HEAD 的关联查询失败，定时任务会重新核验。'
+            fi
+          fi
+          if [[ "${DEPENDENCY_RECHECK_ONLY:-false}" == true ]]; then
+            candidates="$(jq '[map(.[] | select(.user.id == 49699333))]' <<< "$candidates")"
+          fi
+          rows="$(jq -c --arg sha "$HEAD_SHA" --argjson repository "$GITHUB_REPOSITORY_ID" '
+            [.[][] | select(.base.repo.id == $repository and .base.ref == "main" and
+              (.state == "open" or (.merged_at != null and .user.id != 49699333)) and
               ($sha == "" or .head.sha == $sha)) | {number, sha: .head.sha}] | unique
           ' <<< "$candidates")"
           echo "rows=$rows" >> "$GITHUB_OUTPUT"
 
   reconcile:
-    name: 核验官方 Kody 回执并写入 PR HEAD
+    name: 核验适用的质量门禁并写入 PR HEAD
+    permissions:
+      actions: read
+      checks: write
+      contents: read
+      issues: read
+      pull-requests: read
     needs: candidates
     if: needs.candidates.result == 'success' && needs.candidates.outputs.rows != '[]'
     strategy:
@@ -98,14 +128,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          checker="$RUNNER_TEMP/check_kody_review.sh"
-          gh api --header 'Accept: application/vnd.github.raw' \
-            "repos/$WEB_SOURCE/contents/scripts/check_kody_review.sh?ref=$WEB_SHA" > "$checker"
-          printf '%s  %s\n' "$WEB_SCRIPT_SHA256" "$checker" | sha256sum --check --status
-          [[ "$(wc -c < "$checker")" -eq 4906 ]]
-          chmod 0700 "$checker"
-
-          current="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" --jq '.head.sha')"
+          pr="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER")"
+          current="$(jq -er .head.sha <<< "$pr")"
           [[ "$current" =~ ^[0-9a-f]{40}$ ]] || {
             echo "::error::无法读取有效 PR HEAD：$current"
             exit 1
@@ -115,9 +139,95 @@ jobs:
             echo "Kody Review Gate: NOT RUN（HEAD $SHA -> $current）" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           }
+          open_prs_for_head() {
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls?per_page=100" |
+              jq -ce --arg sha "$SHA" --argjson repo "$GITHUB_REPOSITORY_ID" '
+                [.[][] | select(.state == "open" and .head.sha == $sha and
+                  .base.repo.id == $repo and .base.ref == "main") | .number] | unique
+              '
+          }
+
+          # The accepted dependency receipt is evidence for the original merge.
+          # Re-evaluate live PRs that still use this commit through candidates, not the merged PR itself.
+          if jq -e '.merged_at != null and .user.id == 49699333' <<< "$pr" >/dev/null; then
+            exit 0
+          fi
+
           result=failure
-          if summary="$(bash "$checker" "$SHA" "$NUMBER")"; then
-            result=success
+          title='Kody Review Gate'
+          endpoint="repos/$GITHUB_REPOSITORY/pulls/$NUMBER"
+          trusted_dependency=false
+          if jq -e --argjson repo "$GITHUB_REPOSITORY_ID" '
+            .state == "open" and .draft == false and .base.repo.id == $repo and .base.ref == "main" and
+            .head.repo.id == $repo and .user.id == 49699333 and
+            .user.login == "dependabot[bot]" and .user.type == "Bot"
+          ' <<< "$pr" >/dev/null; then
+            files="$(gh api --paginate --slurp "$endpoint/files?per_page=100")"
+            commits="$(gh api --paginate --slurp "$endpoint/commits?per_page=100")"
+            if jq -e --argjson count "$(jq -er .changed_files <<< "$pr")" '
+              [.[][]] | length == $count and length > 0 and
+              all(.[]; .status == "modified" and (.filename == "package.json" or .filename == "package-lock.json")) and
+              any(.[]; .filename == "package-lock.json")
+            ' <<< "$files" >/dev/null &&
+              jq -e --arg sha "$SHA" --argjson count "$(jq -er .commits <<< "$pr")" '
+                [.[][]] | length == $count and length > 0 and any(.[]; .sha == $sha) and
+                all(.[]; .author.id == 49699333 and .author.login == "dependabot[bot]" and .author.type == "Bot" and
+                  .commit.verification.verified == true and .commit.verification.reason == "valid")
+              ' <<< "$commits" >/dev/null; then
+              trusted_dependency=true
+            fi
+          fi
+
+          if [[ "$trusted_dependency" == true ]]; then
+            main="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)"
+            [[ "$main" =~ ^[0-9a-f]{40}$ ]]
+            common="$(gh api "repos/$GITHUB_REPOSITORY/compare/$main...$SHA?per_page=1" --jq .merge_base_commit.sha)"
+            summary='可信 Dependabot 更新。Kody 不适用，等待以最新 main 为基线的合格依赖验证。'
+            if [[ "$common" == "$main" ]]; then
+              base_manifest="$(gh api -H 'Accept: application/vnd.github.raw' "repos/$GITHUB_REPOSITORY/contents/package.json?ref=$main")"
+              head_manifest="$(gh api -H 'Accept: application/vnd.github.raw' "repos/$GITHUB_REPOSITORY/contents/package.json?ref=$SHA")"
+              manifest_policy='del(.dependencies, .devDependencies, .optionalDependencies, .peerDependencies)'
+              if [[ "$(jq -cS "$manifest_policy" <<< "$base_manifest")" != "$(jq -cS "$manifest_policy" <<< "$head_manifest")" ]]; then
+                trusted_dependency=false
+              else
+                runs="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/pr-check.yml/runs" \
+                  -f event=pull_request -f "head_sha=$SHA" -F per_page=50)"
+                run="$(jq -cr --arg sha "$SHA" --arg base "$main" --argjson number "$NUMBER" \
+                  --argjson repo "$GITHUB_REPOSITORY_ID" '
+                    [.workflow_runs[] | select(.path == ".github/workflows/pr-check.yml" and
+                      .event == "pull_request" and .head_sha == $sha and .head_repository.id == $repo and
+                      any(.pull_requests[]; .number == $number and .base.repo.id == $repo and
+                        .base.ref == "main" and .base.sha == $base and .head.sha == $sha))] | max_by(.id)
+                  ' <<< "$runs")"
+                if jq -e '.status == "completed" and .conclusion == "success"' <<< "$run" >/dev/null; then
+                  run_id="$(jq -er .id <<< "$run")"
+                  attempt="$(jq -er .run_attempt <<< "$run")"
+                  jobs="$(gh api --paginate --slurp \
+                    "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/attempts/$attempt/jobs?per_page=100")"
+                  if jq -e '
+                    [.[].jobs[]] |
+                      any(.[]; .name == "Wiki PR CI" and .conclusion == "success" and
+                        any(.steps[]; .name == "Wiki dependency security and license" and .conclusion == "success")) and
+                      any(.[]; .name == "Wiki browser acceptance" and .conclusion == "success")
+                  ' <<< "$jobs" >/dev/null; then
+                    result=neutral
+                    title='可信依赖更新 · Kody 不适用'
+                    summary="已核验 Dependabot 的身份、签名及仅依赖改动范围。Kody 不适用。构建、测试、浏览器、依赖安全和许可证检查均通过（Actions $run_id，第 $attempt 次）。"
+                  fi
+                fi
+              fi
+            fi
+          fi
+
+          if [[ "$trusted_dependency" == false ]]; then
+            checker="$RUNNER_TEMP/check_kody_review.sh"
+            gh api --header 'Accept: application/vnd.github.raw' \
+              "repos/$WEB_SOURCE/contents/scripts/check_kody_review.sh?ref=$WEB_SHA" > "$checker"
+            printf '%s  %s\n' "$WEB_SCRIPT_SHA256" "$checker" | sha256sum --check --status
+            [[ "$(wc -c < "$checker")" -eq 4906 ]]
+            if summary="$(bash "$checker" "$SHA" "$NUMBER")"; then
+              result=success
+            fi
           fi
           if [[ -z "$summary" ]]; then
             if [[ "$result" == success ]]; then
@@ -137,20 +247,85 @@ jobs:
             exit 0
           }
 
+          if [[ "$result" == neutral && "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" != "$main" ]]; then
+            result=failure
+            title='Kody Review Gate'
+            summary='主干已变化，需要按新基线重新验证可信依赖更新。'
+          fi
+          if [[ "$result" != failure && "$(jq -er .state <<< "$pr")" == open ]]; then
+            if ! related="$(open_prs_for_head)"; then
+              echo '::error::无法读取当前 HEAD 的 PR 归属，请重试核验。'
+              exit 1
+            fi
+            if [[ "$related" != "[$NUMBER]" ]]; then
+              result=failure
+              title='Kody Review Gate'
+              summary='当前 HEAD 缺少唯一可核验的主干 PR 归属，请保留独立的受审提交后重试。'
+            fi
+          fi
+          read_merge_ref() {
+            local ref="$1" attempt sha
+            for attempt in 1 2 3; do
+              if sha="$(gh api "$ref" --jq .object.sha 2>"$RUNNER_TEMP/wiki-merge-ref-error")"; then
+                printf '%s\n' "$sha"
+                return 0
+              fi
+              if ! grep -Eq 'HTTP (429|5[0-9]{2})|timed out|connection reset' "$RUNNER_TEMP/wiki-merge-ref-error"; then
+                return 1
+              fi
+              if [[ "$attempt" != 3 ]]; then sleep "$attempt"; fi
+            done
+            return 1
+          }
+
+          status_sha="$SHA"
+          if [[ "$trusted_dependency" == true && "$(jq -er .state <<< "$pr")" == open ]]; then
+            # Bind the exception to the test merge used by GitHub for this PR and base.
+            merge_ref="repos/$GITHUB_REPOSITORY/git/ref/pull/$NUMBER/merge"
+            if ! merge_sha="$(read_merge_ref "$merge_ref")"; then
+              if grep -q 'HTTP 404' "$RUNNER_TEMP/wiki-merge-ref-error"; then
+                result=failure
+                title='Kody Review Gate'
+                summary='GitHub 尚未提供测试合并提交，当前依赖更新不可合并。'
+              else
+                cat "$RUNNER_TEMP/wiki-merge-ref-error" >&2
+                exit 1
+              fi
+            fi
+          fi
+          if [[ -n "${merge_sha:-}" ]]; then
+            [[ "$merge_sha" =~ ^[0-9a-f]{40}$ && "$merge_sha" != "$SHA" ]]
+            merge="$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$merge_sha")"
+            if ! jq -e --arg base "$main" --arg head "$SHA" '
+              [.parents[].sha] == [$base, $head]
+            ' <<< "$merge" >/dev/null; then
+              echo '::warning::测试合并提交已变化，等待重新核验。'
+              exit 0
+            fi
+            [[ "$(gh api "$endpoint" --jq .head.sha)" == "$SHA" ]]
+            [[ "$(read_merge_ref "$merge_ref")" == "$merge_sha" ]]
+            if [[ "$result" == neutral ]]; then
+              status_sha="$merge_sha"
+            else
+              prior_gate="$(gh api "repos/$GITHUB_REPOSITORY/commits/$merge_sha/check-runs?check_name=Kody%20Review%20Gate&per_page=100"                 --jq '[.check_runs[] | select(.app.id == 15368)] | length')"
+              if [[ "$prior_gate" =~ ^[1-9][0-9]*$ ]]; then status_sha="$merge_sha"; fi
+            fi
+            summary="$summary PR #$NUMBER，受验 HEAD $SHA。"
+          fi
           name='Kody Review Gate'
           # The API has no atomic upsert. Re-read immediately before writing,
           # then converge every existing run so stale success/failure snapshots
           # cannot remain attached to the same required HEAD.
-          existing="$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?check_name=Kody%20Review%20Gate&per_page=100" \
+          existing="$(gh api "repos/$GITHUB_REPOSITORY/commits/$status_sha/check-runs?check_name=Kody%20Review%20Gate&per_page=100" \
             --jq '[.check_runs[] | select(.app.slug == "github-actions" and .name == "Kody Review Gate")] | .[].id')"
           if [[ -n "$existing" ]]; then
             while read -r check_id; do
               [[ -n "$check_id" ]] || continue
               gh api -X PATCH "repos/$GITHUB_REPOSITORY/check-runs/$check_id" \
-                -f status=completed -f "conclusion=$result" -f "output[title]=$name" -f "output[summary]=$summary" >/dev/null
+                -f status=completed -f "conclusion=$result" -f "output[title]=$title" -f "output[summary]=$summary" >/dev/null
             done <<< "$existing"
           else
             gh api -X POST "repos/$GITHUB_REPOSITORY/check-runs" \
-              -f "name=$name" -f "head_sha=$SHA" -f status=completed -f "conclusion=$result" \
-              -f "output[title]=$name" -f "output[summary]=$summary" >/dev/null
+              -f "name=$name" -f "head_sha=$status_sha" -f status=completed -f "conclusion=$result" \
+              -f "output[title]=$title" -f "output[summary]=$summary" >/dev/null
           fi

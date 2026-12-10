@@ -31,6 +31,12 @@ fi
 rm -rf "$TARGET/content"
 cp -r content "$TARGET/content"
 cp quartz.config.yaml "$TARGET/quartz.config.yaml"
+# 构建和发布使用真正受 Dependabot 和 PR 审查管理的根目录依赖。
+cp package.json package-lock.json "$TARGET/"
+# 固定的 Quartz 源码面向 js-yaml 4 的默认导入，仓内锁定的 5.x 保留具名 API。
+FRONTMATTER="$TARGET/quartz/plugins/builtins/frontmatter.ts"
+grep -qx 'import yaml from "js-yaml"' "$FRONTMATTER"
+sed -i 's/^import yaml from "js-yaml"$/import * as yaml from "js-yaml"/' "$FRONTMATTER"
 if [ -d static ]; then
   mkdir -p "$TARGET/quartz/static"
   cp -r static/. "$TARGET/quartz/static/"

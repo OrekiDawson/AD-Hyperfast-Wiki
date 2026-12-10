@@ -2,7 +2,13 @@
 """Static contract for the shared Kody Gate caller."""
 from __future__ import annotations
 
+import hashlib
+import json
+import os
 import re
+import subprocess
+import tempfile
+import textwrap
 import unittest
 from pathlib import Path
 
@@ -97,16 +103,222 @@ class KodyReviewGateContractTests(unittest.TestCase):
         self.assertIn('| .[].id', TEXT)
         self.assertIn('while read -r check_id', TEXT)
         self.assertIn("未取得官方 Kody 完整回执，或仍有未解决线程。", TEXT)
-        self.assertNotIn("max_by(.id)", TEXT)
+        self.assertNotIn("max_by(.id)", TEXT.split("name='Kody Review Gate'", 1)[1])
+
+    def test_previous_head_refresh_keeps_current_pr_on_api_failure(self):
+        main = "a" * 40
+        prior = "b" * 40
+        current = {"number": 184, "state": "open", "head": {"sha": main},
+                   "base": {"ref": "main", "repo": {"id": 1458464737}}}
+        other = {**current, "number": 185, "head": {"sha": prior}, "body": "large" * 45000}
+        selector = textwrap.dedent(TEXT.split("        run: |\n", 1)[1].split("\n  reconcile:", 1)[0])
+        commands = r"""
+gh() {
+  if [[ "$*" == *"/pulls/184" ]]; then cat current.json; return; fi
+  [[ "$*" == *"/commits/$PRIOR_SHA/pulls?per_page=100"* ]] || return 2
+  touch prior-query-seen
+  if [[ "$LOOKUP_OK" == 1 ]]; then cat previous.json; else return 1; fi
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "current.json").write_text(json.dumps(current), encoding="utf-8")
+            (root / "previous.json").write_text(json.dumps([[other]]), encoding="utf-8")
+            (root / "select.sh").write_bytes((commands + selector).encode("utf-8"))
+            for lookup_ok in ("0", "1"):
+                with self.subTest(lookup_ok=lookup_ok):
+                    subprocess.run(["bash", "select.sh"], cwd=root, check=True, timeout=55, env={
+                        **os.environ, "GITHUB_EVENT_NAME": "pull_request_target", "GITHUB_OUTPUT": "output.txt",
+                        "GITHUB_REPOSITORY": "OrekiDawson/AD-Oreki-Wiki", "GITHUB_REPOSITORY_ID": "1458464737",
+                        "PR_NUMBER": "184", "HEAD_SHA": "", "PRIOR_SHA": prior, "LOOKUP_OK": lookup_ok,
+                    }, capture_output=True)
+                    (root / "prior-query-seen").unlink()
+                    rows = json.loads((root / "output.txt").read_text(encoding="utf-8").splitlines()[-1][5:])
+                    expected = [184, 185] if lookup_ok == "1" else [184]
+                    self.assertEqual([row["number"] for row in rows], expected)
 
     def test_trusted_events_are_bounded(self):
         for event in ("pull_request_target", "check_run", "issue_comment",
-                      "pull_request_review", "pull_request_review_comment",
-                      "schedule", "workflow_dispatch"):
+                      "workflow_run", "push", "schedule", "workflow_dispatch"):
             self.assertIn(f"{event}:", TEXT)
+        self.assertIn("github.ref == 'refs/heads/main'", TEXT)
+        signal = (WORKFLOW.parent / "wiki-review-event.yml").read_text(encoding="utf-8")
+        self.assertIn("permissions: {}", signal)
+        for event in ("pull_request_review", "pull_request_review_comment"):
+            self.assertNotIn(f"{event}:", TEXT)
+            self.assertIn(f"{event}:", signal)
+        self.assertNotIn("actions/checkout", signal)
         self.assertIn("author_association == 'OWNER'", TEXT)
         self.assertIn("github.event.comment.user.login == 'kody-ai[bot]'", TEXT)
 
+
+
+class WikiQualityGateRoutingTests(unittest.TestCase):
+    repo = {"id": 1458464737}
+    bot = {"id": 49699333, "login": "dependabot[bot]", "type": "Bot"}
+    head = "b" * 40
+    main = "a" * 40
+    merge = "c" * 40
+
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False):
+        pr_number = 184
+        base = {"ref": "main", "repo": self.repo, "sha": self.main}
+        head_ref = {"repo": self.repo, "sha": self.head}
+        files = files if files is not None else ["package-lock.json", "package.json"]
+        commits = commits if commits is not None else [
+            {"sha": self.head, "author": self.bot, "commit": {"verification": {"verified": True, "reason": "valid"}}},
+        ]
+        fixtures = {
+            "pr": {"number": pr_number, "state": "closed" if merged_bot else "open", "draft": False,
+                   "head": head_ref, "base": base, "user": self.bot if user is None else user,
+                   "changed_files": len(files), "commits": len(commits), "merged_at": "now" if merged_bot else None},
+            "base": {"scripts": {"test": "node --test"}, "dependencies": {"example": "1.0.0"}},
+            "manifest": head_manifest or {"scripts": {"test": "node --test"}, "dependencies": {"example": "1.0.1"}},
+            "files": [[{"filename": path, "status": "modified"} for path in files]],
+            "associated": [[{"state": "open", "head": head_ref, "base": base, "number": number}
+                            for number in ([184, 185] if share_head else [184])]],
+            "commits": [commits],
+            "runs": {"workflow_runs": [{"id": 912, "event": "pull_request", "head_sha": self.head,
+                                       "head_repository": self.repo, "path": ".github/workflows/pr-check.yml",
+                                       "pull_requests": [{"number": pr_number, "head": head_ref, "base": base}],
+                                       "run_attempt": 1, "status": "completed", "conclusion": "success"}]},
+            "jobs": [{"jobs": [
+                {"name": "Wiki PR CI", "conclusion": "success", "steps": [{
+                    "name": "Wiki dependency security and license", "conclusion": "success" if job_success else "skipped",
+                }]},
+                {"name": "Wiki browser acceptance", "conclusion": "success"},
+            ]}],
+        }
+        # Synthetic stdout records attempted publication without calling GitHub.
+        shell = r"""
+gh() {
+  case "$*" in
+    *"/commits/"*"/pulls?"*)
+      [[ "$LOOKUP_FAILED" == 0 ]] || return 1
+      cat associated.json
+      ;;
+    *"/pulls/184/files?"*) cat files.json ;;
+    *"/pulls/184/commits?"*) cat commits.json ;;
+    *"/pulls/184 --jq .head.sha") printf '%s\n' "$SHA" ;;
+    *"/pulls/184") cat pr.json ;;
+    *"/branches/main"*) printf '%s\n' "$TEST_MAIN" ;;
+    *"/git/ref/pull/184/merge"*)
+      if [[ "$MISSING_MERGE" == 1 ]]; then echo "gh: Not Found (HTTP 404)" >&2; return 1; fi
+      if [[ "$RETRY_MERGE" == 1 && ! -e retried ]]; then
+        touch retried
+        echo "gh: Service unavailable (HTTP 503)" >&2
+        return 1
+      fi
+      printf '%s\n' "$TEST_MERGE"
+      ;;
+    *"/git/commits/$TEST_MERGE") jq -nc --arg base "$TEST_MAIN" --arg head "$SHA" '{parents:[{sha:$base},{sha:$head}]}' ;;
+    *"/compare/"*) printf '%s\n' "$TEST_MAIN" ;;
+    *"package.json?ref=$TEST_MAIN") cat base.json ;;
+    *"package.json?ref=$SHA") cat manifest.json ;;
+    *"/pr-check.yml/runs"*) cat runs.json ;;
+    *"/attempts/1/jobs?"*) cat jobs.json ;;
+    *"/contents/scripts/check_kody_review.sh"*) cat fake-checker.sh ;;
+    *"-X POST"*|*"-X PATCH"*) printf '%s\n' "$@" >> published.txt ;;
+    *"/commits/$TEST_MERGE/check-runs?"*"length") printf '%s\n' "$PRIOR_EXEMPTION" ;;
+    *"/commits/$TEST_MERGE/check-runs?"*)
+      if [[ "$PRIOR_EXEMPTION" == 1 ]]; then printf '75\n'; fi ;;
+    *"/check-runs?"*) ;;
+    *) printf 'Unexpected API call: %s\n' "$*" >&2; return 1 ;;
+  esac
+}
+"""
+        checker = b'echo "official review passed"; exit 0\n' if official_review else b'echo "official review missing"; exit 1\n'
+        checker += b"#" + b"x" * (4905 - len(checker))
+        self.assertEqual(len(checker), 4906)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name, payload in fixtures.items():
+                (root / f"{name}.json").write_text(json.dumps(payload), encoding="utf-8")
+            (root / "fake-checker.sh").write_bytes(checker)
+            step = textwrap.dedent(TEXT.split("      - name: 更新独立审查检查", 1)[1].split("        run: |\n", 1)[1])
+            (root / "runner.sh").write_bytes((shell + step).encode("utf-8"))
+            process = subprocess.run(["bash", "runner.sh"], cwd=root, check=False, capture_output=True,
+                                     encoding="utf-8", timeout=55, env={
+                **os.environ, "RUNNER_TEMP": ".", "GITHUB_STEP_SUMMARY": "summary.txt",
+                "GITHUB_REPOSITORY": "OrekiDawson/AD-Oreki-Wiki", "GITHUB_REPOSITORY_ID": "1458464737",
+                "NUMBER": str(pr_number), "SHA": self.head, "TEST_MAIN": self.main, "TEST_MERGE": self.merge,
+                "WEB_SOURCE": "fixture/wiki", "WEB_SHA": self.main,
+                "WEB_SCRIPT_SHA256": hashlib.sha256(checker).hexdigest(),
+                "LOOKUP_FAILED": "1" if lookup_failed else "0",
+                "PRIOR_EXEMPTION": "1" if prior_exemption else "0",
+                "MISSING_MERGE": "1" if missing_merge else "0",
+                "RETRY_MERGE": "1" if retry_merge else "0",
+            })
+            if lookup_failed:
+                self.assertEqual(process.returncode, 1)
+                self.assertFalse((root / "published.txt").exists())
+                return process.stdout
+            self.assertEqual(process.returncode, 0, process.stderr)
+            if merged_bot:
+                self.assertFalse((root / "published.txt").exists())
+                return
+            return (root / "published.txt").read_text(encoding="utf-8")
+
+    def test_merged_dependency_does_not_replace_original_receipt(self):
+        self.reconcile(merged_bot=True)
+
+    def test_trusted_pass_keeps_kody_inapplicable(self):
+        published = self.reconcile()
+        self.assertIn("name=Kody Review Gate", published)
+        self.assertIn("conclusion=neutral", published)
+        self.assertIn("Kody 不适用", published)
+        self.assertIn(f"head_sha={self.merge}", published)
+        self.assertNotIn(f"head_sha={self.head}", published)
+
+    def test_skipped_dependency_validation_cannot_satisfy_gate(self):
+        published = self.reconcile(job_success=False)
+        self.assertIn("conclusion=failure", published)
+        self.assertIn("等待以最新 main 为基线的合格依赖验证", published)
+
+    def test_transient_merge_lookup_retries_before_writing_neutral(self):
+        published = self.reconcile(retry_merge=True)
+        self.assertIn("conclusion=neutral", published)
+        self.assertIn(f"head_sha={self.merge}", published)
+
+    def test_missing_merge_ref_writes_failure_on_head(self):
+        published = self.reconcile(missing_merge=True)
+        self.assertIn(f"head_sha={self.head}", published)
+        self.assertIn("conclusion=failure", published)
+        self.assertIn("尚未提供测试合并提交", published)
+
+    def test_failed_rerun_replaces_test_merge_exemption(self):
+        published = self.reconcile(job_success=False, prior_exemption=True)
+        self.assertIn("/check-runs/75", published)
+        self.assertIn("conclusion=failure", published)
+        self.assertNotIn(f"head_sha={self.head}", published)
+
+    def test_shared_commit_cannot_receive_dependency_exemption(self):
+        published = self.reconcile(share_head=True)
+        self.assertIn("conclusion=failure", published)
+        self.assertIn("缺少唯一可核验的主干 PR 归属", published)
+
+    def test_lookup_failure_reports_retry_without_overwriting_status(self):
+        self.assertIn("无法读取当前 HEAD 的 PR 归属，请重试核验", self.reconcile(lookup_failed=True))
+
+    def test_shared_commit_also_cannot_reuse_an_official_result(self):
+        human = {"id": 17, "login": "contributor", "type": "User"}
+        valid = self.reconcile(user=human, official_review=True)
+        blocked = self.reconcile(user=human, official_review=True, share_head=True)
+        self.assertIn("conclusion=success", valid)
+        self.assertIn("conclusion=failure", blocked)
+        self.assertIn("缺少唯一可核验的主干 PR 归属", blocked)
+
+    def test_identity_scope_and_manifest_are_all_required(self):
+        for fixture in (
+            {"user": {**self.bot, "id": 17}},
+            {"files": ["package-lock.json", ".github/workflows/pr-check.yml"]},
+            {"commits": [{"sha": self.head, "author": self.bot, "commit": {"verification": {"verified": False}}}]},
+            {"head_manifest": {"scripts": {"test": "another-command"}, "dependencies": {"example": "1.0.1"}}},
+        ):
+            with self.subTest(fixture=fixture):
+                published = self.reconcile(**fixture)
+                self.assertIn("conclusion=failure", published)
+                self.assertIn("official review missing", published)
 
 if __name__ == "__main__":
     unittest.main()

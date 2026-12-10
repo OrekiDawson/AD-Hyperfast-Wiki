@@ -1,15 +1,11 @@
 {
-  "NotoSansCJKsc-Regular.otf": [
-    "https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
-    "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+  "noto-sans-sc-5.3.2.tgz": [
+    "https://registry.npmjs.org/@fontsource-variable/noto-sans-sc/-/noto-sans-sc-5.3.2.tgz",
+    "e678bc56cf30395c0977ff45269f59d8d1552cdedce7606c5af1362bd38af8d1"
   ],
-  "NotoSansCJKtc-Regular.otf": [
-    "https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/OTF/TraditionalChinese/NotoSansCJKtc-Regular.otf",
-    "dce08bd4fd91aa8aa76ed8fea4b694c2dfb8550f67871e326843212ddbeb88b4"
-  ],
-  "NotoSansCJK-OFL.txt": [
-    "https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/LICENSE",
-    "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+  "noto-sans-tc-5.3.2.tgz": [
+    "https://registry.npmjs.org/@fontsource-variable/noto-sans-tc/-/noto-sans-tc-5.3.2.tgz",
+    "bf66ba3d06ea75fb2d06cc5135796a4fdebd8f9923ce1347e6e56deb21e40765"
   ],
   "JetBrainsMono.woff2": [
     "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9/fonts/webfonts/JetBrainsMono-Regular.woff2",

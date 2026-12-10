@@ -180,6 +180,7 @@ jobs:
         env:
           KB_URL: http://127.0.0.1:8081
           KB_OUT: ${{ runner.temp }}/wiki-evidence/playwright-mobile.json
+          KB_REQUIRE_RENDERED_FALLBACK: '1'
           KB_FONT_OUT: ${{ runner.temp }}/wiki-evidence/playwright-fonts.json
         run: |
           set -euo pipefail

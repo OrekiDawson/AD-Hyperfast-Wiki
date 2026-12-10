@@ -43,7 +43,7 @@ tags:
 
 本站的原创站点标识位于仓库 `static/icon.svg` 与 `static/icon.png`，由本项目制作，不是原版游戏的官方 Logo。第三方图标及其他视觉资源仍遵循各自的许可与署名要求。本站界面使用小米科技有限责任公司的 MiSans 字体，优先读取访问者设备上的 MiSans、MiSans TC 和 MiSans L3。字体版权归小米所有。本站不托管这些字体文件。完整协议见[小米官方许可协议 PDF](https://hyperos.mi.com/font-download/MiSans%E5%AD%97%E4%BD%93%E7%9F%A5%E8%AF%86%E4%BA%A7%E6%9D%83%E8%AE%B8%E5%8F%AF%E5%8D%8F%E8%AE%AE.pdf)（核对版本 SHA-256 为 `4a93a27cd2bd81b3b5ecfd0a853144a876fa26938a93a68443c67d74172fcb86`）。
 
-Noto Sans CJK 由 Noto CJK 项目提供，JetBrains Mono 由 JetBrains 提供，均适用 SIL Open Font License 1.1。公开构建在 `/static/fonts/` 保存两者的完整许可文本。公式使用 KaTeX 的专用字体。
+Noto Sans CJK 由 Noto CJK 项目提供，JetBrains Mono 由 JetBrains 提供，均适用 SIL Open Font License 1.1。公开构建在 `/static/fonts/` 保存简体、繁体两套 Noto Sans 的完整许可与 JetBrains Mono 许可文本。公式使用 KaTeX 的专用字体。
 
 ## 网站软件与代码
 

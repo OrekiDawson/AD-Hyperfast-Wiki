@@ -6,11 +6,20 @@ const root = process.cwd()
 const errors = []
 const lock = JSON.parse(fs.readFileSync(new URL("./fonts.lock.json", import.meta.url), "utf8"))
 const bundledFamilies = new Set(["MiSans Variable", "MiSans TC Variable", "Oreki Noto CJK", "Oreki Noto CJK TC", "Oreki JetBrains Mono"])
+const notoFile = /^noto-sans-(?:sc|tc)-[a-z0-9-]+-wght-normal\.woff2$/
+const referencedNoto = new Set()
 const misansFile = /misans.*\.(?:ttf|otf|woff2?|zip)$/i
 const verifyCssFontUrls = (text, file) => {
   for (const [, face] of text.matchAll(/@font-face\s*\{([^}]*)\}/gi)) {
     for (const [, value] of face.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) {
-      if (/^\/static\/fonts\/[\w.-]+$/.test(value) && Object.hasOwn(lock, path.basename(value))) continue
+      if (/^\/static\/fonts\/[\w.-]+$/.test(value)) {
+        const filename = path.basename(value)
+        if (filename === "JetBrainsMono.woff2") continue
+        if (notoFile.test(filename)) {
+          referencedNoto.add(filename)
+          continue
+        }
+      }
       if (/^(?:\.\/)?fonts\/KaTeX_[\w-]+\.(?:woff2?|ttf)$/.test(value)) continue
       errors.push("非许可字体资源：" + file + "：" + value)
     }
@@ -104,10 +113,26 @@ if (process.argv[2] === "--built") {
     if (/font-family\s*:[^;]*(?:Source Sans|Schibsted|IBM Plex|Google Sans|Roboto|Inter|Open Sans|Lato|Poppins|Nunito)/i.test(text))
       errors.push(`构建产物仍包含普通网页字体声明：${path.relative(publicDir, file)}`)
   }
+  const fontDir = path.join(publicDir, "static", "fonts")
   for (const [name, [, digest]] of Object.entries(lock)) {
-    const file = path.join(publicDir, "static", "fonts", name)
+    if (name.endsWith(".tgz")) continue
+    const file = path.join(fontDir, name)
     if (!fs.existsSync(file) || createHash("sha256").update(fs.readFileSync(file)).digest("hex") !== digest) {
       errors.push("公开构建缺少固定版本的字体或许可：" + name)
+    }
+  }
+  for (const locale of ["sc", "tc"]) {
+    if (![...referencedNoto].some((name) => name.startsWith("noto-sans-" + locale + "-"))) {
+      errors.push("公开构建缺少地区字体声明：" + locale)
+    }
+    if (!fs.existsSync(path.join(fontDir, "NotoSans-" + locale.toUpperCase() + "-OFL.txt"))) {
+      errors.push("公开构建缺少地区字体许可：" + locale)
+    }
+  }
+  for (const name of referencedNoto) {
+    const file = path.join(fontDir, name)
+    if (!fs.existsSync(file) || fs.readFileSync(file).subarray(0, 4).toString("ascii") !== "wOF2") {
+      errors.push("公开构建缺少声明的 WOFF2 字体：" + name)
     }
   }
 }

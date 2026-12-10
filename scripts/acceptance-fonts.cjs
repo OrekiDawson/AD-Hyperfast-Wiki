@@ -106,8 +106,8 @@ async function inspect(page) {
 
 async function verifyOpenFonts(context, page) {
   const probes = [
-    { id: 'font-probe-sc', lang: 'zh-CN', text: '骨直令', family: 'Noto Sans CJK SC' },
-    { id: 'font-probe-tc', lang: 'zh-Hant', text: '骨直令', family: 'Noto Sans CJK TC' },
+    { id: 'font-probe-sc', lang: 'zh-CN', text: '骨直令', family: 'Noto Sans SC' },
+    { id: 'font-probe-tc', lang: 'zh-Hant', text: '骨直令', family: 'Noto Sans TC' },
     { id: 'font-probe-code', text: 'const save = 123;', family: 'JetBrains Mono', code: true },
   ];
   await page.evaluate((samples) => {
@@ -116,7 +116,9 @@ async function verifyOpenFonts(context, page) {
       node.id = sample.id;
       node.textContent = sample.text;
       if (sample.lang) node.lang = sample.lang;
-      document.body.append(node);
+      const container = document.querySelector('article');
+      if (!container) throw new Error('字形测试页面没有正文容器');
+      container.append(node);
     }
   }, probes);
   await page.evaluate(() => document.fonts.ready);
@@ -129,8 +131,8 @@ async function verifyOpenFonts(context, page) {
     for (const sample of probes) {
       const { nodeId } = await session.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#' + sample.id });
       const { fonts } = await session.send('CSS.getPlatformFontsForNode', { nodeId });
-      const renderedGlyphs = fonts.reduce((sum, font) => sum + font.glyphCount, 0);
-      if (renderedGlyphs !== [...sample.text].length
+      const 已渲染字形数 = fonts.reduce((sum, font) => sum + font.glyphCount, 0);
+      if (已渲染字形数 !== [...sample.text].length
         || fonts.some((font) => !font.familyName.includes(sample.family) || !font.isCustomFont)) {
         errors.push('rendered-fallback:' + sample.id + ':' + JSON.stringify(fonts));
       }
@@ -174,12 +176,18 @@ async function main() {
     await page.screenshot({ path: `${path.dirname(out)}/font-${slug.replace(/\W+/g, '-').replace(/^-|-$/g, '')}.png`, fullPage: true });
   }
   if (process.platform === 'linux') {
-    // Isolate Chromium's font lookup without changing the runner's font configuration.
+    // Chromium needs a default face for layout. Limit lookup to DejaVu on this runner.
     const isolated = fs.mkdtempSync(path.join(os.tmpdir(), 'wiki-fontconfig-'));
     const config = path.join(isolated, 'fonts.conf');
-    fs.writeFileSync(config, '<fontconfig><dir prefix="relative">empty</dir><cachedir prefix="relative">cache</cachedir></fontconfig>');
-    fs.mkdirSync(path.join(isolated, 'empty'));
     try {
+      fs.writeFileSync(config, [
+        '<?xml version="1.0"?>',
+        '<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">',
+        '<fontconfig>',
+        '<dir>/usr/share/fonts/truetype/dejavu</dir>',
+        '<cachedir prefix="relative">cache</cachedir>',
+        '</fontconfig>',
+      ].join('\n'));
       const fallbackBrowser = await chromium.launch({
         headless: true,
         env: { ...process.env, FONTCONFIG_FILE: config },
@@ -198,6 +206,9 @@ async function main() {
     }
   } else {
     result.renderedFallbackCheck = 'NOT RUN (isolated Linux fontconfig required)';
+    if (process.env.KB_REQUIRE_RENDERED_FALLBACK === '1') {
+      result.errors.push('rendered-fallback:needs-isolated-linux-fonts');
+    }
   }
   await browser.close();
 

@@ -1,10 +1,11 @@
+import { spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { mkdir, mkdtemp, readFile, rename, unlink, rmdir, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
-const 目标字体目录 = process.argv[2]
-if (!目标字体目录) throw new Error("用法：node scripts/prepare-fonts.mjs <构建副本字体目录>")
+const [目标字体目录, 样式文件] = process.argv.slice(2)
+if (!目标字体目录 || !样式文件) throw new Error("用法：node scripts/prepare-fonts.mjs <构建副本字体目录> <排版样式>")
 
 const lock = JSON.parse(await readFile(new URL("./fonts.lock.json", import.meta.url), "utf8"))
 const cache = process.env.OREKI_FONT_CACHE || join(tmpdir(), "oreki-official-font-cache")
@@ -52,9 +53,50 @@ async function getFont(filename, url, digest) {
   return bytes
 }
 
+function tar(archive, args) {
+  const result = spawnSync("tar", args, { input: archive, maxBuffer: 12 * 1024 * 1024 })
+  if (result.error || result.status !== 0) {
+    throw new Error("无法读取锁定的 Noto 字体包：" + (result.error?.message || result.stderr.toString()))
+  }
+  return result.stdout
+}
+
+async function stageNoto(archive, locale, family) {
+  const css = tar(archive, ["-xzOf", "-", "package/wght.css"]).toString("utf8")
+  const paths = [...css.matchAll(/url\(\.\/files\/(noto-sans-[a-z]{2}-[a-z0-9-]+-wght-normal\.woff2)\)/g)]
+    .map(([, filename]) => filename)
+  if (!paths.length || new Set(paths).size !== paths.length
+      || paths.some((filename) => !filename.startsWith("noto-sans-" + locale + "-"))) {
+    throw new Error("锁定 Noto 字体包的 CSS 与字体清单不一致：" + locale)
+  }
+  // 固定归档已校验 SHA-256。只展开声明的普通文件成员。
+  const members = paths.map((filename) => "package/files/" + filename)
+  tar(archive, ["-xzf", "-", "-C", 目标字体目录, "--strip-components", "2", ...members])
+  for (const filename of paths) {
+    const bytes = await readFile(join(目标字体目录, filename))
+    if (bytes.subarray(0, 4).toString("ascii") !== "wOF2") {
+      throw new Error("锁定字体包包含非 WOFF2 资源：" + filename)
+    }
+  }
+  const license = tar(archive, ["-xzOf", "-", "package/LICENSE"])
+  await writeFile(join(目标字体目录, "NotoSans-" + locale.toUpperCase() + "-OFL.txt"), license, { flag: "wx" })
+  return css.replaceAll("./files/", "/static/fonts/").replace(
+    /font-family: 'Noto Sans (?:SC|TC) Variable';/g, "font-family: '" + family + "';"
+  )
+}
+
 if (process.env.OREKI_FONT_OFFLINE !== "1") await mkdir(cache, { recursive: true })
 await mkdir(目标字体目录)
+const fallbackStyles = []
 for (const [filename, [url, digest]] of Object.entries(lock)) {
   const bytes = await getFont(filename, url, digest)
-  await writeFile(join(目标字体目录, filename), bytes, { flag: "wx" })
+  if (filename.startsWith("noto-sans-")) {
+    const locale = filename.split("-")[2]
+    const family = locale === "sc" ? "Oreki Noto CJK" : "Oreki Noto CJK TC"
+    fallbackStyles.push(await stageNoto(bytes, locale, family))
+  } else {
+    await writeFile(join(目标字体目录, filename), bytes, { flag: "wx" })
+  }
 }
+const original = await readFile(样式文件, "utf8")
+await writeFile(样式文件, original + "\n" + fallbackStyles.join("\n"), "utf8")

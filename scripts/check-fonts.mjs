@@ -115,6 +115,15 @@ if (process.argv[2] === "--built") {
       errors.push(`构建产物仍包含普通网页字体声明：${path.relative(publicDir, file)}`)
   }
   const fontDir = path.join(publicDir, "static", "fonts")
+  for (const locale of ["sc", "tc"]) {
+    if (![...publishedNoto].some((filename) => filename.startsWith("noto-sans-" + locale + "-"))) {
+      errors.push("公开构建缺少地区字体声明：" + locale)
+    }
+    const license = "NotoSans-" + locale.toUpperCase() + "-OFL.txt"
+    if (!Object.hasOwn(子集与许可摘要, license) || !fs.existsSync(path.join(fontDir, license))) {
+      errors.push("公开构建缺少已锁定的地区字体许可：" + locale)
+    }
+  }
   const expectedFonts = {
     ...Object.fromEntries(Object.entries(lock)
       .filter(([name]) => !name.endsWith(".tgz")).map(([name, [, digest]]) => [name, digest])),

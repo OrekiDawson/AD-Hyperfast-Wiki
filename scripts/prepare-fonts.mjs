@@ -62,8 +62,30 @@ function tar(archive, args) {
   return result.stdout
 }
 
+function cjkCoverage(unicodeRanges) {
+  const blocks = [[0x2e80, 0x9fff], [0xf900, 0xfaff], [0x20000, 0x323af]]
+  return unicodeRanges.split(",").flatMap((range) => {
+    const match = /^U\+([\da-f]+)(?:-([\da-f]+))?$/i.exec(range.trim())
+    if (!match) throw new Error("锁定字体包 Unicode 范围格式无效：" + range)
+    const first = Number.parseInt(match[1], 16)
+    const last = Number.parseInt(match[2] || match[1], 16)
+    return blocks.flatMap(([start, end]) => {
+      const from = Math.max(first, start)
+      const to = Math.min(last, end)
+      if (from > to) return []
+      return ["U+" + from.toString(16) + (from === to ? "" : "-" + to.toString(16))]
+    })
+  }).join(",")
+}
+
 async function stageNoto(archive, locale, family) {
-  const css = tar(archive, ["-xzOf", "-", "package/wght.css"]).toString("utf8")
+  const source = tar(archive, ["-xzOf", "-", "package/wght.css"]).toString("utf8")
+  const css = [...source.matchAll(/@font-face\s*\{[^}]+\}/g)].flatMap(([face]) => {
+    const ranges = /unicode-range:\s*([^;]+);/.exec(face)
+    if (!ranges) throw new Error("锁定 Noto 字体声明缺少 Unicode 范围：" + locale)
+    const cjk = cjkCoverage(ranges[1])
+    return cjk ? [face.replace(ranges[0], "unicode-range: " + cjk + ";")] : []
+  }).join("\n")
   const paths = [...css.matchAll(/url\(\.\/files\/(noto-sans-[a-z]{2}-[a-z0-9-]+-wght-normal\.woff2)\)/g)]
     .map(([, filename]) => filename)
   if (!paths.length || new Set(paths).size !== paths.length

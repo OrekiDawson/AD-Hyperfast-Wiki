@@ -116,9 +116,9 @@ async function verifyOpenFonts(context, page) {
       node.id = sample.id;
       node.textContent = sample.text;
       if (sample.lang) node.lang = sample.lang;
-      const container = document.querySelector('article');
-      if (!container) throw new Error('字形测试页面没有正文容器');
-      container.append(node);
+      const 正文容器 = document.querySelector('article');
+      if (!正文容器) throw new Error('字形测试页面没有正文容器');
+      正文容器.append(node);
     }
   }, probes);
   await page.evaluate(() => document.fonts.ready);

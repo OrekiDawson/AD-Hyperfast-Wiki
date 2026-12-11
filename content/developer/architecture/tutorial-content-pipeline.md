@@ -13,7 +13,7 @@ tags:
 
 旧版 Web 和 Android 曾从同一份 JSON 生成各自的教程资产。下文以[冻结的旧 Web 实现](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/commit/b28b231efa5b694ce1da8a1e508cfc3ecc099344)解释字段契约、阶段派生和生成校验，适用于追查旧版内容差异。
 
-主工程候选的 Tauri 客户端打包 Web 教程入口与资源，和浏览器使用同一阅读界面。维护当前教程时，应从[主工程](https://github.com/OrekiDawson/AD-Oreki-Edition)的 `src/core/oreki-tutorial-data.json` 修改正文，经生成校验后核对浏览器和 Tauri 客户端显示的章节；旧 Android 生成器只用于理解历史 APK。
+主工程候选的 Tauri 客户端打包 Web 教程入口与资源，和浏览器使用同一阅读界面。维护当前教程时，应从[主工程](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast)的 `src/core/oreki-tutorial-data.json` 修改正文，经生成校验后核对浏览器和 Tauri 客户端显示的章节；旧 Android 生成器只用于理解历史 APK。
 
 ## 唯一内容源
 

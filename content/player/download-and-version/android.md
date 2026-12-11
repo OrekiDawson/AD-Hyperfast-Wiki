@@ -16,7 +16,7 @@ aliases:
 
 ## 我该下载哪个版本？
 
-主工程的 Tauri Android 客户端仍在验收，目前没有公开 APK。可以先在 [oreki.net](https://oreki.net/) 游玩，后续通过[主工程发行页](https://github.com/OrekiDawson/AD-Oreki-Edition/releases)查看经验证的客户端。已安装旧版的玩家可继续使用现有应用，建议先导出一份独立备份。
+主工程的 Tauri Android 客户端仍在验收，目前没有公开 APK。可以先在 [oreki.net](https://oreki.net/) 游玩，后续通过[主工程发行页](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast/releases)查看经验证的客户端。已安装旧版的玩家可继续使用现有应用，建议先导出一份独立备份。
 
 以下是 2026 年 11 月 29 日核对的历史版本。归档仓访问需要权限，表中的版本信息可用于识别已经保存的 APK。
 

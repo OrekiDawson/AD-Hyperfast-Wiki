@@ -29,7 +29,7 @@ aliases:
 
 ## 有效问题报告
 
-先保护存档，再写清平台与版本、发生阶段、操作过程、预期与实际结果四类信息；必要时附去除敏感信息的截图。游戏问题统一提交到[主工程问题区](https://github.com/OrekiDawson/AD-Oreki-Edition/issues)。如果问题出在旧版 Android APK，请附旧版的版本号；已保存安装包的身份可对照[旧版发行记录](/developer/current/release-status#旧版发行记录)。不要公开账号令牌、私人文件路径或包含个人数据的存档。
+先保护存档，再写清平台与版本、发生阶段、操作过程、预期与实际结果四类信息；必要时附去除敏感信息的截图。游戏问题统一提交到[主工程问题区](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast/issues)。如果问题出在旧版 Android APK，请附旧版的版本号；已保存安装包的身份可对照[旧版发行记录](/developer/current/release-status#旧版发行记录)。不要公开账号令牌、私人文件路径或包含个人数据的存档。
 
 ## 进一步阅读
 

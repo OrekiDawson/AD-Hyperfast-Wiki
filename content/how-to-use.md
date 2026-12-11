@@ -53,8 +53,8 @@ aliases:
 
 - [Android 仓库](https://github.com/OrekiDawson/AD-Oreki-Edition-Android)：源码、构建与报告
 - [Web 仓库](https://github.com/OrekiDawson/AD-Oreki-Edition-Web)：Web 源码与 Playwright 验证
-- [本知识库仓库](https://github.com/OrekiDawson/AD-Oreki-Wiki)：本站内容源码与修订历史
+- [本知识库仓库](https://github.com/OrekiDawson/AD-Hyperfast-Wiki)：本站内容源码与修订历史
 
 ## 相关条目
 
-[入门指南](/player/getting-started/) · [反物质维度 MOD Wiki:知识库规则](/wiki-rules) · [来源索引](/developer/references/source-index)
+[入门指南](/player/getting-started/) · [反物质维度：极速版 Wiki:知识库规则](/wiki-rules) · [来源索引](/developer/references/source-index)

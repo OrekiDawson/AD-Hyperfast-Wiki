@@ -21,7 +21,7 @@ tags:
 
 ### 转载示例
 
-> 来源：反物质维度 MOD Wiki 贡献者，[无限](/player/gameplay/infinity)。许可：[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。本文有删改。
+> 来源：反物质维度：极速版 Wiki 贡献者，[无限](/player/gameplay/infinity)。许可：[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。本文有删改。
 
 请把示例中的页面换成实际转载的文章。如果原文另有具体作者或来源声明，也应一并保留。不应暗示原作者为你的改编背书。
 
@@ -55,6 +55,6 @@ Noto Sans CJK 由 Noto CJK 项目提供，JetBrains Mono 由 JetBrains 提供，
 
 ## 发现版权问题
 
-如果你发现署名遗漏、素材许可不明、来源错误或其他版权问题，可以在 [Wiki 仓库](https://github.com/OrekiDawson/AD-Oreki-Wiki)报告，并提供原始出处或有关权利的信息。相关素材在核实前应暂停公开使用。
+如果你发现署名遗漏、素材许可不明、来源错误或其他版权问题，可以在 [Wiki 仓库](https://github.com/OrekiDawson/AD-Hyperfast-Wiki)报告，并提供原始出处或有关权利的信息。相关素材在核实前应暂停公开使用。
 
 本页是许可的通俗说明，不代替 [CC BY-SA 4.0 正式法律文本](https://creativecommons.org/licenses/by-sa/4.0/legalcode)或其他适用协议。本站只授予自身有权授予的权利；特定内容另有明确许可时，以其实际许可为准。

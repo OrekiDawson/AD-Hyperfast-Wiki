@@ -10,7 +10,7 @@ tags:
   - 导航
 ---
 
-想读懂一次购买、复现一个存档故障，或者构建一个可安装的候选？先从[主工程候选](https://github.com/OrekiDawson/AD-Oreki-Edition/tree/34f49a8b37dbc72ca3379e302e9dcb9b69d8acc8)沿同一条游戏路径定位问题。Web 界面承载玩家输入，现有 JavaScript 执行尚未迁移的业务。候选构建通过 WASM 使用已迁移的 Rust 模块，原生候选通过 Tauri 2 复用游戏界面与资源。
+想读懂一次购买、复现一个存档故障，或者构建一个可安装的候选？先从[主工程候选](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast/tree/34f49a8b37dbc72ca3379e302e9dcb9b69d8acc8)沿同一条游戏路径定位问题。Web 界面承载玩家输入，现有 JavaScript 执行尚未迁移的业务。候选构建通过 WASM 使用已迁移的 Rust 模块，原生候选通过 Tauri 2 复用游戏界面与资源。
 
 <span id="最小开发路径"></span>
 

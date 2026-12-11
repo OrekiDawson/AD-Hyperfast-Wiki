@@ -1,8 +1,8 @@
-# 反物质维度中文 Wiki
+# 反物质维度：极速版 Wiki
 
 [打开 Wiki](https://wiki.oreki.net/) · [玩家专区](https://wiki.oreki.net/player/) · [开发者专区](https://wiki.oreki.net/developer/)
 
-这里是一座写给人的《反物质维度》（Antimatter Dimensions）中文百科。你可以把它当作攻略书、机制词典，也可以在某个看似离谱的数字旁边坐下来，看看一个“无限”究竟是怎样长出来的。
+这里是反物质维度：极速版（Antimatter Dimensions: Hyperfast）的中文百科。极速版是基于 Antimatter Dimensions 的非官方 MOD。你可以把它当作攻略书、机制词典，也可以在某个看似离谱的数字旁边坐下来，看看一个“无限”究竟是怎样长出来的。
 
 ## 两条阅读路线
 
@@ -10,7 +10,7 @@
 
 从[开始游玩](https://wiki.oreki.net/player/getting-started/)起步，沿着无限、永恒、现实与天神一路深入；想知道一个按钮为什么出现、一个重置会留下什么，或自动化为什么突然停了，可以从[玩法机制](https://wiki.oreki.net/player/gameplay/)、[常见问题](https://wiki.oreki.net/player/faq/)和[存档说明](https://wiki.oreki.net/player/gameplay/saves)查起。
 
-专区也收录[原版 Wiki 中文译文](https://wiki.oreki.net/player/original/)。译文尽量忠实于原文，原版规则、Oreki Edition 的改动和历史资料会分开说明。
+专区也收录[原版 Wiki 中文译文](https://wiki.oreki.net/player/original/)。译文尽量忠实于原文，原版规则、AD Hyperfast 的改动和历史资料会分开说明。
 
 ### 开发者专区
 
@@ -38,11 +38,11 @@
 - 补充有来源的机制说明或开发者技术文章；
 - 审校原版译文，并保留原文链接、修订信息、署名和许可边界。
 
-请先阅读[贡献与编辑指南](https://wiki.oreki.net/developer/editorial-guidelines)和[版权与许可](https://wiki.oreki.net/copyright)，再通过 [GitHub Issues](https://github.com/OrekiDawson/AD-Oreki-Wiki/issues) 或 Pull Request 提出修改。 维护者需要了解构建与发布细节时，请看仓库内的[维护说明](docs/MAINTENANCE.md)。好的贡献不必很大；一处准确的公式、一个清楚的例子，往往比一页空泛的总结更有用。
+请先阅读[贡献与编辑指南](https://wiki.oreki.net/developer/editorial-guidelines)和[版权与许可](https://wiki.oreki.net/copyright)，再通过 [GitHub Issues](https://github.com/OrekiDawson/AD-Hyperfast-Wiki/issues) 或 Pull Request 提出修改。 维护者需要了解构建与发布细节时，请看仓库内的[维护说明](docs/MAINTENANCE.md)。好的贡献不必很大；一处准确的公式、一个清楚的例子，往往比一页空泛的总结更有用。
 
 ## 来源与许可
 
-Wiki 的站点源码和文章位于 [AD-Oreki-Wiki](https://github.com/OrekiDawson/AD-Oreki-Wiki)。[主工程](https://github.com/OrekiDawson/AD-Oreki-Edition)承接游戏源码与常驻任务。[Web 发布仓](https://github.com/OrekiDawson/AD-Oreki-Edition-Web)将在切换验收后承载 oreki.net 的静态文件，[归档 Android 仓](https://github.com/OrekiDawson/AD-Oreki-Edition-Android)保留旧版源码和发行记录，访问归档内容需要相应权限。
+Wiki 的站点源码和文章位于 [AD-Hyperfast-Wiki](https://github.com/OrekiDawson/AD-Hyperfast-Wiki)。[主工程](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast)承接游戏源码与常驻任务。[Web 发布仓](https://github.com/OrekiDawson/AD-Oreki-Edition-Web)将在切换验收后承载 oreki.net 的静态文件，[归档 Android 仓](https://github.com/OrekiDawson/AD-Oreki-Edition-Android)保留旧版源码和发行记录，访问归档内容需要相应权限。
 
 本站有权授权的原创百科文字采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。原版 Wiki 译文、代码、图片和游戏素材仍受各自版权、许可证与署名要求约束；转载时请保留文章来源、作者与修改说明。
 

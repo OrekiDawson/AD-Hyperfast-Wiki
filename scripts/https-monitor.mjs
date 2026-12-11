@@ -27,7 +27,7 @@ export const HTTPS_SMOKE_PATHS = [
 ]
 // 站点标题单一来源：与 quartz.config.yaml 的 configuration.pageTitle 保持一致，
 // 供监控判定与回归测试共用，避免测试用虚构字符串掩盖生产判据漂移。
-export const SITE_TITLE = "反物质维度 MOD Wiki"
+export const SITE_TITLE = "反物质维度：极速版 Wiki"
 
 function sh(cmd, args) {
   return execFileSync(cmd, args, {

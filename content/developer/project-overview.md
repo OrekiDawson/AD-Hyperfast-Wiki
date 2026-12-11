@@ -32,13 +32,13 @@ aliases:
 ## 开发到哪一步
 
 - **原 Web 主线已有**：现有 JavaScript 游戏、自动化与存档路径继续工作。佩勒终局已恢复原版判据，并包含超大数值存档失败恢复。[Web PR #165](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/pull/165)
-- **候选已验证**：共享 WASM 托管节拍通过浏览器开局和输入序列对照。Android 双 ABI Debug APK 在 API 37 模拟器通过新装、冷启动和回到前台。主工程的 Web 静态制品完成构建，Windows x64 候选通过同次生成的安装器启动了应用。[Android 候选验收](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/actions/runs/48291610795) · [主工程 Windows 验收](https://github.com/OrekiDawson/AD-Oreki-Edition/actions/runs/48347045537) · [静态制品构建](https://github.com/OrekiDawson/AD-Oreki-Edition/actions/runs/48363529380)
+- **候选已验证**：共享 WASM 托管节拍通过浏览器开局和输入序列对照。Android 双 ABI Debug APK 在 API 37 模拟器通过新装、冷启动和回到前台。主工程的 Web 静态制品完成构建，Windows x64 候选通过同次生成的安装器启动了应用。[Android 候选验收](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/actions/runs/48291610795) · [主工程 Windows 验收](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast/actions/runs/48347045537) · [静态制品构建](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast/actions/runs/48363529380)
 - **开发及计划**：JavaScript 游戏业务逐模块迁往共享 Rust 核心。Web、Android 和 Windows 优先，后续再验证 Linux 与 macOS，预留 iOS 扩展。生产环境的 WASM 切换、正式 Android 覆盖升级和旧档迁移都需要各自验证。
 
 <span id="三个仓库"></span><span id="如何选择阅读路径"></span>
 
 ## 代码和资料在哪里
 
-[主工程](https://github.com/OrekiDawson/AD-Oreki-Edition)由 Workspace 原地更名，承接游戏源码、任务和多平台发行。原 Web Git 历史已进入[迁移候选](https://github.com/OrekiDawson/AD-Oreki-Edition/tree/34f49a8b37dbc72ca3379e302e9dcb9b69d8acc8)。[Web 发布仓](https://github.com/OrekiDawson/AD-Oreki-Edition-Web)将在发布链路和域名切换验证后承载 oreki.net 的静态制品。[归档 Android 仓库](https://github.com/OrekiDawson/AD-Oreki-Edition-Android)保留原先的 Kotlin 适配、APK 和兼容资料。构建旧包或排查旧存档时，从[旧 Android 架构](/developer/architecture/android)进入。中文百科仍由 [Wiki 仓库](https://github.com/OrekiDawson/AD-Oreki-Wiki)独立部署。
+[主工程](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast)由 Workspace 原地更名，承接游戏源码、任务和多平台发行。原 Web Git 历史已进入[迁移候选](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast/tree/34f49a8b37dbc72ca3379e302e9dcb9b69d8acc8)。[Web 发布仓](https://github.com/OrekiDawson/AD-Oreki-Edition-Web)将在发布链路和域名切换验证后承载 oreki.net 的静态制品。[归档 Android 仓库](https://github.com/OrekiDawson/AD-Oreki-Edition-Android)保留原先的 Kotlin 适配、APK 和兼容资料。构建旧包或排查旧存档时，从[旧 Android 架构](/developer/architecture/android)进入。中文百科仍由 [Wiki 仓库](https://github.com/OrekiDawson/AD-Hyperfast-Wiki)独立部署。
 
 继续阅读：[架构与机制](/developer/architecture/) · [Web 游戏循环](/developer/architecture/web) · [长跑与验收](/developer/current/project-status) · [构建与交付](/developer/build/)

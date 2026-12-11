@@ -1,6 +1,6 @@
 # Wiki Agent 检索与编写指引
 
-本文件说明怎样**找到正确资料并完成一项可审校的文档修改**，不是第二份规则正文。公开编辑原则以 [知识库规则](../content/wiki-rules.md) 为准；本指南、维护说明和根 AGENTS.md 负责具体执行；跨仓授权、预算、优先级、任务编号依 [主工程 AGENTS.md](https://github.com/OrekiDawson/AD-Oreki-Edition/blob/main/AGENTS.md)，本仓执行边界依根 `AGENTS.md`。
+本文件说明怎样**找到正确资料并完成一项可审校的文档修改**，不是第二份规则正文。公开编辑原则以 [知识库规则](../content/wiki-rules.md) 为准；本指南、维护说明和根 AGENTS.md 负责具体执行；跨仓授权、预算、优先级、任务编号依 [主工程 AGENTS.md](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast/blob/main/AGENTS.md)，本仓执行边界依根 `AGENTS.md`。
 
 首页是面向人类读者的百科门户，不是项目管理面板，也不只是导航中转站。精选条目、趣闻和成长路线必须来自已复审正文并提供内链。Lead 可依据知识主题和读者任务拆分、合并、新建或归档页面；调整文章边界时同步链接、兼容入口、分类与逐页台账，不以旧文件数量限制重构。
 
@@ -21,7 +21,7 @@
 
 - **原版游戏玩法**：原版官方源码、对应版本的 wiki.gg 原始修订和许可证，再比对本站原版翻译的来源字段；`STRUCTURE CHECKED` 不意味着语义可靠。
 - **Android 实现**：[Android 仓库](https://github.com/OrekiDawson/AD-Oreki-Edition-Android) 的现行 Kotlin、官方基线清单、构建入口、测试源码，再查相关固定 Commit 的报告/PR/Run。混淆符号和历史验证不可凭名称猜语义。
-- **Web 实现**：[主工程迁移候选](https://github.com/OrekiDawson/AD-Oreki-Edition/tree/34f49a8b37dbc72ca3379e302e9dcb9b69d8acc8) 的 MOD JavaScript、Rust、测试和工作流。归档 Android 的代码路径用于旧 APK 专题。
+- **Web 实现**：[主工程迁移候选](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast/tree/34f49a8b37dbc72ca3379e302e9dcb9b69d8acc8) 的 MOD JavaScript、Rust、测试和工作流。归档 Android 的代码路径用于旧 APK 专题。
 - **规则与交付**：主工程 `AGENTS.md` 管跨仓规则和游戏交付；Wiki `content/wiki-rules.md` 管文章。Wiki 不复制大段规则制造多个权威版本。
 - **当前状态**：PR、CI、Run、设备日志、真实存档或发布记录按准确候选判定。唯一权威事实来自来源仓库，Wiki 只做可查证的编辑整理。
 

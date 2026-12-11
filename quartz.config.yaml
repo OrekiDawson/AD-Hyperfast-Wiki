@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: "反物质维度 MOD Wiki"
+  pageTitle: "反物质维度：极速版 Wiki"
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
@@ -229,7 +229,7 @@ plugins:
     enabled: true
     options:
       links:
-        GitHub: https://github.com/OrekiDawson/AD-Oreki-Wiki
+        GitHub: https://github.com/OrekiDawson/AD-Hyperfast-Wiki
         玩家专区: https://wiki.oreki.net/player/
         开发者专区: https://wiki.oreki.net/developer/
         知识库规则: https://wiki.oreki.net/wiki-rules

@@ -1,6 +1,6 @@
 ---
-title: "反物质维度 MOD Wiki"
-description: "反物质维度中文百科，收录玩法、原版译文与统一核心技术专题"
+title: "反物质维度：极速版 Wiki"
+description: "AD Hyperfast 的中文百科，收录反物质维度玩法、原版译文与共享核心技术专题"
 tags:
   - 首页
   - 导航
@@ -10,13 +10,13 @@ tags:
 
 <div class="home-hero">
 
-<img class="home-mark" src="/static/icon.svg" alt="反物质维度 MOD Wiki 标识" />
+<img class="home-mark" src="/static/icon.svg" alt="反物质维度：极速版 Wiki 标识" />
 
-<p class="home-kicker">反物质维度的中文百科</p>
+<p class="home-kicker" lang="en">Antimatter Dimensions: Hyperfast</p>
 
-<h1>反物质维度 MOD Wiki</h1>
+<h1>反物质维度：极速版 Wiki</h1>
 
-<p class="home-lede">这里收录反物质维度的玩法机制、原版 Wiki 中文译文，以及本 MOD 的 Web 界面、Rust 共享核心与跨平台客户端资料。</p>
+<p class="home-lede">反物质维度：极速版是基于 Antimatter Dimensions 的非官方 MOD。这里收录玩法机制、原版 Wiki 中文译文，以及 Web 界面、Rust 共享核心和跨平台客户端资料。</p>
 
 </div>
 
@@ -105,7 +105,7 @@ tags:
 <h2>一起维护这部百科</h2>
 </div>
 <p>想直接游玩，可以从<a href="/player/download-and-version">下载与版本说明</a>开始；想改代码，去看<a href="/developer/project-overview">项目概览</a>和<a href="/developer/first-contribution">第一次参与开发</a>。欢迎补充来源、修正事实、改善中文或提出新的专题。</p>
-<p class="home-inline-links"><a href="https://github.com/OrekiDawson/AD-Oreki-Wiki">Wiki 源码仓库</a><a href="/developer/editorial-guidelines">编写指南</a><a href="/wiki-rules">知识库规则</a><a href="/copyright">版权与许可</a></p>
+<p class="home-inline-links"><a href="https://github.com/OrekiDawson/AD-Hyperfast-Wiki">Wiki 源码仓库</a><a href="/developer/editorial-guidelines">编写指南</a><a href="/wiki-rules">知识库规则</a><a href="/copyright">版权与许可</a></p>
 </section>
 
 </div>

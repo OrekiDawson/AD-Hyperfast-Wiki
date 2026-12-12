@@ -11,7 +11,8 @@ const configText = fs.readFileSync(path.join(root, "quartz.config.yaml"), "utf8"
 const pageTitleMatch = configText.match(
   /^\s*pageTitle:\s*(?:"([^"\r\n]*)"|'([^'\r\n]*)'|([^#\r\n]*?))\s*(?:#.*)?$/m,
 )
-const pageTitle = (pageTitleMatch?.[1] ?? pageTitleMatch?.[2] ?? pageTitleMatch?.[3])?.trim() ?? "反物质维度：极速版 Wiki"
+const pageTitle = (pageTitleMatch?.[1] ?? pageTitleMatch?.[2] ?? pageTitleMatch?.[3])?.trim()
+if (!pageTitle) throw new Error("quartz.config.yaml 缺少有效的 pageTitle")
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

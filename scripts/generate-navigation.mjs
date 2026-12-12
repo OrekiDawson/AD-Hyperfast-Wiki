@@ -7,12 +7,6 @@ const contentRoot = path.join(root, "content")
 const generated = new Set(["all-entries.md"])
 const model = JSON.parse(fs.readFileSync(path.join(root, "scripts/navigation-model.json"), "utf8"))
 const { filterNode } = createNavigationCallbacks(model)
-const configText = fs.readFileSync(path.join(root, "quartz.config.yaml"), "utf8")
-const pageTitleMatch = configText.match(
-  /^\s*pageTitle:\s*(?:"([^"\r\n]*)"|'([^'\r\n]*)'|([^#\r\n]*?))\s*(?:#.*)?$/m,
-)
-const pageTitle = (pageTitleMatch?.[1] ?? pageTitleMatch?.[2] ?? pageTitleMatch?.[3])?.trim()
-if (!pageTitle) throw new Error("quartz.config.yaml 缺少有效的 pageTitle")
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -77,7 +71,7 @@ const groups = new Map([
 const lines = [
   "---",
   'title: "全部条目"',
-  `description: "按主题与中文标题浏览 ${pageTitle} 的 ${pages.length} 个正式条目"`,
+  `description: "按主题与中文标题浏览 ${pages.length} 个正式条目"`,
   "tags:",
   "  - 导航",
   "  - 索引",

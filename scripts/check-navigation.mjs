@@ -143,10 +143,6 @@ if (navigationModel) {
   const generatedRoutes = generatedPages.map((page) => page.route)
   if (JSON.stringify(indexedRoutes) !== JSON.stringify(generatedRoutes))
     errors.push("全部条目索引未按导航模型生成，需重新运行 generate-navigation.mjs")
-  const pageTitle = yamlScalar("pageTitle")
-  if (!pageTitle || !allEntries.split(/\r?\n/, 4).includes(
-    `description: "按主题与中文标题浏览 ${pageTitle} 的 ${generatedPages.length} 个正式条目"`,
-  )) errors.push("全部条目索引描述与 Quartz 站点标题不一致")
   const comparatorSamples = [
     node("player/aaa"),
     node("player/aaa/child"),

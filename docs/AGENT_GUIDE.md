@@ -21,7 +21,7 @@
 
 - **原版游戏玩法**：原版官方源码、对应版本的 wiki.gg 原始修订和许可证，再比对本站原版翻译的来源字段；`STRUCTURE CHECKED` 不意味着语义可靠。
 - **Android 实现**：[Android 仓库](https://github.com/OrekiDawson/AD-Oreki-Edition-Android) 的现行 Kotlin、官方基线清单、构建入口、测试源码，再查相关固定 Commit 的报告/PR/Run。混淆符号和历史验证不可凭名称猜语义。
-- **Web 实现**：[主工程迁移候选](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast/tree/34f49a8b37dbc72ca3379e302e9dcb9b69d8acc8) 的 MOD JavaScript、Rust、测试和工作流。归档 Android 的代码路径用于旧 APK 专题。
+- **Web 实现**：[已合入的统一工程基线](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast/tree/5d0c30376c1b1b663fd79eb2e93af9afec25373f) 的 MOD JavaScript、Rust、测试和工作流。归档 Android 的代码路径用于旧 APK 专题。
 - **规则与交付**：主工程 `AGENTS.md` 管跨仓规则和游戏交付；Wiki `content/wiki-rules.md` 管文章。Wiki 不复制大段规则制造多个权威版本。
 - **当前状态**：PR、CI、Run、设备日志、真实存档或发布记录按准确候选判定。唯一权威事实来自来源仓库，Wiki 只做可查证的编辑整理。
 

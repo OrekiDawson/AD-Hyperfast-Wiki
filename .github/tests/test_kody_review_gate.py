@@ -160,7 +160,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     main = "a" * 40
     merge = "c" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True, license_skip=True, fail_head_write=False):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True, license_skip=True, fail_head_write=False, fail_merge_write=False, fail_license_lookup=False):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -229,10 +229,14 @@ gh() {
     *"package.json?ref=$SHA") cat manifest.json ;;
     *"/pr-check.yml/runs"*) cat runs.json ;;
     *"/attempts/1/jobs?"*) cat jobs.json ;;
-    *"check_name=Kody%20Code%20Review"*) cat official.json ;;
+    *"check_name=Kody%20Code%20Review"*)
+      [[ "$FAIL_LICENSE_LOOKUP" == 0 ]] || return 1
+      cat official.json
+      ;;
     *"/contents/scripts/check_kody_review.sh"*) cat fake-checker.sh ;;
     *"-X POST"*|*"-X PATCH"*)
       if [[ "$FAIL_HEAD_WRITE" == 1 && "$*" == *"head_sha=$SHA"* ]]; then return 1; fi
+      if [[ "$FAIL_MERGE_WRITE" == 1 && "$*" == *"/check-runs/75"* ]]; then return 1; fi
       printf '%s\n' "$@" >> published.txt
       ;;
     *"/commits/$TEST_MERGE/check-runs?"*"length") printf '%s\n' "$PRIOR_EXEMPTION" ;;
@@ -265,12 +269,14 @@ gh() {
                 "MISSING_MERGE": "1" if missing_merge else "0",
                 "RETRY_MERGE": "1" if retry_merge else "0",
                 "FAIL_HEAD_WRITE": "1" if fail_head_write else "0",
+                "FAIL_MERGE_WRITE": "1" if fail_merge_write else "0",
+                "FAIL_LICENSE_LOOKUP": "1" if fail_license_lookup else "0",
             })
             if lookup_failed:
                 self.assertEqual(process.returncode, 1)
                 self.assertFalse((root / "published.txt").exists())
                 return process.stdout
-            self.assertEqual(process.returncode, 1 if fail_head_write else 0, process.stderr)
+            self.assertEqual(process.returncode, 1 if fail_head_write or fail_merge_write else 0, process.stderr)
             if merged_bot:
                 self.assertFalse((root / "published.txt").exists())
                 return
@@ -304,6 +310,16 @@ gh() {
         self.assertNotIn(f"head_sha={self.merge}", published)
         self.assertNotIn("conclusion=neutral", published)
 
+    def test_normal_official_success_updates_existing_merge_gate_after_head(self):
+        published = self.reconcile(official_review=True, prior_exemption=True)
+        self.assertLess(published.index(f"head_sha={self.head}"), published.index("/check-runs/75"))
+        self.assertEqual(published.count("conclusion=success"), 2)
+
+    def test_license_query_failure_falls_back_to_independent_review(self):
+        published = self.reconcile(official_review=True, fail_license_lookup=True)
+        self.assertIn("conclusion=success", published)
+        self.assertNotIn("conclusion=neutral", published)
+
     def test_skipped_dependency_validation_cannot_satisfy_gate(self):
         published = self.reconcile(job_success=False)
         self.assertIn("conclusion=failure", published)
@@ -334,6 +350,11 @@ gh() {
         self.assertIn("/check-runs/75", published)
         self.assertIn("conclusion=failure", published)
         self.assertNotIn(f"head_sha={self.head}", published)
+
+    def test_merge_write_failure_still_revokes_head_and_reports_failure(self):
+        published = self.reconcile(job_success=False, prior_exemption=True, fail_merge_write=True)
+        self.assertIn(f"head_sha={self.head}", published)
+        self.assertIn("conclusion=failure", published)
 
     def test_shared_commit_cannot_receive_dependency_exemption(self):
         published = self.reconcile(share_head=True)

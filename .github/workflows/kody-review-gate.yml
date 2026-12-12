@@ -180,9 +180,9 @@ jobs:
           fi
 
           if [[ "$trusted_dependency" == true ]]; then
-            official="$(gh api --paginate --slurp \
-              "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?check_name=Kody%20Code%20Review&filter=all&per_page=100")"
-            if jq -e --arg sha "$SHA" '
+            if official="$(gh api --paginate --slurp \
+              "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?check_name=Kody%20Code%20Review&filter=all&per_page=100")" &&
+              jq -e --arg sha "$SHA" '
               [.[].check_runs[] | select(.app.id == 413034 and .app.slug == "kody-ai" and
                 .name == "Kody Code Review" and .head_sha == $sha) |
                 select(.status != "completed" or .conclusion != "skipped" or
@@ -297,7 +297,21 @@ jobs:
             return 1
           }
 
+          current_test_merge() {
+            local base="$1" ref candidate commit
+            ref="repos/$GITHUB_REPOSITORY/git/ref/pull/$NUMBER/merge"
+            candidate="$(read_merge_ref "$ref")" || return 1
+            [[ "$candidate" =~ ^[0-9a-f]{40}$ && "$candidate" != "$SHA" ]] || return 1
+            commit="$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$candidate")" || return 1
+            jq -e --arg base "$base" --arg head "$SHA" '[.parents[].sha] == [$base, $head]' \
+              <<< "$commit" >/dev/null || return 1
+            [[ "$(gh api "$endpoint" --jq .head.sha)" == "$SHA" ]] || return 1
+            [[ "$(read_merge_ref "$ref")" == "$candidate" ]] || return 1
+            printf '%s\n' "$candidate"
+          }
+
           subjects=("$SHA")
+          publication_failed=false
           if [[ "$trusted_dependency" == true && "$result" != success && "$(jq -er .state <<< "$pr")" == open ]]; then
             if [[ -z "${main:-}" ]]; then
               main="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)"
@@ -316,53 +330,60 @@ jobs:
                 summary='最新主干约束或统一必需检查来源未生效，依赖例外不可用。'
               fi
             fi
-            merge_ref="repos/$GITHUB_REPOSITORY/git/ref/pull/$NUMBER/merge"
-            if ! merge_sha="$(read_merge_ref "$merge_ref")"; then
+            if merge_sha="$(current_test_merge "$main")"; then
+              if [[ "$result" == failure ]]; then
+                # GitHub prefers a test-merge receipt, so revoke that one first.
+                subjects=("$merge_sha" "$SHA")
+              else
+                subjects+=("$merge_sha")
+              fi
+              summary="$summary PR #$NUMBER，受验 HEAD $SHA。"
+            else
+              result=failure
+              title='Kody Review Gate'
               if grep -q 'HTTP 404' "$RUNNER_TEMP/wiki-merge-ref-error"; then
-                result=failure
-                title='Kody Review Gate'
                 summary='GitHub 尚未提供测试合并提交，当前依赖更新不可合并。'
               else
-                cat "$RUNNER_TEMP/wiki-merge-ref-error" >&2
-                exit 1
+                summary='无法核对当前测试合并提交，依赖例外不可用。'
+                publication_failed=true
               fi
             fi
-          fi
-          if [[ -n "${merge_sha:-}" ]]; then
-            [[ "$merge_sha" =~ ^[0-9a-f]{40}$ && "$merge_sha" != "$SHA" ]]
-            merge="$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$merge_sha")"
-            if ! jq -e --arg base "$main" --arg head "$SHA" '
-              [.parents[].sha] == [$base, $head]
-            ' <<< "$merge" >/dev/null; then
-              echo '::warning::测试合并提交已变化，等待重新核验。'
-              exit 0
-            fi
-            [[ "$(gh api "$endpoint" --jq .head.sha)" == "$SHA" ]]
-            [[ "$(read_merge_ref "$merge_ref")" == "$merge_sha" ]]
-            if [[ "$result" == failure ]]; then
-              # GitHub prefers a test-merge receipt, so revoke that one first.
-              subjects=("$merge_sha" "$SHA")
-            else
-              subjects+=("$merge_sha")
-            fi
-            summary="$summary PR #$NUMBER，受验 HEAD $SHA。"
           fi
           name='Kody Review Gate'
           # The API has no atomic upsert. Re-read immediately before writing,
           # then converge every existing run so stale success/failure snapshots
           # cannot remain attached to the same required HEAD.
-          for status_sha in "${subjects[@]}"; do
+          publish_gate() {
+            local status_sha="$1" existing_only="${2:-false}" existing check_id
             existing="$(gh api "repos/$GITHUB_REPOSITORY/commits/$status_sha/check-runs?check_name=Kody%20Review%20Gate&per_page=100" \
-              --jq '[.check_runs[] | select(.app.slug == "github-actions" and .name == "Kody Review Gate")] | .[].id')"
+              --jq '[.check_runs[] | select(.app.slug == "github-actions" and .name == "Kody Review Gate")] | .[].id')" || return 1
             if [[ -n "$existing" ]]; then
               while read -r check_id; do
                 [[ -n "$check_id" ]] || continue
                 gh api -X PATCH "repos/$GITHUB_REPOSITORY/check-runs/$check_id" \
-                  -f status=completed -f "conclusion=$result" -f "output[title]=$title" -f "output[summary]=$summary" >/dev/null
+                  -f status=completed -f "conclusion=$result" -f "output[title]=$title" -f "output[summary]=$summary" >/dev/null || return 1
               done <<< "$existing"
-            else
+            elif [[ "$existing_only" == false ]]; then
               gh api -X POST "repos/$GITHUB_REPOSITORY/check-runs" \
                 -f "name=$name" -f "head_sha=$status_sha" -f status=completed -f "conclusion=$result" \
-                -f "output[title]=$title" -f "output[summary]=$summary" >/dev/null
+                -f "output[title]=$title" -f "output[summary]=$summary" >/dev/null || return 1
+            fi
+          }
+
+          for status_sha in "${subjects[@]}"; do
+            if ! publish_gate "$status_sha"; then
+              echo "::warning::无法写入 $status_sha 的审查回执"
+              publication_failed=true
             fi
           done
+
+          # Publish the normal HEAD result independently. Replace any stale merge receipt afterwards.
+          if [[ "$result" == success && "$trusted_dependency" == true && "$(jq -er .state <<< "$pr")" == open ]] &&
+            main="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" &&
+            [[ "$main" =~ ^[0-9a-f]{40}$ ]] && merge_sha="$(current_test_merge "$main")"; then
+            if ! publish_gate "$merge_sha" true; then
+              echo '::warning::无法同步测试合并提交的旧回执，保留已核验的 HEAD 结论。'
+              publication_failed=true
+            fi
+          fi
+          [[ "$publication_failed" == false ]]

@@ -224,6 +224,7 @@ gh() {
     *"/branches/main"*) printf '%s\n' "$TEST_MAIN" ;;
     *"/git/ref/pull/184/merge"*)
       if [[ "$HEAD_MOVES" == 1 ]]; then touch head-moved; fi
+      if [[ -e merge-moved ]]; then printf '%s\n' "$REPLACEMENT_MERGE"; return; fi
       if [[ "$MISSING_MERGE" == 1 ]]; then echo "gh: Not Found (HTTP 404)" >&2; return 1; fi
       if [[ "$RETRY_MERGE" == 1 && ! -e retried ]]; then
         touch retried
@@ -233,6 +234,7 @@ gh() {
       printf '%s\n' "$TEST_MERGE"
       ;;
     *"/git/commits/$TEST_MERGE") jq -nc --arg base "$TEST_MAIN" --arg head "$SHA" '{parents:[{sha:$base},{sha:$head}]}' ;;
+    *"/git/commits/$REPLACEMENT_MERGE") jq -nc --arg base "$TEST_MAIN" --arg head "$SHA" '{parents:[{sha:$base},{sha:$head}]}' ;;
     *"/compare/"*) printf '%s\n' "$TEST_MAIN" ;;
     *"package.json?ref=$TEST_MAIN") cat base.json ;;
     *"package.json?ref=$SHA") cat manifest.json ;;
@@ -246,6 +248,7 @@ gh() {
     *"-X POST"*|*"-X PATCH"*)
       if [[ -n "$COMPENSATION_CASE" && "$*" == *"head_sha=$TEST_MERGE"* ]]; then
         if [[ "$COMPENSATION_CASE" == moved ]]; then touch head-moved; fi
+        if [[ "$COMPENSATION_CASE" == merge_moved ]]; then touch merge-moved; fi
         return 1
       fi
       if [[ "$COMPENSATION_CASE" == double_failure && "$*" == *"/check-runs/76"* ]]; then return 1; fi
@@ -261,10 +264,13 @@ gh() {
           if [[ "$argument" == conclusion=* ]]; then printf '%s %s\n' "$TEST_MERGE" "${argument#conclusion=}"; fi
         done
       fi
+      if [[ "$*" == *"/check-runs/76"* ]]; then printf '%s failure\n' "$SHA"; fi
+      if [[ "$*" == *"/check-runs/77"* ]]; then printf '%s failure\n' "$REPLACEMENT_MERGE"; fi
       ;;
     *"/commits/$TEST_MERGE/check-runs?"*"length") printf '%s\n' "$PRIOR_EXEMPTION" ;;
     *"/commits/$TEST_MERGE/check-runs?"*)
-      if [[ "$PRIOR_EXEMPTION" == 1 ]]; then printf '75\n'; fi ;;
+      if [[ "$PRIOR_EXEMPTION" == 1 || -e merge-moved ]]; then printf '75\n'; fi ;;
+    *"/commits/$REPLACEMENT_MERGE/check-runs?"*) printf '77\n' ;;
     *"/commits/$SHA/check-runs?"*)
       if [[ -e published.txt && -n "$COMPENSATION_CASE" ]]; then printf '76\n'; fi ;;
     *"/check-runs?"*) ;;
@@ -287,6 +293,7 @@ gh() {
                 **os.environ, "RUNNER_TEMP": ".", "GITHUB_STEP_SUMMARY": "summary.txt",
                 "GITHUB_REPOSITORY": "OrekiDawson/AD-Oreki-Wiki", "GITHUB_REPOSITORY_ID": "1458464737",
                 "NUMBER": str(pr_number), "SHA": self.head, "TEST_MAIN": self.main, "TEST_MERGE": self.merge,
+                "REPLACEMENT_MERGE": "d" * 40,
                 "WEB_SOURCE": "fixture/wiki", "WEB_SHA": self.main,
                 "WEB_SCRIPT_SHA256": hashlib.sha256(checker).hexdigest(),
                 "LOOKUP_FAILED": "1" if lookup_failed else "0",
@@ -344,6 +351,12 @@ gh() {
         self.assertIn("跳过旧回执补偿", log)
         self.assertNotIn("/check-runs/76", published)
         self.assertNotIn("conclusion=failure", published)
+
+    def test_regenerated_test_merge_is_reconciled_instead_of_the_old_reference(self):
+        _, published = self.reconcile(compensation_case="merge_moved")
+        self.assertIn("/check-runs/77", published)
+        self.assertIn("/check-runs/76", published)
+        self.assertNotIn("/check-runs/75", published)
 
     def test_non_strict_branch_cannot_receive_dependency_exemption(self):
         published = self.reconcile(strict=False)

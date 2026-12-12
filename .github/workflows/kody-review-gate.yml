@@ -397,9 +397,19 @@ jobs:
                 result=failure
                 title='Kody Review Gate'
                 summary='许可证例外未完整写入，正在撤销本次回执。'
-                # Handle an uncertain response before revoking the stable HEAD.
-                if [[ -n "${merge_sha:-}" ]]; then publish_gate "$merge_sha" true || true; fi
-                publish_gate "$SHA" true || true
+                if current="$(retry_existing gh api "$endpoint" --jq .head.sha)" && [[ "$current" == "$SHA" ]]; then
+                  if compensation_merge="$(current_test_merge "$main")"; then
+                    publish_gate "$compensation_merge" true || \
+                      echo "::error::无法确认测试合并 $compensation_merge 已撤销，等待重新核验。"
+                  else
+                    echo '::warning::无法识别当前测试合并提交，重新核验时再处理。'
+                  fi
+                  if current="$(retry_existing gh api "$endpoint" --jq .head.sha)" && [[ "$current" == "$SHA" ]]; then
+                    publish_gate "$SHA" true || echo "::error::无法确认 HEAD $SHA 已撤销，等待重新核验。"
+                  fi
+                else
+                  echo "::warning::无法再次确认 PR HEAD 为 $SHA，跳过旧回执补偿。"
+                fi
                 break
               fi
             fi

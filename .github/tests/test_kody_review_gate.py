@@ -160,7 +160,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     main = "a" * 40
     merge = "c" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True, license_skip=True, fail_head_write=False, fail_merge_write=False, fail_license_lookup=False, head_moves=False, head_refresh_fails=False, transient_merge_write=False, transient_head_refresh=False):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True, license_skip=True, fail_head_write=False, fail_merge_write=False, fail_license_lookup=False, head_moves=False, head_refresh_fails=False, transient_merge_write=False, transient_head_refresh=False, compensation_case=""):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -244,6 +244,11 @@ gh() {
       ;;
     *"/contents/scripts/check_kody_review.sh"*) cat fake-checker.sh ;;
     *"-X POST"*|*"-X PATCH"*)
+      if [[ -n "$COMPENSATION_CASE" && "$*" == *"head_sha=$TEST_MERGE"* ]]; then
+        if [[ "$COMPENSATION_CASE" == moved ]]; then touch head-moved; fi
+        return 1
+      fi
+      if [[ "$COMPENSATION_CASE" == double_failure && "$*" == *"/check-runs/76"* ]]; then return 1; fi
       if [[ "$FAIL_HEAD_WRITE" == 1 && "$*" == *"head_sha=$SHA"* ]]; then return 1; fi
       if [[ "$FAIL_MERGE_WRITE" == 1 && "$*" == *"/check-runs/75"* ]]; then return 1; fi
       if [[ "$TRANSIENT_MERGE_WRITE" == 1 && "$*" == *"/check-runs/75"* && ! -e merge-write-retried ]]; then
@@ -260,6 +265,8 @@ gh() {
     *"/commits/$TEST_MERGE/check-runs?"*"length") printf '%s\n' "$PRIOR_EXEMPTION" ;;
     *"/commits/$TEST_MERGE/check-runs?"*)
       if [[ "$PRIOR_EXEMPTION" == 1 ]]; then printf '75\n'; fi ;;
+    *"/commits/$SHA/check-runs?"*)
+      if [[ -e published.txt && -n "$COMPENSATION_CASE" ]]; then printf '76\n'; fi ;;
     *"/check-runs?"*) ;;
     *) printf 'Unexpected API call: %s\n' "$*" >&2; return 1 ;;
   esac
@@ -293,16 +300,20 @@ gh() {
                 "HEAD_REFRESH_FAILS": "1" if head_refresh_fails else "0",
                 "TRANSIENT_MERGE_WRITE": "1" if transient_merge_write else "0",
                 "TRANSIENT_HEAD_REFRESH": "1" if transient_head_refresh else "0",
+                "COMPENSATION_CASE": compensation_case,
             })
             if lookup_failed:
                 self.assertEqual(process.returncode, 1)
                 self.assertFalse((root / "published.txt").exists())
                 return process.stdout
-            self.assertEqual(process.returncode, 1 if fail_head_write or fail_merge_write else 0, process.stderr)
+            self.assertEqual(process.returncode, 1 if fail_head_write or fail_merge_write or compensation_case else 0,
+                             process.stderr)
             if merged_bot or head_moves:
                 self.assertFalse((root / "published.txt").exists())
                 return
             published = root / "published.txt"
+            if compensation_case:
+                return process.stdout, published.read_text(encoding="utf-8")
             return published.read_text(encoding="utf-8") if published.exists() else ""
 
     def test_merged_dependency_does_not_replace_original_receipt(self):
@@ -321,6 +332,18 @@ gh() {
 
     def test_moving_head_during_merge_lookup_has_no_writes(self):
         self.reconcile(head_moves=True)
+
+    def test_unconfirmed_compensation_reports_head_for_next_reconciliation(self):
+        log, published = self.reconcile(compensation_case="double_failure")
+        self.assertIn(f"无法确认 HEAD {self.head} 已撤销", log)
+        self.assertIn("conclusion=neutral", published)
+        self.assertNotIn("conclusion=failure", published)
+
+    def test_replaced_head_during_publication_is_not_compensated(self):
+        log, published = self.reconcile(compensation_case="moved")
+        self.assertIn("跳过旧回执补偿", log)
+        self.assertNotIn("/check-runs/76", published)
+        self.assertNotIn("conclusion=failure", published)
 
     def test_non_strict_branch_cannot_receive_dependency_exemption(self):
         published = self.reconcile(strict=False)

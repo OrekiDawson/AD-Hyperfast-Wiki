@@ -160,7 +160,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     main = "a" * 40
     merge = "c" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True, license_skip=True, fail_head_write=False, fail_merge_write=False, fail_license_lookup=False, head_moves=False, head_refresh_fails=False):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True, license_skip=True, fail_head_write=False, fail_merge_write=False, fail_license_lookup=False, head_moves=False, head_refresh_fails=False, transient_merge_write=False, transient_head_refresh=False):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -212,6 +212,10 @@ gh() {
     *"/pulls/184/commits?"*) cat commits.json ;;
     *"/pulls/184 --jq .head.sha")
       if [[ "$HEAD_REFRESH_FAILS" == 1 && -e head-read ]]; then return 1; fi
+      if [[ "$TRANSIENT_HEAD_REFRESH" == 1 && -e head-read && ! -e head-read-retried ]]; then
+        touch head-read-retried
+        return 1
+      fi
       touch head-read
       if [[ -e head-moved ]]; then printf '%040d\n' 0; else printf '%s\n' "$SHA"; fi
       ;;
@@ -242,7 +246,16 @@ gh() {
     *"-X POST"*|*"-X PATCH"*)
       if [[ "$FAIL_HEAD_WRITE" == 1 && "$*" == *"head_sha=$SHA"* ]]; then return 1; fi
       if [[ "$FAIL_MERGE_WRITE" == 1 && "$*" == *"/check-runs/75"* ]]; then return 1; fi
+      if [[ "$TRANSIENT_MERGE_WRITE" == 1 && "$*" == *"/check-runs/75"* && ! -e merge-write-retried ]]; then
+        touch merge-write-retried
+        return 1
+      fi
       printf '%s\n' "$@" >> published.txt
+      if [[ "$*" == *"/check-runs/75"* ]]; then
+        for argument in "$@"; do
+          if [[ "$argument" == conclusion=* ]]; then printf '%s %s\n' "$TEST_MERGE" "${argument#conclusion=}"; fi
+        done
+      fi
       ;;
     *"/commits/$TEST_MERGE/check-runs?"*"length") printf '%s\n' "$PRIOR_EXEMPTION" ;;
     *"/commits/$TEST_MERGE/check-runs?"*)
@@ -278,6 +291,8 @@ gh() {
                 "FAIL_LICENSE_LOOKUP": "1" if fail_license_lookup else "0",
                 "HEAD_MOVES": "1" if head_moves else "0",
                 "HEAD_REFRESH_FAILS": "1" if head_refresh_fails else "0",
+                "TRANSIENT_MERGE_WRITE": "1" if transient_merge_write else "0",
+                "TRANSIENT_HEAD_REFRESH": "1" if transient_head_refresh else "0",
             })
             if lookup_failed:
                 self.assertEqual(process.returncode, 1)
@@ -375,6 +390,18 @@ gh() {
         published = self.reconcile(job_success=False, prior_exemption=True, fail_merge_write=True)
         self.assertIn(f"head_sha={self.head}", published)
         self.assertIn("conclusion=failure", published)
+
+    def test_revoke_retries_transient_head_refresh_and_merge_update(self):
+        published = self.reconcile(job_success=False, prior_exemption=True,
+                                   transient_head_refresh=True, transient_merge_write=True)
+        self.assertLess(published.index("/check-runs/75"), published.index(f"head_sha={self.head}"))
+        self.assertEqual(published.count("conclusion=failure"), 2)
+
+    def test_official_review_updates_existing_merge_gate_after_head_write_failure(self):
+        published = self.reconcile(official_review=True, prior_exemption=True, fail_head_write=True)
+        self.assertNotIn(f"head_sha={self.head}", published)
+        self.assertIn("/check-runs/75", published)
+        self.assertIn("conclusion=success", published)
 
     def test_shared_commit_cannot_receive_dependency_exemption(self):
         published = self.reconcile(share_head=True)

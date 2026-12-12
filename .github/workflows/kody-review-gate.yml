@@ -305,9 +305,18 @@ jobs:
             commit="$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$candidate")" || return 1
             jq -e --arg base "$base" --arg head "$SHA" '[.parents[].sha] == [$base, $head]' \
               <<< "$commit" >/dev/null || return 1
-            [[ "$(gh api "$endpoint" --jq .head.sha)" == "$SHA" ]] || return 1
+            [[ "$(retry_existing gh api "$endpoint" --jq .head.sha)" == "$SHA" ]] || return 1
             [[ "$(read_merge_ref "$ref")" == "$candidate" ]] || return 1
             printf '%s\n' "$candidate"
+          }
+
+          retry_existing() {
+            local attempt
+            for attempt in 1 2 3; do
+              if "$@"; then return 0; fi
+              if [[ "$attempt" != 3 ]]; then sleep "$attempt"; fi
+            done
+            return 1
           }
 
           subjects=("$SHA")
@@ -349,7 +358,7 @@ jobs:
               fi
             fi
             # The test-merge lookup can race a new push. Leave the superseded HEAD untouched.
-            current="$(gh api "$endpoint" --jq .head.sha)"
+            current="$(retry_existing gh api "$endpoint" --jq .head.sha)"
             [[ "$current" =~ ^[0-9a-f]{40}$ ]]
             if [[ "$current" != "$SHA" ]]; then
               echo "::warning::写入前 PR HEAD 已变化（$SHA -> $current），跳过写入"
@@ -361,14 +370,16 @@ jobs:
           # then converge every existing run so stale success/failure snapshots
           # cannot remain attached to the same required HEAD.
           publish_gate() {
-            local status_sha="$1" existing_only="${2:-false}" existing check_id
+            local status_sha="$1" existing_only="${2:-false}" existing check_id updated
             existing="$(gh api "repos/$GITHUB_REPOSITORY/commits/$status_sha/check-runs?check_name=Kody%20Review%20Gate&per_page=100" \
               --jq '[.check_runs[] | select(.app.slug == "github-actions" and .name == "Kody Review Gate")] | .[].id')" || return 1
             if [[ -n "$existing" ]]; then
               while read -r check_id; do
                 [[ -n "$check_id" ]] || continue
-                gh api -X PATCH "repos/$GITHUB_REPOSITORY/check-runs/$check_id" \
-                  -f status=completed -f "conclusion=$result" -f "output[title]=$title" -f "output[summary]=$summary" >/dev/null || return 1
+                updated="$(retry_existing gh api -X PATCH "repos/$GITHUB_REPOSITORY/check-runs/$check_id" \
+                  -f status=completed -f "conclusion=$result" -f "output[title]=$title" -f "output[summary]=$summary" \
+                  --jq '[.head_sha,.conclusion]|join(" ")')" || return 1
+                [[ "$updated" == "$status_sha $result" ]] || return 1
               done <<< "$existing"
             elif [[ "$existing_only" == false ]]; then
               gh api -X POST "repos/$GITHUB_REPOSITORY/check-runs" \
@@ -382,12 +393,20 @@ jobs:
               echo "::warning::无法写入 $status_sha 的审查回执"
               publication_failed=true
               # An exception must have a stable, published HEAD before attaching it to a test merge.
-              if [[ "$result" == neutral ]]; then break; fi
+              if [[ "$result" == neutral ]]; then
+                result=failure
+                title='Kody Review Gate'
+                summary='许可证例外未完整写入，正在撤销本次回执。'
+                # Handle an uncertain response before revoking the stable HEAD.
+                if [[ -n "${merge_sha:-}" ]]; then publish_gate "$merge_sha" true || true; fi
+                publish_gate "$SHA" true || true
+                break
+              fi
             fi
           done
 
           # Publish the normal HEAD result independently. Replace any stale merge receipt afterwards.
-          if [[ "$publication_failed" == false && "$result" == success && "$trusted_dependency" == true &&
+          if [[ "$result" == success && "$trusted_dependency" == true &&
             "$(jq -er .state <<< "$pr")" == open ]] &&
             main="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" &&
             [[ "$main" =~ ^[0-9a-f]{40}$ ]] && merge_sha="$(current_test_merge "$main")"; then

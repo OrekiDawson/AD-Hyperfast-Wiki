@@ -160,7 +160,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     main = "a" * 40
     merge = "c" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True, license_skip=True, fail_head_write=False, fail_merge_write=False, fail_license_lookup=False, head_moves=False, head_refresh_fails=False, transient_merge_write=False, transient_head_refresh=False, compensation_case=""):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -178,6 +178,17 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
             "associated": [[{"state": "open", "head": head_ref, "base": base, "number": number}
                             for number in ([184, 185] if share_head else [184])]],
             "commits": [commits],
+            "official": [{"check_runs": [{
+                "id": 321, "name": "Kody Code Review", "head_sha": self.head,
+                "app": {"id": 413034, "slug": "kody-ai"}, "status": "completed",
+                "conclusion": "success" if official_review else "skipped",
+                "output": {"title": "Code Review Skipped",
+                           "summary": "User Not Licensed — Assign seat to user" if license_skip else "BYOK Configuration Required"},
+            }]}],
+            "rules": [{"type": "required_status_checks", "parameters": {
+                "strict_required_status_checks_policy": strict,
+                "required_status_checks": [{"context": "Kody Review Gate", "integration_id": 15368}],
+            }}],
             "runs": {"workflow_runs": [{"id": 912, "event": "pull_request", "head_sha": self.head,
                                        "head_repository": self.repo, "path": ".github/workflows/pr-check.yml",
                                        "pull_requests": [{"number": pr_number, "head": head_ref, "base": base}],
@@ -199,10 +210,21 @@ gh() {
       ;;
     *"/pulls/184/files?"*) cat files.json ;;
     *"/pulls/184/commits?"*) cat commits.json ;;
-    *"/pulls/184 --jq .head.sha") printf '%s\n' "$SHA" ;;
+    *"/pulls/184 --jq .head.sha")
+      if [[ "$HEAD_REFRESH_FAILS" == 1 && -e head-read ]]; then return 1; fi
+      if [[ "$TRANSIENT_HEAD_REFRESH" == 1 && -e head-read && ! -e head-read-retried ]]; then
+        touch head-read-retried
+        return 1
+      fi
+      touch head-read
+      if [[ -e head-moved ]]; then printf '%040d\n' 0; else printf '%s\n' "$SHA"; fi
+      ;;
     *"/pulls/184") cat pr.json ;;
+    *"/rules/branches/main") cat rules.json ;;
     *"/branches/main"*) printf '%s\n' "$TEST_MAIN" ;;
     *"/git/ref/pull/184/merge"*)
+      if [[ "$HEAD_MOVES" == 1 ]]; then touch head-moved; fi
+      if [[ -e merge-moved ]]; then printf '%s\n' "$REPLACEMENT_MERGE"; return; fi
       if [[ "$MISSING_MERGE" == 1 ]]; then echo "gh: Not Found (HTTP 404)" >&2; return 1; fi
       if [[ "$RETRY_MERGE" == 1 && ! -e retried ]]; then
         touch retried
@@ -212,16 +234,66 @@ gh() {
       printf '%s\n' "$TEST_MERGE"
       ;;
     *"/git/commits/$TEST_MERGE") jq -nc --arg base "$TEST_MAIN" --arg head "$SHA" '{parents:[{sha:$base},{sha:$head}]}' ;;
+    *"/git/commits/$REPLACEMENT_MERGE") jq -nc --arg base "$TEST_MAIN" --arg head "$SHA" '{parents:[{sha:$base},{sha:$head}]}' ;;
     *"/compare/"*) printf '%s\n' "$TEST_MAIN" ;;
     *"package.json?ref=$TEST_MAIN") cat base.json ;;
     *"package.json?ref=$SHA") cat manifest.json ;;
     *"/pr-check.yml/runs"*) cat runs.json ;;
     *"/attempts/1/jobs?"*) cat jobs.json ;;
+    *"check_name=Kody%20Code%20Review"*)
+      [[ "$FAIL_LICENSE_LOOKUP" == 0 ]] || return 1
+      cat official.json
+      ;;
     *"/contents/scripts/check_kody_review.sh"*) cat fake-checker.sh ;;
-    *"-X POST"*|*"-X PATCH"*) printf '%s\n' "$@" >> published.txt ;;
+    *"-X POST"*|*"-X PATCH"*)
+      if [[ -n "$COMPENSATION_CASE" && "$*" == *"head_sha=$TEST_MERGE"* ]]; then
+        if [[ "$COMPENSATION_CASE" == moved ]]; then touch head-moved; fi
+        if [[ "$COMPENSATION_CASE" == merge_moved || "$COMPENSATION_CASE" == merge_written ]]; then touch merge-moved; fi
+        if [[ "$COMPENSATION_CASE" == merge_written ]]; then
+          for argument in "$@"; do
+            if [[ "$argument" == external_id=* ]]; then printf '%s\n' "${argument#external_id=}" > merge-issued; fi
+          done
+        fi
+        return 1
+      fi
+      if [[ "$COMPENSATION_CASE" == double_failure && "$*" == *"/check-runs/76"* ]]; then return 1; fi
+      if [[ "$FAIL_HEAD_WRITE" == 1 && "$*" == *"head_sha=$SHA"* ]]; then return 1; fi
+      if [[ "$FAIL_MERGE_WRITE" == 1 && "$*" == *"/check-runs/75"* ]]; then return 1; fi
+      if [[ "$TRANSIENT_MERGE_WRITE" == 1 && "$*" == *"/check-runs/75"* && ! -e merge-write-retried ]]; then
+        touch merge-write-retried
+        return 1
+      fi
+      printf '%s\n' "$@" >> published.txt
+      if [[ "$*" == *"/check-runs/75"* ]]; then
+        for argument in "$@"; do
+          if [[ "$argument" == conclusion=* ]]; then printf '%s %s\n' "$TEST_MERGE" "${argument#conclusion=}"; fi
+        done
+      fi
+      receipt_sha=
+      if [[ "$*" == *"/check-runs/76"* ]]; then receipt_sha="$SHA"; fi
+      if [[ "$*" == *"/check-runs/77"* ]]; then receipt_sha="$REPLACEMENT_MERGE"; fi
+      if [[ -n "$receipt_sha" ]]; then
+        for argument in "$@"; do
+          if [[ "$argument" == conclusion=* ]]; then
+            printf '%s %s\n' "$receipt_sha" "${argument#conclusion=}"
+          fi
+        done
+      fi
+      ;;
     *"/commits/$TEST_MERGE/check-runs?"*"length") printf '%s\n' "$PRIOR_EXEMPTION" ;;
     *"/commits/$TEST_MERGE/check-runs?"*)
-      if [[ "$PRIOR_EXEMPTION" == 1 ]]; then printf '75\n'; fi ;;
+      if [[ -e merge-issued ]]; then
+        jq -nc --arg owner "$(cat merge-issued)" '{check_runs:[
+          {id:75,app:{slug:"github-actions"},name:"Kody Review Gate",conclusion:"neutral",external_id:$owner},
+          {id:78,app:{slug:"github-actions"},name:"Kody Review Gate",conclusion:"neutral",external_id:"其他签发批次"},
+          {id:79,app:{slug:"github-actions"},name:"Kody Review Gate",conclusion:"success",external_id:$owner}
+        ]}' | jq -r "${@: -1}"
+      elif [[ "$PRIOR_EXEMPTION" == 1 ]]; then
+        printf '75\n'
+      fi ;;
+    *"/commits/$REPLACEMENT_MERGE/check-runs?"*) printf '77\n' ;;
+    *"/commits/$SHA/check-runs?"*)
+      if [[ -e published.txt && -n "$COMPENSATION_CASE" ]]; then printf '76\n'; fi ;;
     *"/check-runs?"*) ;;
     *) printf 'Unexpected API call: %s\n' "$*" >&2; return 1 ;;
   esac
@@ -242,22 +314,35 @@ gh() {
                 **os.environ, "RUNNER_TEMP": ".", "GITHUB_STEP_SUMMARY": "summary.txt",
                 "GITHUB_REPOSITORY": "OrekiDawson/AD-Oreki-Wiki", "GITHUB_REPOSITORY_ID": "1458464737",
                 "NUMBER": str(pr_number), "SHA": self.head, "TEST_MAIN": self.main, "TEST_MERGE": self.merge,
+                "REPLACEMENT_MERGE": "d" * 40,
                 "WEB_SOURCE": "fixture/wiki", "WEB_SHA": self.main,
                 "WEB_SCRIPT_SHA256": hashlib.sha256(checker).hexdigest(),
                 "LOOKUP_FAILED": "1" if lookup_failed else "0",
                 "PRIOR_EXEMPTION": "1" if prior_exemption else "0",
                 "MISSING_MERGE": "1" if missing_merge else "0",
                 "RETRY_MERGE": "1" if retry_merge else "0",
+                "FAIL_HEAD_WRITE": "1" if fail_head_write else "0",
+                "FAIL_MERGE_WRITE": "1" if fail_merge_write else "0",
+                "FAIL_LICENSE_LOOKUP": "1" if fail_license_lookup else "0",
+                "HEAD_MOVES": "1" if head_moves else "0",
+                "HEAD_REFRESH_FAILS": "1" if head_refresh_fails else "0",
+                "TRANSIENT_MERGE_WRITE": "1" if transient_merge_write else "0",
+                "TRANSIENT_HEAD_REFRESH": "1" if transient_head_refresh else "0",
+                "COMPENSATION_CASE": compensation_case,
             })
             if lookup_failed:
                 self.assertEqual(process.returncode, 1)
                 self.assertFalse((root / "published.txt").exists())
                 return process.stdout
-            self.assertEqual(process.returncode, 0, process.stderr)
-            if merged_bot:
+            self.assertEqual(process.returncode, 1 if fail_head_write or fail_merge_write or compensation_case else 0,
+                             process.stderr)
+            if merged_bot or head_moves:
                 self.assertFalse((root / "published.txt").exists())
                 return
-            return (root / "published.txt").read_text(encoding="utf-8")
+            published = root / "published.txt"
+            if compensation_case:
+                return process.stdout, published.read_text(encoding="utf-8")
+            return published.read_text(encoding="utf-8") if published.exists() else ""
 
     def test_merged_dependency_does_not_replace_original_receipt(self):
         self.reconcile(merged_bot=True)
@@ -268,12 +353,80 @@ gh() {
         self.assertIn("conclusion=neutral", published)
         self.assertIn("Kody 不适用", published)
         self.assertIn(f"head_sha={self.merge}", published)
-        self.assertNotIn(f"head_sha={self.head}", published)
+        self.assertIn(f"head_sha={self.head}", published)
+
+    def test_neutral_never_reaches_merge_if_head_write_fails(self):
+        self.assertEqual(self.reconcile(fail_head_write=True), "")
+
+    def test_moving_head_during_merge_lookup_has_no_writes(self):
+        self.reconcile(head_moves=True)
+
+    def test_unconfirmed_compensation_reports_head_for_next_reconciliation(self):
+        log, published = self.reconcile(compensation_case="double_failure")
+        self.assertIn(f"无法确认 HEAD {self.head} 已撤销", log)
+        self.assertIn("conclusion=neutral", published)
+        self.assertNotIn("conclusion=failure", published)
+
+    def test_replaced_head_during_publication_is_not_compensated(self):
+        log, published = self.reconcile(compensation_case="moved")
+        self.assertIn("跳过旧回执补偿", log)
+        self.assertNotIn("/check-runs/76", published)
+        self.assertNotIn("conclusion=failure", published)
+
+    def test_regenerated_test_merge_is_reconciled_instead_of_the_old_reference(self):
+        _, published = self.reconcile(compensation_case="merge_moved")
+        for receipt in ("/check-runs/77", "/check-runs/76"):
+            with self.subTest(receipt=receipt):
+                self.assertRegex(published, rf"{receipt}\n-f\nstatus=completed\n-f\nconclusion=failure\n")
+        self.assertNotIn("/check-runs/75", published)
+
+    def test_compensation_revokes_uncertain_write_on_replaced_merge_only_when_owned(self):
+        _, published = self.reconcile(compensation_case="merge_written")
+        for receipt in ("/check-runs/77", "/check-runs/75", "/check-runs/76"):
+            with self.subTest(receipt=receipt):
+                self.assertRegex(published, rf"{receipt}\n-f\nstatus=completed\n-f\nconclusion=failure\n")
+        self.assertNotIn("/check-runs/78", published)
+        self.assertNotIn("/check-runs/79", published)
+
+    def test_non_strict_branch_cannot_receive_dependency_exemption(self):
+        published = self.reconcile(strict=False)
+        self.assertNotIn("conclusion=neutral", published)
+        self.assertIn("最新主干约束或统一必需检查来源未生效", published)
+
+    def test_other_official_skip_reasons_cannot_receive_dependency_exemption(self):
+        published = self.reconcile(license_skip=False)
+        self.assertNotIn("conclusion=neutral", published)
+        self.assertIn("conclusion=failure", published)
+
+    def test_official_dependency_review_survives_missing_merge_ref_and_failing_ci(self):
+        published = self.reconcile(official_review=True, job_success=False, missing_merge=True)
+        self.assertIn("conclusion=success", published)
+        self.assertIn(f"head_sha={self.head}", published)
+        self.assertNotIn(f"head_sha={self.merge}", published)
+        self.assertNotIn("conclusion=neutral", published)
+
+    def test_normal_official_success_updates_existing_merge_gate_after_head(self):
+        published = self.reconcile(official_review=True, prior_exemption=True)
+        self.assertLess(published.index(f"head_sha={self.head}"), published.index("/check-runs/75"))
+        self.assertEqual(published.count("conclusion=success"), 2)
+
+    def test_normal_official_success_is_published_before_optional_head_refresh(self):
+        published = self.reconcile(official_review=True, prior_exemption=True, head_refresh_fails=True)
+        self.assertIn(f"head_sha={self.head}", published)
+        self.assertIn("conclusion=success", published)
+        self.assertNotIn("/check-runs/75", published)
+
+    def test_license_query_failure_falls_back_to_independent_review(self):
+        published = self.reconcile(official_review=True, fail_license_lookup=True)
+        self.assertIn("conclusion=success", published)
+        self.assertNotIn("conclusion=neutral", published)
 
     def test_skipped_dependency_validation_cannot_satisfy_gate(self):
         published = self.reconcile(job_success=False)
         self.assertIn("conclusion=failure", published)
         self.assertIn("等待以最新 main 为基线的合格依赖验证", published)
+        self.assertIn(f"head_sha={self.merge}", published)
+        self.assertIn(f"head_sha={self.head}", published)
 
     def test_transient_merge_lookup_retries_before_writing_neutral(self):
         published = self.reconcile(retry_merge=True)
@@ -290,7 +443,31 @@ gh() {
         published = self.reconcile(job_success=False, prior_exemption=True)
         self.assertIn("/check-runs/75", published)
         self.assertIn("conclusion=failure", published)
+        self.assertIn(f"head_sha={self.head}", published)
+        self.assertLess(published.index("/check-runs/75"), published.index(f"head_sha={self.head}"))
+
+    def test_interrupted_head_write_leaves_test_merge_exemption_revoked(self):
+        published = self.reconcile(job_success=False, prior_exemption=True, fail_head_write=True)
+        self.assertIn("/check-runs/75", published)
+        self.assertIn("conclusion=failure", published)
         self.assertNotIn(f"head_sha={self.head}", published)
+
+    def test_merge_write_failure_still_revokes_head_and_reports_failure(self):
+        published = self.reconcile(job_success=False, prior_exemption=True, fail_merge_write=True)
+        self.assertIn(f"head_sha={self.head}", published)
+        self.assertIn("conclusion=failure", published)
+
+    def test_revoke_retries_transient_head_refresh_and_merge_update(self):
+        published = self.reconcile(job_success=False, prior_exemption=True,
+                                   transient_head_refresh=True, transient_merge_write=True)
+        self.assertLess(published.index("/check-runs/75"), published.index(f"head_sha={self.head}"))
+        self.assertEqual(published.count("conclusion=failure"), 2)
+
+    def test_official_review_updates_existing_merge_gate_after_head_write_failure(self):
+        published = self.reconcile(official_review=True, prior_exemption=True, fail_head_write=True)
+        self.assertNotIn(f"head_sha={self.head}", published)
+        self.assertIn("/check-runs/75", published)
+        self.assertIn("conclusion=success", published)
 
     def test_shared_commit_cannot_receive_dependency_exemption(self):
         published = self.reconcile(share_head=True)

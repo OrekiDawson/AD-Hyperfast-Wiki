@@ -408,10 +408,13 @@ jobs:
                   else
                     echo '::warning::无法识别当前测试合并提交，重新核验时再处理。'
                   fi
-                  if [[ "$status_sha" == "${merge_sha:-}" && "$merge_sha" != "${compensation_merge:-}" ]] &&
-                    current="$(retry_existing gh api "$endpoint" --jq .head.sha)" && [[ "$current" == "$SHA" ]]; then
-                    publish_gate "$merge_sha" true "$issuance" || \
-                      echo "::error::无法确认此前尝试的测试合并 $merge_sha 已撤销，等待重新核验。"
+                  if [[ "$status_sha" == "${merge_sha:-}" && "$merge_sha" != "${compensation_merge:-}" ]]; then
+                    if current="$(retry_existing gh api "$endpoint" --jq .head.sha)" && [[ "$current" == "$SHA" ]]; then
+                      publish_gate "$merge_sha" true "$issuance" || \
+                        echo "::error::无法确认此前尝试的测试合并 $merge_sha 已撤销，等待重新核验。"
+                    else
+                      echo "::warning::无法确认此前尝试的测试合并 $merge_sha 的归属，跳过写入。"
+                    fi
                   fi
                   if current="$(retry_existing gh api "$endpoint" --jq .head.sha)" && [[ "$current" == "$SHA" ]]; then
                     publish_gate "$SHA" true || echo "::error::无法确认 HEAD $SHA 已撤销，等待重新核验。"

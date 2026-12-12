@@ -282,8 +282,11 @@ gh() {
       ;;
     *"/commits/$TEST_MERGE/check-runs?"*"length") printf '%s\n' "$PRIOR_EXEMPTION" ;;
     *"/commits/$TEST_MERGE/check-runs?"*)
-      if [[ -e merge-issued && "$*" == *"$(cat merge-issued)"* ]]; then
-        printf '75\n'
+      if [[ -e merge-issued ]]; then
+        jq -nc --arg owner "$(cat merge-issued)" '{check_runs:[
+          {id:75,app:{slug:"github-actions"},name:"Kody Review Gate",conclusion:"neutral",external_id:$owner},
+          {id:78,app:{slug:"github-actions"},name:"Kody Review Gate",conclusion:"neutral",external_id:"different-issuance"}
+        ]}' | jq -r "${@: -1}"
       elif [[ "$PRIOR_EXEMPTION" == 1 ]]; then
         printf '75\n'
       fi ;;
@@ -381,6 +384,7 @@ gh() {
         for receipt in ("/check-runs/77", "/check-runs/75", "/check-runs/76"):
             with self.subTest(receipt=receipt):
                 self.assertRegex(published, rf"{receipt}\n-f\nstatus=completed\n-f\nconclusion=failure\n")
+        self.assertNotIn("/check-runs/78", published)
 
     def test_non_strict_branch_cannot_receive_dependency_exemption(self):
         published = self.reconcile(strict=False)

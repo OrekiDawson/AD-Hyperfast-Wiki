@@ -160,7 +160,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     main = "a" * 40
     merge = "c" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True, license_skip=True, fail_head_write=False, fail_merge_write=False, fail_license_lookup=False, head_moves=False):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True, license_skip=True, fail_head_write=False, fail_merge_write=False, fail_license_lookup=False, head_moves=False, head_refresh_fails=False):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -211,6 +211,8 @@ gh() {
     *"/pulls/184/files?"*) cat files.json ;;
     *"/pulls/184/commits?"*) cat commits.json ;;
     *"/pulls/184 --jq .head.sha")
+      if [[ "$HEAD_REFRESH_FAILS" == 1 && -e head-read ]]; then return 1; fi
+      touch head-read
       if [[ -e head-moved ]]; then printf '%040d\n' 0; else printf '%s\n' "$SHA"; fi
       ;;
     *"/pulls/184") cat pr.json ;;
@@ -275,6 +277,7 @@ gh() {
                 "FAIL_MERGE_WRITE": "1" if fail_merge_write else "0",
                 "FAIL_LICENSE_LOOKUP": "1" if fail_license_lookup else "0",
                 "HEAD_MOVES": "1" if head_moves else "0",
+                "HEAD_REFRESH_FAILS": "1" if head_refresh_fails else "0",
             })
             if lookup_failed:
                 self.assertEqual(process.returncode, 1)
@@ -325,6 +328,12 @@ gh() {
         published = self.reconcile(official_review=True, prior_exemption=True)
         self.assertLess(published.index(f"head_sha={self.head}"), published.index("/check-runs/75"))
         self.assertEqual(published.count("conclusion=success"), 2)
+
+    def test_normal_official_success_is_published_before_optional_head_refresh(self):
+        published = self.reconcile(official_review=True, prior_exemption=True, head_refresh_fails=True)
+        self.assertIn(f"head_sha={self.head}", published)
+        self.assertIn("conclusion=success", published)
+        self.assertNotIn("/check-runs/75", published)
 
     def test_license_query_failure_falls_back_to_independent_review(self):
         published = self.reconcile(official_review=True, fail_license_lookup=True)

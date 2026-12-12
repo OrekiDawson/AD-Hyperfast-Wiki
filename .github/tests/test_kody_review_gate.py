@@ -248,7 +248,12 @@ gh() {
     *"-X POST"*|*"-X PATCH"*)
       if [[ -n "$COMPENSATION_CASE" && "$*" == *"head_sha=$TEST_MERGE"* ]]; then
         if [[ "$COMPENSATION_CASE" == moved ]]; then touch head-moved; fi
-        if [[ "$COMPENSATION_CASE" == merge_moved ]]; then touch merge-moved; fi
+        if [[ "$COMPENSATION_CASE" == merge_moved || "$COMPENSATION_CASE" == merge_written ]]; then touch merge-moved; fi
+        if [[ "$COMPENSATION_CASE" == merge_written ]]; then
+          for argument in "$@"; do
+            if [[ "$argument" == external_id=* ]]; then printf '%s\n' "${argument#external_id=}" > merge-issued; fi
+          done
+        fi
         return 1
       fi
       if [[ "$COMPENSATION_CASE" == double_failure && "$*" == *"/check-runs/76"* ]]; then return 1; fi
@@ -277,7 +282,11 @@ gh() {
       ;;
     *"/commits/$TEST_MERGE/check-runs?"*"length") printf '%s\n' "$PRIOR_EXEMPTION" ;;
     *"/commits/$TEST_MERGE/check-runs?"*)
-      if [[ "$PRIOR_EXEMPTION" == 1 || -e merge-moved ]]; then printf '75\n'; fi ;;
+      if [[ -e merge-issued && "$*" == *"$(cat merge-issued)"* ]]; then
+        printf '75\n'
+      elif [[ "$PRIOR_EXEMPTION" == 1 ]]; then
+        printf '75\n'
+      fi ;;
     *"/commits/$REPLACEMENT_MERGE/check-runs?"*) printf '77\n' ;;
     *"/commits/$SHA/check-runs?"*)
       if [[ -e published.txt && -n "$COMPENSATION_CASE" ]]; then printf '76\n'; fi ;;
@@ -366,6 +375,12 @@ gh() {
             with self.subTest(receipt=receipt):
                 self.assertRegex(published, rf"{receipt}\n-f\nstatus=completed\n-f\nconclusion=failure\n")
         self.assertNotIn("/check-runs/75", published)
+
+    def test_compensation_revokes_uncertain_write_on_replaced_merge_only_when_owned(self):
+        _, published = self.reconcile(compensation_case="merge_written")
+        for receipt in ("/check-runs/77", "/check-runs/75", "/check-runs/76"):
+            with self.subTest(receipt=receipt):
+                self.assertRegex(published, rf"{receipt}\n-f\nstatus=completed\n-f\nconclusion=failure\n")
 
     def test_non_strict_branch_cannot_receive_dependency_exemption(self):
         published = self.reconcile(strict=False)

@@ -160,7 +160,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     main = "a" * 40
     merge = "c" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True, license_skip=True, fail_head_write=False, fail_merge_write=False, fail_license_lookup=False):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True, license_skip=True, fail_head_write=False, fail_merge_write=False, fail_license_lookup=False, head_moves=False):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -210,11 +210,14 @@ gh() {
       ;;
     *"/pulls/184/files?"*) cat files.json ;;
     *"/pulls/184/commits?"*) cat commits.json ;;
-    *"/pulls/184 --jq .head.sha") printf '%s\n' "$SHA" ;;
+    *"/pulls/184 --jq .head.sha")
+      if [[ -e head-moved ]]; then printf '%040d\n' 0; else printf '%s\n' "$SHA"; fi
+      ;;
     *"/pulls/184") cat pr.json ;;
     *"/rules/branches/main") cat rules.json ;;
     *"/branches/main"*) printf '%s\n' "$TEST_MAIN" ;;
     *"/git/ref/pull/184/merge"*)
+      if [[ "$HEAD_MOVES" == 1 ]]; then touch head-moved; fi
       if [[ "$MISSING_MERGE" == 1 ]]; then echo "gh: Not Found (HTTP 404)" >&2; return 1; fi
       if [[ "$RETRY_MERGE" == 1 && ! -e retried ]]; then
         touch retried
@@ -271,16 +274,18 @@ gh() {
                 "FAIL_HEAD_WRITE": "1" if fail_head_write else "0",
                 "FAIL_MERGE_WRITE": "1" if fail_merge_write else "0",
                 "FAIL_LICENSE_LOOKUP": "1" if fail_license_lookup else "0",
+                "HEAD_MOVES": "1" if head_moves else "0",
             })
             if lookup_failed:
                 self.assertEqual(process.returncode, 1)
                 self.assertFalse((root / "published.txt").exists())
                 return process.stdout
             self.assertEqual(process.returncode, 1 if fail_head_write or fail_merge_write else 0, process.stderr)
-            if merged_bot:
+            if merged_bot or head_moves:
                 self.assertFalse((root / "published.txt").exists())
                 return
-            return (root / "published.txt").read_text(encoding="utf-8")
+            published = root / "published.txt"
+            return published.read_text(encoding="utf-8") if published.exists() else ""
 
     def test_merged_dependency_does_not_replace_original_receipt(self):
         self.reconcile(merged_bot=True)
@@ -292,6 +297,12 @@ gh() {
         self.assertIn("Kody 不适用", published)
         self.assertIn(f"head_sha={self.merge}", published)
         self.assertIn(f"head_sha={self.head}", published)
+
+    def test_neutral_never_reaches_merge_if_head_write_fails(self):
+        self.assertEqual(self.reconcile(fail_head_write=True), "")
+
+    def test_moving_head_during_merge_lookup_has_no_writes(self):
+        self.reconcile(head_moves=True)
 
     def test_non_strict_branch_cannot_receive_dependency_exemption(self):
         published = self.reconcile(strict=False)

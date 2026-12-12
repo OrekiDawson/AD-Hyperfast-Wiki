@@ -370,15 +370,25 @@ jobs:
             fi
           }
 
+          # The merge-ref lookup can race a new push. Never alter a superseded HEAD's receipts.
+          current="$(gh api "$endpoint" --jq .head.sha)"
+          [[ "$current" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$current" != "$SHA" ]]; then
+            echo "::warning::写入前 PR HEAD 已变化（$SHA -> $current），跳过写入"
+            exit 0
+          fi
           for status_sha in "${subjects[@]}"; do
             if ! publish_gate "$status_sha"; then
               echo "::warning::无法写入 $status_sha 的审查回执"
               publication_failed=true
+              # An exception must have a stable, published HEAD before attaching it to a test merge.
+              if [[ "$result" == neutral ]]; then break; fi
             fi
           done
 
           # Publish the normal HEAD result independently. Replace any stale merge receipt afterwards.
-          if [[ "$result" == success && "$trusted_dependency" == true && "$(jq -er .state <<< "$pr")" == open ]] &&
+          if [[ "$publication_failed" == false && "$result" == success && "$trusted_dependency" == true &&
+            "$(jq -er .state <<< "$pr")" == open ]] &&
             main="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" &&
             [[ "$main" =~ ^[0-9a-f]{40}$ ]] && merge_sha="$(current_test_merge "$main")"; then
             if ! publish_gate "$merge_sha" true; then

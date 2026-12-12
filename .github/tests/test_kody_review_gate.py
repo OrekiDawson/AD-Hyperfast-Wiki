@@ -264,8 +264,16 @@ gh() {
           if [[ "$argument" == conclusion=* ]]; then printf '%s %s\n' "$TEST_MERGE" "${argument#conclusion=}"; fi
         done
       fi
-      if [[ "$*" == *"/check-runs/76"* ]]; then printf '%s failure\n' "$SHA"; fi
-      if [[ "$*" == *"/check-runs/77"* ]]; then printf '%s failure\n' "$REPLACEMENT_MERGE"; fi
+      receipt_sha=
+      if [[ "$*" == *"/check-runs/76"* ]]; then receipt_sha="$SHA"; fi
+      if [[ "$*" == *"/check-runs/77"* ]]; then receipt_sha="$REPLACEMENT_MERGE"; fi
+      if [[ -n "$receipt_sha" ]]; then
+        for argument in "$@"; do
+          if [[ "$argument" == conclusion=* ]]; then
+            printf '%s %s\n' "$receipt_sha" "${argument#conclusion=}"
+          fi
+        done
+      fi
       ;;
     *"/commits/$TEST_MERGE/check-runs?"*"length") printf '%s\n' "$PRIOR_EXEMPTION" ;;
     *"/commits/$TEST_MERGE/check-runs?"*)
@@ -354,8 +362,9 @@ gh() {
 
     def test_regenerated_test_merge_is_reconciled_instead_of_the_old_reference(self):
         _, published = self.reconcile(compensation_case="merge_moved")
-        self.assertIn("/check-runs/77", published)
-        self.assertIn("/check-runs/76", published)
+        for receipt in ("/check-runs/77", "/check-runs/76"):
+            with self.subTest(receipt=receipt):
+                self.assertRegex(published, rf"{receipt}\n-f\nstatus=completed\n-f\nconclusion=failure\n")
         self.assertNotIn("/check-runs/75", published)
 
     def test_non_strict_branch_cannot_receive_dependency_exemption(self):

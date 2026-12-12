@@ -160,7 +160,7 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
     main = "a" * 40
     merge = "c" * 40
 
-    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True, license_skip=True):
+    def reconcile(self, *, user=None, files=None, commits=None, head_manifest=None, job_success=True, share_head=False, official_review=False, lookup_failed=False, merged_bot=False, prior_exemption=False, missing_merge=False, retry_merge=False, strict=True, license_skip=True, fail_head_write=False):
         pr_number = 184
         base = {"ref": "main", "repo": self.repo, "sha": self.main}
         head_ref = {"repo": self.repo, "sha": self.head}
@@ -180,7 +180,8 @@ class WikiQualityGateRoutingTests(unittest.TestCase):
             "commits": [commits],
             "official": [{"check_runs": [{
                 "id": 321, "name": "Kody Code Review", "head_sha": self.head,
-                "app": {"id": 413034, "slug": "kody-ai"}, "status": "completed", "conclusion": "skipped",
+                "app": {"id": 413034, "slug": "kody-ai"}, "status": "completed",
+                "conclusion": "success" if official_review else "skipped",
                 "output": {"title": "Code Review Skipped",
                            "summary": "User Not Licensed — Assign seat to user" if license_skip else "BYOK Configuration Required"},
             }]}],
@@ -230,7 +231,10 @@ gh() {
     *"/attempts/1/jobs?"*) cat jobs.json ;;
     *"check_name=Kody%20Code%20Review"*) cat official.json ;;
     *"/contents/scripts/check_kody_review.sh"*) cat fake-checker.sh ;;
-    *"-X POST"*|*"-X PATCH"*) printf '%s\n' "$@" >> published.txt ;;
+    *"-X POST"*|*"-X PATCH"*)
+      if [[ "$FAIL_HEAD_WRITE" == 1 && "$*" == *"head_sha=$SHA"* ]]; then return 1; fi
+      printf '%s\n' "$@" >> published.txt
+      ;;
     *"/commits/$TEST_MERGE/check-runs?"*"length") printf '%s\n' "$PRIOR_EXEMPTION" ;;
     *"/commits/$TEST_MERGE/check-runs?"*)
       if [[ "$PRIOR_EXEMPTION" == 1 ]]; then printf '75\n'; fi ;;
@@ -260,12 +264,13 @@ gh() {
                 "PRIOR_EXEMPTION": "1" if prior_exemption else "0",
                 "MISSING_MERGE": "1" if missing_merge else "0",
                 "RETRY_MERGE": "1" if retry_merge else "0",
+                "FAIL_HEAD_WRITE": "1" if fail_head_write else "0",
             })
             if lookup_failed:
                 self.assertEqual(process.returncode, 1)
                 self.assertFalse((root / "published.txt").exists())
                 return process.stdout
-            self.assertEqual(process.returncode, 0, process.stderr)
+            self.assertEqual(process.returncode, 1 if fail_head_write else 0, process.stderr)
             if merged_bot:
                 self.assertFalse((root / "published.txt").exists())
                 return
@@ -292,6 +297,13 @@ gh() {
         self.assertNotIn("conclusion=neutral", published)
         self.assertIn("conclusion=failure", published)
 
+    def test_official_dependency_review_survives_missing_merge_ref_and_failing_ci(self):
+        published = self.reconcile(official_review=True, job_success=False, missing_merge=True)
+        self.assertIn("conclusion=success", published)
+        self.assertIn(f"head_sha={self.head}", published)
+        self.assertNotIn(f"head_sha={self.merge}", published)
+        self.assertNotIn("conclusion=neutral", published)
+
     def test_skipped_dependency_validation_cannot_satisfy_gate(self):
         published = self.reconcile(job_success=False)
         self.assertIn("conclusion=failure", published)
@@ -315,6 +327,13 @@ gh() {
         self.assertIn("/check-runs/75", published)
         self.assertIn("conclusion=failure", published)
         self.assertIn(f"head_sha={self.head}", published)
+        self.assertLess(published.index("/check-runs/75"), published.index(f"head_sha={self.head}"))
+
+    def test_interrupted_head_write_leaves_test_merge_exemption_revoked(self):
+        published = self.reconcile(job_success=False, prior_exemption=True, fail_head_write=True)
+        self.assertIn("/check-runs/75", published)
+        self.assertIn("conclusion=failure", published)
+        self.assertNotIn(f"head_sha={self.head}", published)
 
     def test_shared_commit_cannot_receive_dependency_exemption(self):
         published = self.reconcile(share_head=True)

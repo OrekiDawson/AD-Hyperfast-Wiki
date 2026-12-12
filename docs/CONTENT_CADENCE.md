@@ -4,7 +4,7 @@
 
 | 项目 | 记录 |
 | --- | --- |
-| 最近一次合格内容版本 | [PR #57](https://github.com/OrekiDawson/AD-Oreki-Wiki/pull/57)，2026-11-17 19:59（UTC+8） |
+| 最近一次合格内容版本 | [PR #57](https://github.com/OrekiDawson/AD-Hyperfast-Wiki/pull/57)，2026-11-17 19:59（UTC+8） |
 | 原定下一次截止 | 2026-11-19 19:59（UTC+8） |
 | 2026-11-20 核实时的逾期 | 约 25 小时 19 分 |
 | 当前补版 | R121-01 Wiki 48 小时交付，完成后回填 PR、部署与线上核验 |

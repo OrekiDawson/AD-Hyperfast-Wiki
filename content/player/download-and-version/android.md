@@ -1,6 +1,6 @@
 ---
 title: "Android：Release、安装与升级"
-description: "从官方 Release 选择 Android 包，理解签名覆盖安装并安全测试新版本"
+description: "了解极速版 Android APK 的公开发行状态、旧版识别、签名和存档备份"
 tags:
   - 玩家
   - Android
@@ -16,9 +16,9 @@ aliases:
 
 ## 我该下载哪个版本？
 
-主工程的 Tauri Android 客户端仍在验收，目前没有公开 APK。可以先在 [oreki.net](https://oreki.net/) 游玩，后续通过[主工程发行页](https://github.com/OrekiDawson/AD-Oreki-Edition/releases)查看经验证的客户端。已安装旧版的玩家可继续使用现有应用，建议先导出一份独立备份。
+**目前暂无可公开下载的极速版 Android APK。** 现在可以在 Android 浏览器中打开 [oreki.net](https://oreki.net/) 游玩。Tauri Android 客户端仍在验收，[主工程发行页](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast/releases)是后续发布记录入口。已安装旧版的玩家可以继续游玩，记得先导出一份独立存档备份。
 
-以下是 2026 年 11 月 29 日核对的历史版本。归档仓访问需要权限，表中的版本信息可用于识别已经保存的 APK。
+以下是 2026 年 11 月 29 日核对的历史版本。安装包保存在需要访问权限的归档仓里，表格供核对手上已有的文件。
 
 | 版本 | 适合谁 |
 | --- | --- |
@@ -35,7 +35,7 @@ aliases:
 
 ## 安装失败？先别卸载旧版
 
-通常下载 APK 后，可以按照 Android 的安装提示覆盖安装。系统可能要求你允许当前下载来源安装应用，只应对自己信任的来源授予这一权限。
+如果手上已有来源可核实的 APK，可以按 Android 的安装提示尝试覆盖安装。系统可能请求允许当前来源安装应用，只应向信任的来源授予权限。
 
 覆盖安装不只取决于版本号。Android 还会核对包名和签名，如果新旧版本不满足升级条件，即使游戏图标完全相同，也可能被拒绝。
 

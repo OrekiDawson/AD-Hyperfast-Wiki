@@ -3,7 +3,7 @@
 **完整、正式且唯一的现行规则公开在网站根目录与仓库根目录的内容文件中：**
 
 - [反物质维度MOD Wiki:知识库规则](https://wiki.oreki.net/wiki-rules)
-- [GitHub 中的正式规则源文件：content/wiki-rules.md](https://github.com/OrekiDawson/AD-Oreki-Wiki/blob/main/content/wiki-rules.md)
+- [GitHub 中的正式规则源文件：content/wiki-rules.md](https://github.com/OrekiDawson/AD-Hyperfast-Wiki/blob/main/content/wiki-rules.md)
 
 这份兼容入口只用于保持旧的 `docs/CONTENT_QUALITY.md` 链接有效，避免同一套规则在两处维护并发生漂移。历史版本可通过本文件的 Git 记录查看；任何编写规则的更改，都以 `content/wiki-rules.md` 为对象提交 PR。
 

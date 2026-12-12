@@ -11,18 +11,18 @@ tags:
 
 ## 从 Web 游戏开始
 
-先在独立目录取出[主工程迁移候选](https://github.com/OrekiDawson/AD-Oreki-Edition/tree/34f49a8b37dbc72ca3379e302e9dcb9b69d8acc8)，用 Node 从仓库根目录启动本地静态服务。以下提交已包含 Web 源码。默认地址为 http://127.0.0.1:8080/。用独立浏览器配置打开，避免把本地测试和线上存档混在一起。
+先在独立目录取出[已合入的统一工程基线](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast/tree/5d0c30376c1b1b663fd79eb2e93af9afec25373f)，用 Node 从仓库根目录启动本地静态服务。以下提交已包含 Web 源码。默认地址为 http://127.0.0.1:8080/。用独立浏览器配置打开，避免把本地测试和线上存档混在一起。
 
 ```sh
-git clone https://github.com/OrekiDawson/AD-Oreki-Edition.git
-cd AD-Oreki-Edition
-git switch --detach 34f49a8b37dbc72ca3379e302e9dcb9b69d8acc8
-node serve.mjs 8080
+git clone https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast.git
+cd Antimatter-Dimensions-Hyperfast
+git switch --detach 5d0c30376c1b1b663fd79eb2e93af9afec25373f
+node serve.mjs 8080 --no-open
 ```
 
 从 `index.html` 跟到 `src/main.js`，再看 `src/game.js` 中的初始化和主循环。买一次维度，观察真实扣费与界面更新。随后查看 `OrekiSmartExecutor` 怎样安排合法动作。如果调度器只获得一次尝试机会而资源不足，界面和存档应该保持原有结果。
 
-第一次修改可以选一个可核实的界面标签或说明。提交前核对 `git diff --check`，在同一浏览器入口复查文字、行为与错误日志。若要修改已经接入共享核心的节拍，再使用候选分支的 Rust 单元测试、WASM 对照和真实浏览器验证。客户端安装、后台恢复和签名分别在相应平台取证。
+第一次修改可以选一个可核实的界面标签或说明。提交前核对 `git diff --check`，在同一浏览器入口复查文字、行为与错误日志。若要修改已经接入共享核心的节拍，再使用主工程的 Rust 单元测试、WASM 对照和真实浏览器验证。客户端安装、后台恢复和签名分别在相应平台取证。
 
 ## 旧版 Android 入门参考
 

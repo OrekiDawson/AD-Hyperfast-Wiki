@@ -55,7 +55,7 @@ Android 用包名和签名识别应用，并根据版本码等条件判断升级
 
 ## 旧版发行记录
 
-表中保留 2026 年 11 月 29 日核对的正式版与预发布记录。历史资产存于需要授权才能访问的归档仓。主工程的 Tauri Android 候选仍在验收，公开发行以[主工程发行页](https://github.com/OrekiDawson/AD-Oreki-Edition/releases)为准。
+表中保留 2026 年 11 月 29 日核对的正式版与预发布记录。历史资产存于需要授权才能访问的归档仓。主工程的 Tauri Android 候选仍在验收，暂无公开 APK。日后发布的安装包和验证记录见[主工程发行页](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast/releases)。玩家可先通过 [Web 版](https://oreki.net/)游玩。
 
 | 项目 | 历史正式版 | 历史 MOD 1.0.3 预发布 |
 | --- | --- | --- |

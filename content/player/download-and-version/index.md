@@ -1,6 +1,6 @@
 ---
 title: "下载与版本"
-description: "从 Android Release 和 Web 入口进入 MOD，并在更新前保护存档"
+description: "进入极速版网页版，查看 Android 发行说明，并在更新前备份存档"
 tags:
   - 玩家
   - 下载
@@ -13,8 +13,8 @@ aliases:
 
 ## 选择平台
 
-- [Android：Release、安装与升级](/player/download-and-version/android)
-- [Web：入口、缓存与版本识别](/player/download-and-version/web)
+- [在线游玩](https://oreki.net/)在手机和桌面浏览器中都可打开。[Web 版本与缓存说明](/player/download-and-version/web)介绍如何确认当前版本。
+- [Android 发行与旧版兼容说明](/player/download-and-version/android)记录 APK 公开状态、旧版识别和备份方法。
 
 无论选择哪一端，更新前都先[导出并备份存档](/player/gameplay/saves)。不要在唯一主档上直接试用预发布版，也不要把转发的安装包或旧网页缓存当作官方当前版本。
 

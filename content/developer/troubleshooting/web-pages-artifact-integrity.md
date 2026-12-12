@@ -12,7 +12,7 @@ tags:
 
 排查 `oreki.net` 时，先看域名正在提供哪个版本的部署清单。旧站用 `deployment.json` 对应旧 Web 源码提交和 CI 运行，下文的 staging 示例以[冻结的旧 Web 实现](https://github.com/OrekiDawson/AD-Oreki-Edition-Web/commit/b28b231efa5b694ce1da8a1e508cfc3ecc099344)为参考。
 
-新链路的候选制品从[主工程](https://github.com/OrekiDawson/AD-Oreki-Edition)构建，`release.json` 记录主工程版本、源提交、构建运行及 WASM 摘要。发布仓还会核对下载归档的独立摘要。排查时先匹配源提交和构建运行，再比较浏览器实际下载的 WASM 与清单值。该链路仍处于切换验收，具体状态见[项目概览](../project-overview.md)。
+新链路的候选制品从[主工程](https://github.com/OrekiDawson/Antimatter-Dimensions-Hyperfast)构建，`release.json` 记录主工程版本、源提交、构建运行及 WASM 摘要。发布仓还会核对下载归档的独立摘要。排查时先匹配源提交和构建运行，再比较浏览器实际下载的 WASM 与清单值。该链路仍处于切换验收，具体状态见[项目概览](../project-overview.md)。
 
 ## 先把故障分成四层
 
